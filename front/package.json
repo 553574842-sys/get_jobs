@@ -3,13 +3,16 @@
   "version": "2.0.1",
   "private": true,
   "scripts": {
-    "dev": "node start-dev.mjs",
-    "build": "next build",
-    "build:prod": "next build && node scripts/copy-dist.mjs",
+    "dev": "node scripts/pdf-editor-assets.mjs && node start-dev.mjs",
+    "build": "node scripts/pdf-editor-assets.mjs && next build",
+    "build:desktop": "node scripts/build-desktop-ui.mjs",
+    "build:prod": "node scripts/pdf-editor-assets.mjs && next build && node scripts/copy-dist.mjs",
     "start": "node start-prod.mjs",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:online-experience": "node --test ../src/test/scripts/online-experience-source.test.cjs"
   },
   "dependencies": {
+    "@embedpdf/pdfium": "2.15.1",
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-slot": "^1.2.3",
     "@radix-ui/react-tabs": "^1.1.13",

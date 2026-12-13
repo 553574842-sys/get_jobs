@@ -226,6 +226,16 @@ public class ConfigService {
         java.util.List<String> keywords = new java.util.ArrayList<>();
         if (entity != null && entity.getKeywords() != null) {
             String raw = entity.getKeywords().trim();
+            // Web配置保存为JSON数组，必须解码字符串，避免把引号带入岗位匹配。
+            try {
+                var parsed = new com.fasterxml.jackson.databind.ObjectMapper().readTree(raw);
+                if (parsed.isArray()) {
+                    for (var item : parsed) {
+                        if (item.isTextual() && !item.asText().isBlank()) keywords.add(item.asText().trim());
+                    }
+                    raw = "";
+                }
+            } catch (com.fasterxml.jackson.core.JsonProcessingException ignored) { /* legacy comma-separated values */ }
             raw = raw.replace('，', ',');
             if (raw.startsWith("[") && raw.endsWith("]")) {
                 raw = raw.substring(1, raw.length() - 1);

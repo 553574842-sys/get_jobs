@@ -12,9 +12,13 @@
  * 也就是说：平时改端口只改 front/server.config.js 和后端 application.yaml 两处。
  */
 export const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE ||
-  process.env.API_BASE_URL ||
+  process.env.NEXT_PUBLIC_API_BASE ??
+  process.env.API_BASE_URL ??
   'http://localhost:9527'
+
+export function publicPath(path: string): string {
+  return `${process.env.NEXT_PUBLIC_GETJOBS_BASE_PATH ?? ''}${path}`
+}
 
 /** 拼接后端接口地址，path 以 / 开头，例如 apiUrl('/api/boss/config') */
 export function apiUrl(path: string): string {

@@ -63,6 +63,7 @@ db/
 
 # Frontend build output
 dist/
+/front/out-*/
 
 # Gradle cache
 .gradle/
@@ -73,3 +74,59 @@ browser-data/
 docs/node_modules/
 docs/.vitepress/cache/
 docs/.vitepress/dist/
+
+# Desktop dependencies, distributables and local data-directory preference
+/desktop/node_modules/
+/desktop/__pycache__/
+/desktop/release/
+/companies-house-export/output_uk/company_index.sqlite3
+/companies-house-export/output_uk/company_index.sqlite3.*.tmp
+# Companies House generated company datasets (large; keep scripts and small mappings)
+/companies-house-export/output_uk/uk_*.csv
+/companies-house-export/output_uk/cities/
+/companies-house-export/output_uk/matches/
+/companies-house-export/output_uk/company_index.sqlite3*
+/GetJobs.local.json
+# LinkedIn profile, resume and local applicant data
+/data/linkedin/
+
+# Local workspace state and personal recruiting data
+/.getjobs-web-instance.json
+/data/
+/resume-data/
+/outputs/
+*.log
+*.sqlite3
+*.sqlite3-*
+*.db-*
+**/__pycache__/
+*.pyc
+/research/运行日志/
+/desktop/research/运行日志/
+/research/研究报告-*
+/front/out-*/
+*.zip
+
+# Personal job-search verification records (local only)
+/docs/london-*
+/docs/伦敦*
+/docs/英国伦敦*
+/docs/complete-flow-verification-*.md
+/docs/first-mile-verification-*.md
+/docs/linkedin-verification-*.md
+/docs/one-click-delivery-gap-audit-*.md
+/docs/one-click-implementation-*.md
+/docs/profile-task-recovery-*.md
+
+# Local HTML snapshots of recruiting sites (not redistributed)
+/src/test/fixtures/
+
+# Local research capture cache and one-off verification data
+/desktop/research/capability/cache/
+/desktop/research/capability/_familydoc_verify.json
+/desktop/research/capability/_url_verify.json
+/desktop/research/capability/_urls_to_verify.json
+/desktop/research/capability/evidence.jsonl
+/desktop/research/capability/retrieval.jsonl
+/desktop/research/capability/state.json
+/docs/china-fortune-500/

@@ -1,0 +1,5 @@
+{"name": "test_fintech_backend", "city": "LONDON",
+ "core_sic": ["64999","66190","64921","64922","66120","64991"],
+ "related_sic": ["62012","62020","63110","62090"],
+ "role": "程序员", "adjacent_roles": ["运维/IT支持","数据/BI","测试"],
+ "keywords": ["金融","支付","软件"]}

@@ -1,0 +1,425 @@
+{
+ "family": "finance",
+ "extend": [
+  {"id": "cap-feature-sample", "roles": [{"roleId": "anti-fraud-algorithm-engineer", "direction": "欺诈检测建模", "priority": 2}, {"roleId": "quantitative-researcher", "direction": "信号假设与特征工程", "priority": 2}]},
+  {"id": "cap-model-offline-eval", "roles": [{"roleId": "risk-algorithm-engineer", "direction": "模型审计与验证", "priority": 2}]}
+ ],
+ "capabilities": [
+  {
+   "id": "cap-credit-assess",
+   "name": "信用评估与授信审批",
+   "jdKeywords": ["信用", "授信", "信贷", "审批", "credit", "underwriting", "loan"],
+   "roles": [{"roleId": "credit-analysis", "direction": "信用评估与授信审批", "priority": 1}],
+   "fields": {
+    "object": "借款人财务报表、征信报告、现金流预测、信用评分模型、授信审批意见书。",
+    "method": "用5C或信用评分模型评估借款人偿债能力与意愿，分析财务报表与现金流，核实征信与担保，按授信政策定额度与利率，出具审批意见。适用于信贷审批，工具为评分模型、财务分析模板与征信系统。",
+    "judgment": "区分财务粉饰（报表失真）、现金流断裂风险、担保不足、评分模型偏差；看偿债能力是否真实、授信是否超政策。财务核实无粉饰、现金流可覆盖偿债、担保足值、授信在政策内，才算通过。",
+    "internTask": "整理借款人财务报表与征信，跑信用评分模型，分析现金流偿债能力，核实担保，按政策起草授信审批意见，输出信用评估报告。",
+    "deliverable": "信用评估报告、财务与现金流分析、信用评分记录、授信审批意见书。",
+    "metric": "评估笔数；评分覆盖率；审批通过率；不良率；政策违规授信数应为0。原始记录为财务报表、征信与评分输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["credit", "loan"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["ratio", "financial"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-loan-monitor",
+   "name": "贷后监控与催收保全",
+   "jdKeywords": ["贷后", "催收", "保全", "逾期", "post-loan", "collection", "monitoring"],
+   "roles": [{"roleId": "credit-analysis", "direction": "贷后监控与催收保全", "priority": 1}],
+   "fields": {
+    "object": "贷后检查报告、还款流水、逾期台账、风险预警信号、催收记录与保全措施。",
+    "method": "按贷后检查计划监控借款人经营与还款，识别早期预警信号（逾期、财务恶化），分级催收（短信、电话、上门、法务），对不良资产做保全与处置。适用于贷后管理，工具为贷后系统、预警模型与催收台账。",
+    "judgment": "区分暂时性逾期与实质性违约、预警误报、催收合规、保全时效；看风险是否及时识别、催收是否合规。预警及时准确、催收合规留痕、保全措施有效、不良处置闭环，才算通过。",
+    "internTask": "按贷后计划监控还款与经营，识别预警信号并分级，登记逾期台账，执行合规催收并留痕，协助保全措施，输出贷后监控报告。",
+    "deliverable": "贷后检查报告、逾期与预警台账、催收记录、保全与处置记录。",
+    "metric": "贷后检查户数；预警准确率；逾期率；催收回收率；合规催收留痕率。原始记录为还款流水、预警与催收台账。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["credit", "loan"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "risk"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-valuation",
+   "name": "投资分析与估值建模",
+   "jdKeywords": ["估值", "投资", "DCF", "建模", "valuation", "DCF", "investment"],
+   "roles": [
+    {"roleId": "investment-financing", "direction": "投资分析与估值", "priority": 1},
+    {"roleId": "investment-manager", "direction": "组合与资产数据分析", "priority": 1},
+    {"roleId": "ma-analyst", "direction": "公司金融与估值", "priority": 1},
+    {"roleId": "financial-analysis", "direction": "投资与估值分析", "priority": 1}
+   ],
+   "fields": {
+    "object": "目标公司财务数据、估值模型（DCF、可比公司、可比交易）、假设参数、敏感性分析、估值报告。",
+    "method": "用DCF折现现金流、可比公司法与可比交易法估值，建财务预测模型设关键假设（增长率、折现率），做敏感性与情景分析，交叉验证估值区间。适用于投资与并购估值，工具为Excel财务模型、市场数据库。",
+    "judgment": "区分假设不合理（增长率或折现率偏离）、预测失真、可比选择不当、估值方法误用；看假设是否有依据、多方法是否交叉一致。假设有依据、预测可追溯、可比选择合理、多方法估值区间收敛，才算通过。",
+    "internTask": "收集目标财务与市场数据，建DCF与可比估值模型，设关键假设并做敏感性分析，交叉验证估值区间，输出估值建模报告。",
+    "deliverable": "估值财务模型、假设与敏感性分析、可比对照表、估值报告。",
+    "metric": "估值项目数；假设依据覆盖率；敏感性情景数；多方法估值偏差。原始记录为财务数据、模型与假设。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["financial", "invest"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["valuation", "ratio"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-dd",
+   "name": "融资尽调与并购鉴证",
+   "jdKeywords": ["尽调", "并购", "鉴证", "due diligence", "M&A", "audit"],
+   "roles": [
+    {"roleId": "investment-financing", "direction": "融资方案与尽调", "priority": 1},
+    {"roleId": "ma-analyst", "direction": "并购鉴证与尽调", "priority": 1}
+   ],
+   "fields": {
+    "object": "尽调清单、财务与法律尽调底稿、风险发现台账、协同测算、尽调报告与交易条款建议。",
+    "method": "按尽调清单做财务、法律、业务尽调，核实报表真实性与或有负债，识别交易风险，测算并购协同效应，输出尽调发现与交易条款建议。适用于投融资尽调，工具为尽调清单、底稿模板与协同测算模型。",
+    "judgment": "区分报表粉饰、隐性负债、合规风险、协同高估；看尽调是否覆盖关键风险、发现是否有证据。尽调覆盖关键领域、风险发现有证据、协同测算审慎、条款建议对应风险，才算通过。",
+    "internTask": "按尽调清单收集核实财务法律资料，编制尽调底稿，登记风险发现，协助测算协同效应，起草尽调报告与条款建议。",
+    "deliverable": "尽调底稿、风险发现台账、协同测算、尽调报告与交易条款建议。",
+    "metric": "尽调项数；风险发现数；底稿证据覆盖率；协同测算审慎度。原始记录为尽调资料、底稿与测算。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["financial", "analy"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["standard", "financial"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-portfolio",
+   "name": "组合管理与风险披露",
+   "jdKeywords": ["组合", "资产", "风险", "披露", "portfolio", "asset", "risk"],
+   "roles": [
+    {"roleId": "investment-manager", "direction": "业绩与风险披露核对", "priority": 1},
+    {"roleId": "financial-advisor", "direction": "投资分析与组合", "priority": 1}
+   ],
+   "fields": {
+    "object": "投资组合持仓、业绩与风险指标（收益、波动、回撤、久期）、资产配置方案、业绩归因与风险披露报告。",
+    "method": "按投资目标做资产配置与再平衡，计算组合收益与风险指标（夏普、最大回撤、VaR），做业绩归因（Brinson），核对风险披露合规。适用于组合管理，工具为组合系统、风险模型与归因工具。",
+    "judgment": "区分配置偏离目标、风险超限、归因残差、披露遗漏；看组合是否在风险预算内、披露是否完整。配置符合目标、风险指标在预算内、归因可解释、披露完整合规，才算通过。",
+    "internTask": "核对组合持仓与配置，计算收益风险指标，做业绩归因，核对风险披露完整性，起草组合业绩与风险报告。",
+    "deliverable": "组合持仓与配置分析、业绩风险指标、业绩归因、风险披露报告。",
+    "metric": "组合数；风险预算达标率；归因残差；披露完整率。原始记录为持仓、风险模型与归因输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["financial", "invest"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["ratio", "risk"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-quant-backtest",
+   "name": "量化回测与样本外验证",
+   "jdKeywords": ["量化", "回测", "样本外", "backtest", "quant", "out-of-sample"],
+   "roles": [{"roleId": "quantitative-researcher", "direction": "回测与样本外验证", "priority": 1}],
+   "fields": {
+    "object": "交易信号、历史行情数据、回测引擎、样本外验证、交易成本模型、回测报告与过拟合检查。",
+    "method": "建回测引擎模拟策略历史表现，计入交易成本与滑点，做样本外与滚动验证防过拟合，分析收益风险与回撤，检查前视偏差。适用于量化策略验证，工具为回测框架、行情数据与统计检验。",
+    "judgment": "区分过拟合（样本内好样本外差）、前视偏差、成本低估、幸存者偏差；看样本外是否稳健、成本是否真实。样本外表现稳健、无前视偏差、成本计入真实、过拟合检查通过，才算通过。",
+    "internTask": "建回测引擎跑策略历史表现，计入交易成本滑点，做样本外与滚动验证，检查前视与过拟合，分析收益回撤，输出回测验证报告。",
+    "deliverable": "回测引擎与配置、样本外验证报告、交易成本分析、过拟合检查记录。",
+    "metric": "策略数；样本内与样本外夏普差；最大回撤；前视偏差数应为0；成本计入率。原始记录为行情、回测输出与验证。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["research", "analy"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "model"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-risk-monitor",
+   "name": "风险指标与阈值监控",
+   "jdKeywords": ["风险", "指标", "阈值", "监控", "risk", "threshold", "limit"],
+   "roles": [{"roleId": "risk-management-analyst", "direction": "风险指标与阈值监控", "priority": 1}],
+   "fields": {
+    "object": "风险指标体系（市场、信用、流动性、操作）、风险限额与阈值、监控看板、超限预警与处置记录。",
+    "method": "建风险指标体系与限额阈值，实时监控指标变化，超限触发预警与处置流程，做压力测试评估极端情景，定期风险报告。适用于风险监控，工具为风险系统、监控看板与压力测试模型。",
+    "judgment": "区分指标计算错误、阈值不合理、超限未处置、压力情景不足；看监控是否及时、处置是否闭环。指标计算准确、阈值合理、超限及时处置、压力测试覆盖极端情景，才算通过。",
+    "internTask": "维护风险指标与限额阈值，监控指标变化并触发超限预警，跟踪处置闭环，协助压力测试，输出风险监控报告。",
+    "deliverable": "风险指标与限额体系、监控看板、超限预警与处置台账、压力测试报告。",
+    "metric": "风险指标数；超限预警及时率；处置闭环率；压力情景数。原始记录为指标数据、预警与处置记录。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["risk", "financial"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["risk", "ratio"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-model-validation",
+   "name": "风控模型验证与审计",
+   "jdKeywords": ["模型验证", "审计", "风控", "model validation", "audit", "model risk"],
+   "roles": [
+    {"roleId": "risk-management-analyst", "direction": "欺诈/违约模型验证", "priority": 1},
+    {"roleId": "anti-fraud-algorithm-engineer", "direction": "审计式验证", "priority": 1}
+   ],
+   "fields": {
+    "object": "风控模型文档、验证数据集、模型性能指标（KS、AUC、PSI）、验证报告、模型风险评级。",
+    "method": "独立验证风控模型：核查数据与假设、复现性能指标（KS、AUC）、做稳定性测试（PSI）与基准对照，评估模型风险并出验证意见。适用于模型风险管理，工具为验证脚本、统计检验与模型清单。",
+    "judgment": "区分模型退化（PSI漂移）、过拟合、数据泄露、文档与实现不符；看模型是否稳健、验证是否独立。性能达标、稳定性PSI在阈值内、无数据泄露、文档实现一致、验证独立，才算通过。",
+    "internTask": "独立复现风控模型性能指标，做PSI稳定性与基准对照测试，核查数据泄露与文档一致性，评估模型风险，输出模型验证报告。",
+    "deliverable": "模型验证报告、性能与稳定性测试、模型风险评级、验证意见与整改建议。",
+    "metric": "验证模型数；KS与AUC达标率；PSI漂移值；数据泄露数应为0。原始记录为模型文档、验证脚本与测试输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["risk", "analy"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["model", "risk"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-fraud-detect",
+   "name": "欺诈检测建模与损失分析",
+   "jdKeywords": ["欺诈", "反欺诈", "异常", "损失", "fraud", "anomaly", "loss"],
+   "roles": [{"roleId": "anti-fraud-algorithm-engineer", "direction": "欺诈检测建模", "priority": 1}],
+   "fields": {
+    "object": "交易与行为数据、欺诈标签、检测模型（规则加机器学习）、异常样本、损失分析与误报分析。",
+    "method": "用规则加机器学习（异常检测、分类）建欺诈检测模型，处理标签稀缺与样本不均衡，分析欺诈损失与误报成本，迭代规则与模型平衡准召。适用于反欺诈，工具为特征平台、模型框架与损失分析。",
+    "judgment": "区分欺诈与正常异常、标签噪声、误报过高（打扰正常）、漏报损失；看准召与损失是否平衡。欺诈召回达标、误报在成本阈值内、损失下降、模型可解释，才算通过。",
+    "internTask": "构建欺诈特征与标签，训练检测模型并处理不均衡，分析欺诈损失与误报成本，迭代规则平衡准召，输出欺诈检测与损失分析报告。",
+    "deliverable": "欺诈检测模型与规则、损失分析报告、误报分析、模型迭代记录。",
+    "metric": "欺诈召回率；误报率；欺诈损失下降率；模型AUC。原始记录为交易数据、标签与模型输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["data", "analy"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "risk"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-actuarial",
+   "name": "精算建模与风险定价",
+   "jdKeywords": ["精算", "定价", "准备金", "actuarial", "pricing", "reserving"],
+   "roles": [{"roleId": "actuarial-analyst", "direction": "精算建模与风险定价", "priority": 1}],
+   "fields": {
+    "object": "损失与理赔数据、精算假设（发生率、退保、费用）、定价模型、准备金评估、精算报告。",
+    "method": "用损失分布与广义线性模型做风险定价，评估准备金（链梯法或BF法），设精算假设并做敏感性测试，按精算准则出具报告。适用于保险精算，工具为精算软件、统计模型与准备金模板。",
+    "judgment": "区分假设偏差（发生率或退保偏离）、数据不足、准备金低估、定价不充分；看假设是否合理、准备金是否充足。假设有数据支撑、准备金充足、定价覆盖风险与成本、敏感性测试通过，才算通过。",
+    "internTask": "整理损失理赔数据，建定价与准备金模型，设精算假设并做敏感性测试，评估准备金充足性，输出精算建模报告。",
+    "deliverable": "精算定价与准备金模型、精算假设与敏感性分析、准备金评估、精算报告。",
+    "metric": "定价产品数；准备金充足率；假设偏差；敏感性情景数。原始记录为理赔数据、模型与假设。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["actuarial", "insurance"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "model"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-claim-assess",
+   "name": "损失理算与保险公估",
+   "jdKeywords": ["理算", "公估", "理赔", "损失", "claims", "adjustment", "loss"],
+   "roles": [{"roleId": "insurance-assessor", "direction": "损失理算与公估", "priority": 1}],
+   "fields": {
+    "object": "出险现场查勘记录、损失清单、保单条款、理算计算书、公估报告。",
+    "method": "现场查勘核实出险原因与损失范围，按保单条款界定责任，逐项理算损失金额（修复或重置成本扣折旧），出具公估报告。适用于保险公估，工具为查勘工具、理算模板与条款库。",
+    "judgment": "区分保险责任与非责任、损失夸大、理算口径错误、折旧不当；看责任界定是否准确、理算是否有据。责任界定符合条款、损失核实无夸大、理算口径正确、报告证据完整，才算通过。",
+    "internTask": "现场查勘记录出险原因与损失，按条款界定责任，逐项理算损失金额扣折旧，收集证据，起草公估报告。",
+    "deliverable": "查勘记录、损失清单与理算计算书、责任界定依据、公估报告。",
+    "metric": "理算案件数；理算准确率；责任界定争议率；报告证据完整率。原始记录为查勘、损失清单与条款。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["claims", "insurance"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "loss"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-underwrite",
+   "name": "风险评估与承保决策",
+   "jdKeywords": ["核保", "承保", "条款", "underwriting", "insurance", "risk assessment"],
+   "roles": [{"roleId": "insurance-underwriter", "direction": "风险评估与承保决策", "priority": 1}],
+   "fields": {
+    "object": "投保申请、风险评估资料、核保规则与费率、承保决策记录、条款与定价核对。",
+    "method": "按核保规则评估标的风险（健康、财产、责任），查勘或调取资料核实，定承保条件与费率，做条款与定价核对，出具承保决策。适用于保险核保，工具为核保系统、规则引擎与费率表。",
+    "judgment": "区分逆选择（高风险投保）、风险误判、费率不足、条款适用错；看风险是否准确、定价是否匹配。风险评估准确、费率匹配风险、条款适用正确、承保决策合规，才算通过。",
+    "internTask": "按核保规则评估投保标的风险，核实资料，定承保条件与费率，核对条款与定价，记录承保决策，输出核保评估报告。",
+    "deliverable": "核保风险评估、承保条件与费率记录、条款定价核对、承保决策报告。",
+    "metric": "核保件数；风险分类准确率；费率匹配率；条款适用错误数应为0。原始记录为投保资料、核保规则与决策。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["insurance", "underwrit"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["risk", "financial"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-tax-filing",
+   "name": "税务申报与计算核对",
+   "jdKeywords": ["税务", "申报", "纳税", "增值税", "tax", "filing", "VAT"],
+   "roles": [{"roleId": "tax-specialist", "direction": "税务申报与合规", "priority": 1}],
+   "fields": {
+    "object": "纳税申报表、计税底稿、发票与凭证、税收法规适用、税务核对与合规记录。",
+    "method": "按税种（增值税、所得税等）计算应纳税额，编制计税底稿与申报表，核对发票与凭证勾稽，适用税收法规与优惠，按期申报并留痕。适用于税务申报，工具为税务系统、计税模板与法规库。",
+    "judgment": "区分计税错误（税率或税基错）、发票不合规、法规适用错、申报逾期；看计税是否准确、申报是否合规。计税准确、发票凭证勾稽一致、法规适用正确、按期申报无逾期，才算通过。",
+    "internTask": "按税种计算应纳税额并编计税底稿，核对发票凭证勾稽，适用税收法规与优惠，编制申报表按期申报，输出税务申报与核对记录。",
+    "deliverable": "计税底稿、纳税申报表、发票凭证勾稽记录、税务合规核对记录。",
+    "metric": "申报税种数；计税准确率；发票勾稽一致率；申报逾期数应为0。原始记录为凭证发票、计税底稿与申报表。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["tax", "financial"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["standard", "tax"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-settlement",
+   "name": "交易结算清算与对账",
+   "jdKeywords": ["结算", "清算", "对账", "支付", "settlement", "clearing", "reconciliation"],
+   "roles": [{"roleId": "settlement-operations", "direction": "交易结算与清算", "priority": 1}],
+   "fields": {
+    "object": "交易流水、清算净额、结算指令、支付对账表、结算异常与差错台账。",
+    "method": "按清算规则轧差计算净额，生成结算指令与资金划拨，做交易与支付逐笔对账，处理结算异常与差错，按结算周期与合规要求核对。适用于清算结算，工具为清算系统、对账脚本与支付通道。",
+    "judgment": "区分清算净额错误、对账不平、结算失败、重复支付；看净额是否准确、对账是否勾稽。清算净额准确、对账勾稽一致、结算指令正确、异常差错闭环，才算通过。",
+    "internTask": "按清算规则计算净额，生成结算指令，做交易支付逐笔对账，标记不平项并追溯，处理结算异常，输出结算对账报告。",
+    "deliverable": "清算净额计算、结算指令记录、支付对账表、结算异常与差错台账。",
+    "metric": "结算笔数；对账一致率；清算净额差错数应为0；异常关闭率。原始记录为交易流水、清算输出与对账。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["financial", "record"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "reconcil"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-capital-ops",
+   "name": "交易执行与估值核对",
+   "jdKeywords": ["交易", "执行", "估值", "资产服务", "trading", "execution", "NAV"],
+   "roles": [{"roleId": "capital-markets-operations", "direction": "交易执行与记录", "priority": 1}],
+   "fields": {
+    "object": "交易订单与成交记录、持仓与估值（NAV）、资产服务记录、披露与投资者沟通、估值核对表。",
+    "method": "执行交易订单并记录成交，做持仓估值与NAV计算，核对托管行与内部账估值，处理公司行动与资产服务，按披露要求做投资者沟通。适用于资本市场运营，工具为交易系统、估值模型与托管对账。",
+    "judgment": "区分交易记录错误、估值偏差、NAV计算错、托管对账不平；看估值是否准确、披露是否合规。交易记录完整、估值与托管勾稽一致、NAV准确、披露合规，才算通过。",
+    "internTask": "记录交易成交，做持仓估值与NAV计算，核对托管行估值，处理公司行动记录，核对披露完整性，输出交易与估值核对报告。",
+    "deliverable": "交易成交记录、持仓估值与NAV计算、托管对账表、披露核对记录。",
+    "metric": "交易笔数；估值与托管一致率；NAV差错数应为0；披露完整率。原始记录为成交、估值与托管对账。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["financial", "invest"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "valuation"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-compliance-audit",
+   "name": "合规稽查与法规核对",
+   "jdKeywords": ["合规", "稽查", "法规", "监控", "compliance", "audit", "regulation"],
+   "roles": [{"roleId": "compliance-officer", "direction": "合规稽查与监控", "priority": 1}],
+   "fields": {
+    "object": "合规制度与法规清单、合规监控指标、稽查底稿、违规发现台账、整改跟踪与合规报告。",
+    "method": "建合规制度映射法规要求，设合规监控指标实时监测，按稽查计划抽查业务合规性，登记违规发现并跟踪整改，出具合规报告。适用于合规稽查，工具为合规系统、法规库与稽查模板。",
+    "judgment": "区分法规适用错、监控盲区、违规误判、整改不闭环；看合规覆盖是否完整、整改是否有效。法规映射完整、监控覆盖关键风险、违规判定有据、整改闭环，才算通过。",
+    "internTask": "维护合规制度与法规映射，监控合规指标，按稽查计划抽查业务并编底稿，登记违规发现跟踪整改，输出合规稽查报告。",
+    "deliverable": "合规制度与法规映射、合规监控记录、稽查底稿、违规台账与整改跟踪。",
+    "metric": "稽查项数；合规监控覆盖率；违规发现数；整改闭环率。原始记录为法规库、稽查底稿与整改记录。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["compliance", "regulat"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["standard", "regulat"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-mgmt-accounting",
+   "name": "管理会计与预算分析",
+   "jdKeywords": ["管理会计", "预算", "绩效", "BP", "management accounting", "budget", "FP&A"],
+   "roles": [
+    {"roleId": "finance-bp", "direction": "管理会计与预算", "priority": 1},
+    {"roleId": "cost-management", "direction": "绩效与预算管理", "priority": 1}
+   ],
+   "fields": {
+    "object": "预算模型、实际与预算差异分析、滚动预测、业务指标看板、经营分析报告。",
+    "method": "编年度预算与滚动预测，做实际与预算差异分析（量差、价差），按业务驱动因素归因，输出经营分析支撑业务决策。适用于管理会计与财务BP，工具为预算系统、差异分析模板与BI看板。",
+    "judgment": "区分预算假设偏差、差异归因错误（量价混淆）、预测失真；看差异是否可解释、预测是否可靠。预算假设有依据、差异量价归因清晰、滚动预测可靠、分析支撑决策，才算通过。",
+    "internTask": "协助编预算与滚动预测，做实际预算差异分析并量价归因，维护业务指标看板，起草经营分析报告支撑业务决策。",
+    "deliverable": "预算与滚动预测模型、差异分析、业务指标看板、经营分析报告。",
+    "metric": "预算科目数；差异归因覆盖率；预测准确率；预算偏差率。原始记录为预算、实际数据与差异分析。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["financial", "budget"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "ratio"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-industry-research",
+   "name": "行业研究与可比基准",
+   "jdKeywords": ["行业研究", "供需", "可比", "基准", "industry research", "benchmark", "supply demand"],
+   "roles": [{"roleId": "industry-research-analyst", "direction": "行业指标与供需口径核对", "priority": 1}],
+   "fields": {
+    "object": "行业数据与研报、供需指标、公司分组与可比基准、来源与口径追溯、行业研究报告。",
+    "method": "采集行业供需与竞争数据，核对指标口径与来源，建公司分组与可比基准，做行业趋势与竞争格局分析，追溯数据出处。适用于行业研究，工具为行业数据库、可比模板与来源追溯。",
+    "judgment": "区分口径不一致、来源不可靠、可比选择不当、趋势误判；看数据是否可追溯、可比是否合理。口径统一、来源可追溯、可比选择合理、趋势分析有数据支撑，才算通过。",
+    "internTask": "采集行业供需数据并核对口径来源，建公司分组与可比基准，分析行业趋势与竞争格局，追溯数据出处，输出行业研究报告。",
+    "deliverable": "行业供需数据、公司分组与可比基准、来源口径追溯、行业研究报告。",
+    "metric": "覆盖行业指标数；来源可追溯率；可比公司数；口径冲突数应为0。原始记录为行业数据、来源与可比基准。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["financial", "research"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "industry"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-bank-counter",
+   "name": "柜面业务与合规核对",
+   "jdKeywords": ["柜面", "银行", "业务", "合规", "banking", "counter", "teller"],
+   "roles": [{"roleId": "banking-operations", "direction": "柜面与业务办理", "priority": 1}],
+   "fields": {
+    "object": "柜面业务凭证、客户身份核验、业务办理记录、反洗钱筛查、日终轧账与合规核对。",
+    "method": "按操作规程办理柜面业务（开户、存取、转账），做客户身份核验与反洗钱筛查，复核凭证要素，日终轧账核对现金与流水，确保合规留痕。适用于银行柜面，工具为核心系统、身份核验与反洗钱系统。",
+    "judgment": "区分身份核验缺失、凭证要素错、反洗钱漏筛、轧账不平；看业务是否合规、账款是否相符。身份核验完整、凭证要素正确、反洗钱筛查到位、日终账款相符，才算通过。",
+    "internTask": "按规程办理柜面业务并核验客户身份，做反洗钱筛查，复核凭证要素，日终轧账核对现金流水，登记业务记录，输出柜面合规核对记录。",
+    "deliverable": "柜面业务凭证与记录、身份核验与反洗钱筛查、日终轧账表、合规核对记录。",
+    "metric": "业务笔数；身份核验完整率；反洗钱筛查率；轧账差错数应为0。原始记录为凭证、核验记录与轧账。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["bank", "customer"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "record"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-fin-product",
+   "name": "金融产品规则与风控建模",
+   "jdKeywords": ["金融产品", "规则", "风控", "financial product", "rules", "risk control"],
+   "roles": [{"roleId": "financial-product-manager", "direction": "业务规则与风控约束建模", "priority": 1}],
+   "fields": {
+    "object": "金融产品需求、业务规则与风控约束、用户旅程、产品验收标准、数据来源治理。",
+    "method": "拆解金融产品业务规则与风控约束（额度、利率、准入），建规则模型，设计用户旅程与验收标准，治理产品数据来源与口径。适用于金融产品管理，工具为规则引擎、PRD与数据治理。",
+    "judgment": "区分规则冲突、风控约束遗漏、旅程断点、数据口径不清；看规则是否完备、风控是否覆盖。规则无冲突、风控约束完整、旅程可验收、数据来源口径清晰，才算通过。",
+    "internTask": "拆解金融产品业务规则与风控约束并建模，设计用户旅程与验收标准，治理数据来源口径，跑规则测试，输出产品需求与验收文档。",
+    "deliverable": "金融产品PRD、业务规则与风控模型、用户旅程与验收标准、数据来源治理记录。",
+    "metric": "规则项数；风控约束覆盖率；规则冲突数应为0；验收项通过率。原始记录为PRD、规则模型与测试。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["software", "design"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "risk"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-fin-sales",
+   "name": "金融产品合规销售",
+   "jdKeywords": ["金融销售", "合规", "适当性", "续期", "financial sales", "suitability", "compliance"],
+   "roles": [
+    {"roleId": "financial-sales", "direction": "金融产品合规销售", "priority": 1},
+    {"roleId": "financial-advisor", "direction": "客户财务数据沟通", "priority": 2}
+   ],
+   "fields": {
+    "object": "客户风险测评、产品适当性匹配、销售记录与双录、合规话术、续期与售后管理。",
+    "method": "按适当性管理做客户风险测评与产品匹配，合规销售并双录留痕，揭示风险不误导，做续期与售后客户管理。适用于金融产品销售，工具为适当性系统、双录设备与CRM。",
+    "judgment": "区分适当性错配（高风险产品卖低风险客户）、误导销售、双录缺失、风险揭示不足；看匹配是否合规、留痕是否完整。适当性匹配正确、风险揭示充分、双录完整、无误导销售，才算通过。",
+    "internTask": "做客户风险测评与产品适当性匹配，合规销售并双录留痕，充分揭示风险，管理续期与售后，输出合规销售记录。",
+    "deliverable": "客户风险测评与适当性匹配、销售双录记录、风险揭示书、续期管理记录。",
+    "metric": "销售笔数；适当性匹配准确率；双录完整率；误导投诉数应为0。原始记录为测评、双录与销售记录。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["financial", "sales"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "customer"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-insurance-ops",
+   "name": "保险业务流程运营",
+   "jdKeywords": ["保险运营", "契约", "督导", "insurance operations", "policy", "service"],
+   "roles": [{"roleId": "insurance-operations", "direction": "保险业务流程运营", "priority": 1}],
+   "fields": {
+    "object": "保险契约流程、保全与理赔操作、业务督导记录、客户契约服务、运营质量指标。",
+    "method": "运营保险契约全流程（投保、保全、理赔、续期），做业务督导与质量抽检，管理客户契约服务记录，监控运营时效与质量。适用于保险运营，工具为契约系统、督导模板与质量看板。",
+    "judgment": "区分流程超时、操作差错、督导盲区、服务记录缺失；看时效是否达标、操作是否合规。流程时效达标、操作合规无差错、督导覆盖关键节点、服务记录完整，才算通过。",
+    "internTask": "运营保险契约流程并监控时效，做业务督导与质量抽检，管理客户契约服务记录，统计运营质量指标，输出保险运营报告。",
+    "deliverable": "契约流程运营记录、业务督导与抽检记录、客户服务记录、运营质量报告。",
+    "metric": "契约处理件数；流程时效达标率；操作差错率；督导覆盖率。原始记录为契约系统、督导与质量数据。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["insurance", "customer"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "service"], "supports": ["method", "judgment"]}
+   ]
+  }
+ ]
+}

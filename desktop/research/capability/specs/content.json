@@ -1,0 +1,242 @@
+{
+ "family": "content",
+ "capabilities": [
+  {
+   "id": "cap-editing",
+   "name": "选题与稿件编辑",
+   "jdKeywords": ["编辑", "选题", "稿件", "审校", "editing", "manuscript", "proofreading"],
+   "roles": [{"roleId": "editor", "direction": "选题与稿件编辑", "priority": 1}],
+   "fields": {
+    "object": "稿件与选题、编辑规范、审校记录（事实、逻辑、文字）、改稿意见、发布稿。",
+    "method": "按选题策划组织稿件，做事实核查、逻辑梳理与文字审校，提改稿意见与作者沟通，按编辑规范定稿。适用于内容编辑，工具为编辑规范、审校清单与协作平台。",
+    "judgment": "区分事实错误、逻辑漏洞、文字硬伤、导向风险；看稿件是否准确合规可读。事实核实、逻辑通顺、文字规范、导向合规，才算通过。",
+    "internTask": "按选题组织稿件，做事实核查与文字审校，提改稿意见与作者沟通，按规范定稿，输出审校记录与发布稿。",
+    "deliverable": "选题与稿件、审校记录、改稿意见、定稿发布稿。",
+    "metric": "编辑稿件数；事实差错率；审校覆盖率；改稿轮次。原始记录为稿件、审校清单与改稿。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["edit", "writ"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["review", "content"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-content-compliance",
+   "name": "内容合规与伦理审核",
+   "jdKeywords": ["合规", "伦理", "审核", "事实核查", "compliance", "ethics", "fact-check"],
+   "roles": [
+    {"roleId": "editor", "direction": "合规与伦理审核", "priority": 1},
+    {"roleId": "journalist", "direction": "事实核查与信源", "priority": 2}
+   ],
+   "fields": {
+    "object": "内容合规清单、信源核实记录、版权与肖像权核查、伦理审查、合规审核报告。",
+    "method": "按法规与伦理规范审核内容（导向、事实、版权、隐私、肖像），核实信源可靠性，查版权授权，做伦理审查并留痕。适用于内容合规，工具为合规清单、信源核查与版权库。",
+    "judgment": "区分导向风险、事实失实、版权侵权、隐私泄露；看内容是否合法合规合伦理。导向合规、事实有据、版权授权完整、隐私保护到位，才算通过。",
+    "internTask": "按合规清单审核内容导向与事实，核实信源，查版权与肖像授权，做伦理审查并留痕，输出合规审核报告。",
+    "deliverable": "内容合规审核清单、信源核实记录、版权授权核查、合规审核报告。",
+    "metric": "审核内容数；合规通过率；信源核实率；版权侵权数应为0。原始记录为合规清单、信源与授权。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["edit", "review"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["legal", "content"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-screenwriting",
+   "name": "叙事结构与人物创作",
+   "jdKeywords": ["编剧", "叙事", "人物", "剧本", "screenwriting", "narrative", "character"],
+   "roles": [{"roleId": "screenwriter", "direction": "叙事结构与人物", "priority": 1}],
+   "fields": {
+    "object": "故事大纲、人物小传、分场剧本、叙事结构（三幕、节拍表）、改稿记录。",
+    "method": "用叙事结构（三幕剧、节拍表）搭建故事，写人物小传与弧光，编分场剧本与对白，按反馈改稿打磨节奏与冲突。适用于剧本创作，工具为剧本格式、结构模板与改稿协作。",
+    "judgment": "区分结构失衡、人物动机不足、冲突薄弱、对白失真；看叙事是否完整有张力。结构完整节奏合理、人物动机可信、冲突有张力、对白符合人物，才算通过。",
+    "internTask": "搭故事大纲与节拍表，写人物小传与分场剧本，按反馈改稿打磨节奏冲突，输出剧本与改稿记录。",
+    "deliverable": "故事大纲与节拍表、人物小传、分场剧本、改稿记录。",
+    "metric": "剧本场次；结构完整度；改稿轮次；人物弧光覆盖率。原始记录为大纲、剧本与改稿。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["writ", "creative"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["narrative", "story"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-directing",
+   "name": "镜头叙事与现场统筹",
+   "jdKeywords": ["导演", "镜头", "叙事", "现场", "directing", "shot", "storyboard"],
+   "roles": [{"roleId": "director", "direction": "镜头与叙事顺序", "priority": 1}],
+   "fields": {
+    "object": "分镜脚本、镜头设计、现场调度、成片观感、叙事节奏把控记录。",
+    "method": "按剧本做分镜与镜头设计（景别、运镜、轴线），现场调度演员与机位，把控叙事节奏与成片观感，与剪辑对口径。适用于导演工作，工具为分镜工具、现场调度与监看。",
+    "judgment": "区分镜头语言不当、轴线越界、节奏失控、现场调度混乱；看成片是否传达叙事意图。镜头语言服务叙事、轴线正确、节奏合理、现场调度有序，才算通过。",
+    "internTask": "按剧本做分镜与镜头设计，协助现场调度演员机位，把控叙事节奏，与剪辑对口径，输出分镜与现场统筹记录。",
+    "deliverable": "分镜脚本、镜头设计、现场调度记录、成片观感与节奏把控记录。",
+    "metric": "分镜镜头数；现场调度效率；叙事节奏达标；轴线违规数应为0。原始记录为分镜、现场与成片。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["direct", "film"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["production", "media"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-video-edit",
+   "name": "剪辑叙事与素材整理",
+   "jdKeywords": ["剪辑", "素材", "叙事", "粗剪", "video editing", "footage", "assembly"],
+   "roles": [{"roleId": "video-editor", "direction": "粗剪与素材整理", "priority": 1}],
+   "fields": {
+    "object": "拍摄素材、素材场记与分类、粗剪与精剪工程、叙事顺序、剪辑输出。",
+    "method": "整理素材按场记分类标记，粗剪搭叙事结构，精剪打磨节奏与转场，调色混音输出，与制作团队对口径。适用于视频剪辑，工具为剪辑软件（Premiere/Resolve）、素材管理与输出。",
+    "judgment": "区分叙事断裂、节奏拖沓、转场生硬、素材误用；看剪辑是否流畅传达叙事。叙事连贯、节奏合理、转场自然、素材使用准确，才算通过。",
+    "internTask": "整理分类素材并标记，粗剪搭叙事结构，精剪打磨节奏转场，调色混音输出，与团队对口径，输出剪辑工程与成片。",
+    "deliverable": "素材分类与场记、粗剪精剪工程、剪辑成片、输出与对口径记录。",
+    "metric": "剪辑素材量；成片时长；叙事连贯度；改剪轮次。原始记录为素材、剪辑工程与成片。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["video", "edit"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["film", "production"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-journalism",
+   "name": "选题采访与事实核查",
+   "jdKeywords": ["记者", "采访", "选题", "信源", "journalism", "interview", "reporting"],
+   "roles": [{"roleId": "journalist", "direction": "选题与采访", "priority": 1}],
+   "fields": {
+    "object": "新闻选题、采访提纲与记录、信源核实、多平台稿件、事实核查记录。",
+    "method": "按新闻价值定选题，做采访提纲与多信源采访，交叉核实事实，写多平台稿件（消息、深度、新媒体），做事实核查与信源保护。适用于新闻采编，工具为采访工具、信源核查与稿件平台。",
+    "judgment": "区分信源单一、事实失实、导向偏差、信源泄露；看报道是否真实平衡。多信源交叉核实、事实准确、报道平衡、信源保护到位，才算通过。",
+    "internTask": "按新闻价值定选题做采访提纲，多信源采访并交叉核实，写多平台稿件，做事实核查与信源保护，输出稿件与核查记录。",
+    "deliverable": "新闻选题与采访记录、信源核实、多平台稿件、事实核查记录。",
+    "metric": "稿件数；信源核实率；事实差错率；多平台覆盖数。原始记录为采访、信源与稿件。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["journal", "report"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["writ", "research"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-audio-production",
+   "name": "录音混音与声音设计",
+   "jdKeywords": ["录音", "混音", "声音", "音频", "audio", "mixing", "sound design"],
+   "roles": [{"roleId": "audio-production", "direction": "录音与混音", "priority": 1}],
+   "fields": {
+    "object": "录音素材、混音工程、声音设计、多语言音频输出、响度与音质标准。",
+    "method": "用话筒与录音设备采集音频，做降噪、EQ、压缩混音，设计声音元素，按响度标准（LUFS）输出多语言版本。适用于音频制作，工具为DAW、录音设备与响度表。",
+    "judgment": "区分录音噪声、混音失衡、响度超标、相位问题；看音质是否达标。录音干净、混音平衡、响度符合标准、无相位问题，才算通过。",
+    "internTask": "采集录音素材做降噪，混音EQ压缩平衡，设计声音元素，按LUFS标准输出多语言版本，输出混音工程与音质报告。",
+    "deliverable": "录音素材、混音工程、声音设计、多语言输出与音质报告。",
+    "metric": "音频时长；响度达标率；信噪比；混音改稿轮次。原始记录为录音、混音工程与响度测量。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["audio", "sound"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["equipment", "production"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-production-crew",
+   "name": "灯光与现场设备操作",
+   "jdKeywords": ["灯光", "现场", "设备", "摄制", "lighting", "crew", "equipment"],
+   "roles": [{"roleId": "production-crew", "direction": "灯光与现场设备", "priority": 1}],
+   "fields": {
+    "object": "灯光器材、布光方案、现场设备、安全操作规程、摄制配合记录。",
+    "method": "按拍摄需求做布光方案（主光、辅光、轮廓光），操作灯光与摄制设备，遵守现场安全与用电规程，配合导演摄影实现画面。适用于现场灯光，工具为灯光器材、控台与安全规程。",
+    "judgment": "区分布光不当（曝光或色温错）、设备故障、用电安全隐患、配合偏差；看画面是否达标且安全。布光符合画面需求、设备正常、用电安全、配合到位，才算通过。",
+    "internTask": "按拍摄需求做布光方案，操作灯光设备，遵守安全用电规程，配合导演摄影，记录摄制配合，输出布光与现场记录。",
+    "deliverable": "布光方案、灯光设备操作记录、安全规程执行、摄制配合记录。",
+    "metric": "布光场次；曝光色温达标率；安全事故数应为0；设备故障数。原始记录为布光方案、现场与安全记录。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["equipment", "media"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["production", "camera"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-film-produce",
+   "name": "制片预算进度与协调",
+   "jdKeywords": ["制片", "预算", "进度", "协调", "producing", "budget", "schedule"],
+   "roles": [{"roleId": "film-producer", "direction": "制片预算与进度管理", "priority": 1}],
+   "fields": {
+    "object": "制片预算、摄制进度计划、团队与资源协调、交付验收、合规核对记录。",
+    "method": "编制制片预算与摄制进度，协调团队、场地与资源，监控进度与成本，组织交付验收与合规核对。适用于制片管理，工具为预算表、进度计划与资源协调。",
+    "judgment": "区分预算超支、进度延期、资源冲突、交付不达标；看制片是否受控。预算受控、进度按期、资源协调到位、交付验收合规，才算通过。",
+    "internTask": "编制制片预算与进度计划，协调团队场地资源，监控进度成本，组织交付验收与合规核对，输出制片管理报告。",
+    "deliverable": "制片预算与进度计划、资源协调记录、交付验收、合规核对记录。",
+    "metric": "预算执行偏差；进度按期率；资源冲突数；交付验收通过率。原始记录为预算、进度与验收。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["produc", "film"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["budget", "coordinat"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-translation",
+   "name": "笔译口译与质量控制",
+   "jdKeywords": ["翻译", "笔译", "口译", "本地化", "translation", "interpreting", "localization"],
+   "roles": [{"roleId": "translator", "direction": "翻译与质控", "priority": 1}],
+   "fields": {
+    "object": "源语文本、术语库与翻译记忆、译文、审校记录、口译现场与质量评估。",
+    "method": "用术语库与翻译记忆保证一致性，按信达雅做笔译，口译做听辨记忆与表达，经审校与质量评估（错误率、术语一致）交付。适用于翻译，工具为CAT工具、术语库与质量评估。",
+    "judgment": "区分误译漏译、术语不一致、文化不适、口译信息丢失；看译文是否准确流畅一致。无重大误译漏译、术语一致、文化适配、口译信息完整，才算通过。",
+    "internTask": "用CAT工具与术语库做笔译，保证术语一致，经审校修订，口译做听辨表达，做质量评估，输出译文与审校记录。",
+    "deliverable": "译文与术语库、审校记录、口译记录、翻译质量评估报告。",
+    "metric": "翻译字数；术语一致率；错误率；审校通过率。原始记录为源文、译文、术语库与审校。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["translat", "interpret"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["language", "writ"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-publishing",
+   "name": "出版发行与读者增长",
+   "jdKeywords": ["出版", "发行", "订阅", "版权", "publishing", "distribution", "subscription"],
+   "roles": [{"roleId": "publishing-distribution", "direction": "多渠道发行与排期", "priority": 1}],
+   "fields": {
+    "object": "出版计划、多渠道发行排期、订阅与读者数据、版权合同、发行效果报告。",
+    "method": "制定出版与多渠道发行排期，管理订阅与读者增长，处理版权合同与合规，分析发行效果优化渠道。适用于出版发行，工具为发行平台、订阅系统与版权管理。",
+    "judgment": "区分发行渠道错配、订阅流失、版权风险、排期冲突；看发行是否有效合规。渠道匹配内容、订阅增长、版权合规、排期协调，才算通过。",
+    "internTask": "制定出版发行排期，管理订阅与读者增长，处理版权合同合规，分析发行效果优化渠道，输出出版发行报告。",
+    "deliverable": "出版发行排期、订阅与读者数据、版权合同记录、发行效果报告。",
+    "metric": "发行渠道数；订阅增长率；版权合规率；发行准时率。原始记录为发行排期、订阅与版权。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["publish", "media"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["sales", "distribut"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-screen-research",
+   "name": "题材调研与素材积累",
+   "jdKeywords": ["题材", "调研", "素材", "research", "subject", "material"],
+   "roles": [{"roleId": "screenwriter", "direction": "题材调研", "priority": 1}],
+   "fields": {
+    "object": "题材背景资料、田野调研记录、人物原型素材、参考文献、调研分析报告。",
+    "method": "按题材做背景调研（历史、行业、地域），田野采访积累人物原型与细节，整理参考文献与素材库，支撑剧本真实性。适用于题材调研，工具为调研方法、采访与素材管理。",
+    "judgment": "区分背景失实、素材刻板、调研不足、细节失真；看题材是否真实可信。背景核实、素材真实多元、调研充分、细节可信，才算通过。",
+    "internTask": "按题材做背景调研与田野采访，积累人物原型与细节素材，整理参考文献与素材库，输出题材调研分析报告。",
+    "deliverable": "题材背景资料、田野调研记录、人物原型素材库、调研分析报告。",
+    "metric": "调研题材数；信源核实率；素材积累量；背景准确度。原始记录为调研、采访与素材库。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["writ", "research"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["creative", "investigat"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-multiplatform-publish",
+   "name": "多平台发布与品牌口径",
+   "jdKeywords": ["多平台", "发布", "品牌口径", "multi-platform", "publishing", "brand voice"],
+   "roles": [{"roleId": "editor", "direction": "多平台发布与品牌口径", "priority": 1}],
+   "fields": {
+    "object": "多平台内容版本、品牌口径规范、发布排期、受众数据、内容表现复盘。",
+    "method": "按各平台特性改编内容版本，统一品牌口径，配置发布排期，追踪受众数据驱动内容迭代。适用于多平台内容发布，工具为内容管理、品牌规范与数据看板。",
+    "judgment": "区分平台口径不一、品牌偏离、排期冲突、数据误读；看内容是否一致且有效。各平台口径统一、品牌一致、排期协调、数据驱动迭代，才算通过。",
+    "internTask": "按平台改编内容版本统一品牌口径，配置发布排期，追踪受众数据，复盘内容表现迭代，输出多平台发布报告。",
+    "deliverable": "多平台内容版本、品牌口径核对、发布排期、内容表现复盘。",
+    "metric": "平台数；口径一致率；发布准时率；内容互动率。原始记录为内容版本、品牌规范与数据。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["edit", "media"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["content", "communicat"], "supports": ["method", "judgment"]}
+   ]
+  }
+ ]
+}

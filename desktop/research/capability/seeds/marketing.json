@@ -1,0 +1,892 @@
+{
+ "family": "marketing",
+ "capabilities": [
+  {
+   "id": "cap-campaign-plan",
+   "name": "整合营销活动规划与交付",
+   "jdKeywords": [
+    "营销",
+    "活动",
+    "策划",
+    "整合",
+    "campaign",
+    "marketing",
+    "promotion"
+   ],
+   "roles": [
+    {
+     "roleId": "marketing-specialist",
+     "direction": "整合营销活动规划与交付",
+     "priority": 1
+    },
+    {
+     "roleId": "marketing-pr-events-generalist",
+     "direction": "市场/公关/广告综合执行",
+     "priority": 1
+    },
+    {
+     "roleId": "store-promotion",
+     "direction": "促销与店内活动",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "营销活动目标与预算、整合传播方案、渠道排期、物料清单、活动交付与复盘报告。",
+    "method": "按目标拆解营销活动（拉新、转化、品牌），做整合传播方案与渠道排期，协调物料与资源，执行交付并监控进度，复盘效果。适用于营销活动管理，工具为项目计划、渠道排期表与效果看板。",
+    "judgment": "区分目标不清、渠道错配、预算超支、交付延期；看活动是否达目标、资源是否到位。目标可量化、渠道匹配受众、预算受控、按期交付且效果达标，才算通过。",
+    "internTask": "按目标制定营销活动方案与渠道排期，协调物料资源，跟踪执行进度与预算，收集效果数据，起草活动复盘报告。",
+    "deliverable": "整合营销活动方案、渠道排期与物料清单、预算执行记录、活动复盘报告。",
+    "metric": "活动数；目标达成率；预算执行偏差；按期交付率。原始记录为活动方案、排期与效果数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "marketing",
+      "plan"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "promot",
+      "campaign"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-campaign-attribution",
+   "name": "活动效果评估与归因",
+   "jdKeywords": [
+    "效果",
+    "归因",
+    "ROI",
+    "获客成本",
+    "attribution",
+    "ROI",
+    "CAC"
+   ],
+   "roles": [
+    {
+     "roleId": "marketing-specialist",
+     "direction": "活动效果评估与归因",
+     "priority": 1
+    },
+    {
+     "roleId": "ad-placement-specialist",
+     "direction": "转化归因与获客成本",
+     "priority": 1
+    },
+    {
+     "roleId": "event-planner",
+     "direction": "活动复盘与效果测量",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "活动投放数据、转化漏斗、归因模型（首末次、线性、数据驱动）、获客成本与ROI、效果评估报告。",
+    "method": "建转化漏斗追踪各渠道贡献，用归因模型分配转化功劳，计算获客成本CAC与ROI，做增量实验验证真实效果，输出评估与优化建议。适用于营销效果评估，工具为分析平台、归因模型与实验工具。",
+    "judgment": "区分归因偏差（模型选择不当）、相关误为因果、CAC口径错、ROI虚高；看归因是否合理、增量是否验证。归因模型合理、增量实验验证、CAC与ROI口径准确、结论可指导优化，才算通过。",
+    "internTask": "追踪活动转化漏斗，用归因模型分配渠道贡献，计算CAC与ROI，做增量实验验证，分析渠道效率，输出效果评估与归因报告。",
+    "deliverable": "转化漏斗分析、归因模型与渠道贡献、CAC与ROI计算、效果评估报告。",
+    "metric": "评估活动数；渠道归因覆盖率；CAC；ROI；增量实验显著性。原始记录为投放数据、转化与归因输出。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "marketing",
+      "analy"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "data",
+      "measure"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-audience-research",
+   "name": "受众研究与定位",
+   "jdKeywords": [
+    "受众",
+    "定位",
+    "用户研究",
+    "细分",
+    "audience",
+    "segmentation",
+    "positioning"
+   ],
+   "roles": [
+    {
+     "roleId": "marketing-specialist",
+     "direction": "受众研究与定位",
+     "priority": 1
+    },
+    {
+     "roleId": "market-research-analyst",
+     "direction": "调研设计",
+     "priority": 2
+    },
+    {
+     "roleId": "brand-planner",
+     "direction": "品牌定位与一致性",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "受众调研数据、用户画像、市场细分、定位策略、受众研究报告。",
+    "method": "用问卷、访谈与行为数据做受众研究，按人口、行为、需求细分市场，建用户画像，定目标受众与定位策略。适用于受众洞察，工具为调研工具、聚类分析与画像模板。",
+    "judgment": "区分样本偏差、细分过度或不足、画像刻板、定位与需求脱节；看细分是否有据、定位是否匹配需求。样本代表性好、细分有数据支撑、画像真实、定位匹配目标需求，才算通过。",
+    "internTask": "设计受众调研收集数据，做市场细分与聚类，建用户画像，分析目标受众需求，起草定位策略与受众研究报告。",
+    "deliverable": "受众调研数据、市场细分与用户画像、定位策略、受众研究报告。",
+    "metric": "调研样本数；细分群数；画像覆盖率；定位需求匹配度。原始记录为调研数据、聚类与画像。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "market",
+      "research"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "consumer",
+      "analy"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-media-mix",
+   "name": "媒介组合与渠道选择",
+   "jdKeywords": [
+    "媒介",
+    "渠道",
+    "组合",
+    "投放",
+    "media",
+    "channel",
+    "mix"
+   ],
+   "roles": [
+    {
+     "roleId": "media-planner",
+     "direction": "媒介组合与渠道选择",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "媒介渠道数据（覆盖、成本、受众）、媒介组合方案、触达与频次预测、渠道选择依据。",
+    "method": "按目标受众与预算评估各媒介渠道的覆盖、成本与效率，建媒介组合优化触达与频次，用历史数据预测效果，定渠道选择与排期。适用于媒介策划，工具为媒介数据库、组合优化模型与排期表。",
+    "judgment": "区分渠道受众错配、组合冗余、频次不足或过曝、成本估偏；看组合是否优化触达效率。渠道匹配受众、组合触达效率优化、频次合理、成本估算有据，才算通过。",
+    "internTask": "收集媒介渠道覆盖成本数据，建媒介组合方案预测触达频次，评估渠道效率，定渠道选择与排期，输出媒介组合方案。",
+    "deliverable": "媒介渠道评估、媒介组合方案、触达频次预测、渠道选择与排期。",
+    "metric": "评估渠道数；组合触达率；目标频次达标率；成本估算偏差。原始记录为媒介数据、组合模型与排期。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "media",
+      "market"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "plan",
+      "analy"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-media-budget",
+   "name": "媒介预算与投放复盘",
+   "jdKeywords": [
+    "预算",
+    "投放",
+    "复盘",
+    "media budget",
+    "spend",
+    "review"
+   ],
+   "roles": [
+    {
+     "roleId": "media-planner",
+     "direction": "媒介预算与投放复盘",
+     "priority": 1
+    },
+    {
+     "roleId": "ad-placement-specialist",
+     "direction": "渠道预算与投放复盘",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "媒介预算分配、投放执行数据、预算消耗与效果、投放复盘报告、预算调整依据。",
+    "method": "按渠道效率分配媒介预算，监控投放消耗与效果，做投放复盘分析超支与低效渠道，动态调整预算分配。适用于媒介预算管理，工具为投放平台、预算看板与复盘模板。",
+    "judgment": "区分预算超支、低效渠道占用、消耗与效果脱节、调整滞后；看预算是否高效、调整是否有据。预算受控、低效渠道及时优化、消耗效果匹配、调整有数据支撑，才算通过。",
+    "internTask": "按渠道效率分配预算，监控投放消耗与效果，复盘超支与低效渠道，提出预算调整建议，输出投放复盘报告。",
+    "deliverable": "媒介预算分配、投放消耗与效果监控、投放复盘报告、预算调整建议。",
+    "metric": "预算执行率；渠道ROI；超支率；低效渠道优化数。原始记录为预算、投放数据与复盘。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "media",
+      "budget"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "analy",
+      "measure"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-brand-position",
+   "name": "品牌定位与一致性管理",
+   "jdKeywords": [
+    "品牌",
+    "定位",
+    "一致性",
+    "brand",
+    "positioning",
+    "identity"
+   ],
+   "roles": [
+    {
+     "roleId": "brand-planner",
+     "direction": "品牌定位与一致性",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "品牌定位文档、品牌识别规范（视觉、语调）、品牌资产、一致性审核记录、品牌健康度指标。",
+    "method": "定品牌定位与核心价值，建品牌识别规范（视觉、语调、信息），审核各触点品牌一致性，监测品牌健康度（认知、联想、忠诚）。适用于品牌管理，工具为品牌规范、审核清单与品牌追踪。",
+    "judgment": "区分定位模糊、识别不一致、信息偏离、品牌稀释；看各触点是否符合规范。定位清晰差异化、各触点识别一致、信息符合核心价值、品牌健康度稳定，才算通过。",
+    "internTask": "维护品牌定位与识别规范，审核各触点品牌一致性并标记偏离，监测品牌健康度指标，起草品牌一致性审核报告。",
+    "deliverable": "品牌定位与识别规范、品牌一致性审核记录、品牌健康度监测、品牌管理报告。",
+    "metric": "审核触点数；一致性达标率；品牌健康度指标；偏离整改数。原始记录为品牌规范、审核与追踪数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "brand",
+      "marketing"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "promot",
+      "identity"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-event-plan",
+   "name": "活动场次排期与现场统筹",
+   "jdKeywords": [
+    "活动",
+    "排期",
+    "现场",
+    "会展",
+    "event",
+    "scheduling",
+    "coordination"
+   ],
+   "roles": [
+    {
+     "roleId": "event-planner",
+     "direction": "场次与排期策划",
+     "priority": 1
+    },
+    {
+     "roleId": "marketing-pr-events-generalist",
+     "direction": "会展排期与资源协调",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "活动方案与排期、场地与供应商清单、现场执行手册、资源协调记录、活动交付报告。",
+    "method": "策划活动场次与排期，协调场地、供应商与物料，编现场执行手册与应急预案，统筹现场执行与人员分工，复盘交付。适用于活动执行，工具为项目排期、供应商管理与执行手册。",
+    "judgment": "区分排期冲突、资源不到位、现场突发、安全风险；看执行是否有序、应急是否有效。排期无冲突、资源到位、现场执行有序、应急预案可执行，才算通过。",
+    "internTask": "制定活动排期与场地供应商清单，编现场执行手册与应急预案，协调资源与人员分工，跟踪现场执行，输出活动交付报告。",
+    "deliverable": "活动排期与供应商清单、现场执行手册、资源协调记录、活动交付报告。",
+    "metric": "活动场次；排期冲突数应为0；资源到位率；现场问题数。原始记录为排期、供应商与执行记录。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1121.00",
+     "expect": [
+      "event",
+      "plan"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1121.00",
+     "expect": [
+      "coordinat",
+      "meeting"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-ad-creative-test",
+   "name": "创意对照与投放优化",
+   "jdKeywords": [
+    "创意",
+    "对照",
+    "投放",
+    "AB",
+    "creative",
+    "A/B",
+    "optimization"
+   ],
+   "roles": [
+    {
+     "roleId": "ad-placement-specialist",
+     "direction": "创意对照与投放优化",
+     "priority": 1
+    },
+    {
+     "roleId": "ad-creative",
+     "direction": "创意效果复盘",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "广告创意素材、AB对照实验、点击与转化数据、创意效果排名、投放优化记录。",
+    "method": "制作多版创意做AB对照实验，按点击率与转化率评估创意效果，迭代优胜创意，优化出价与定向提升投放效率。适用于广告创意优化，工具为投放平台、AB实验与效果看板。",
+    "judgment": "区分创意疲劳、对照不公平、样本不足、优化过拟合；看实验是否显著、优化是否可持续。AB对照公平且显著、优胜创意可复用、投放效率提升、无创意疲劳，才算通过。",
+    "internTask": "制作多版广告创意，配置AB对照实验，按点击转化评估创意效果，迭代优胜创意并优化出价定向，输出创意效果与优化报告。",
+    "deliverable": "广告创意素材、AB对照实验报告、创意效果排名、投放优化记录。",
+    "metric": "创意版本数；AB实验显著性；点击率与转化率提升；创意疲劳周期。原始记录为创意、投放数据与实验输出。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.01",
+     "expect": [
+      "advertis",
+      "marketing"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.01",
+     "expect": [
+      "analy",
+      "test"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-ad-copy",
+   "name": "创意文案与素材制作",
+   "jdKeywords": [
+    "文案",
+    "创意",
+    "素材",
+    "copywriting",
+    "creative",
+    "content"
+   ],
+   "roles": [
+    {
+     "roleId": "ad-creative",
+     "direction": "创意与品牌口径",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "创意简报、文案与视觉素材、品牌口径规范、受众媒体匹配、素材交付与审核记录。",
+    "method": "按创意简报与品牌口径撰写文案、制作视觉素材，匹配受众与媒体特性，经审核交付，确保创意符合品牌与合规。适用于广告创意制作，工具为设计工具、文案模板与审核流程。",
+    "judgment": "区分品牌口径偏离、受众错配、合规风险（夸大或违禁词）、素材质量；看创意是否合规且匹配。创意符合品牌口径、匹配受众媒体、无合规风险、素材质量达标，才算通过。",
+    "internTask": "按创意简报与品牌口径撰写文案制作素材，匹配受众媒体特性，跑合规审核，修订交付，输出创意素材与审核记录。",
+    "deliverable": "创意文案与视觉素材、品牌口径核对、合规审核记录、素材交付清单。",
+    "metric": "素材数；品牌口径达标率；合规审核通过率；受众匹配度。原始记录为创意简报、素材与审核。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-3043.04",
+     "expect": [
+      "writ",
+      "advertis"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-3043.04",
+     "expect": [
+      "creative",
+      "media"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-pr-media",
+   "name": "媒介关系与发布稿",
+   "jdKeywords": [
+    "公关",
+    "媒介",
+    "发布稿",
+    "PR",
+    "media relations",
+    "press release"
+   ],
+   "roles": [
+    {
+     "roleId": "public-relations-specialist",
+     "direction": "媒介沟通与素材审核",
+     "priority": 1
+    },
+    {
+     "roleId": "pr-manager",
+     "direction": "媒介关系与发布稿",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "媒介名单与关系、新闻稿与声明、发布渠道与覆盖、口径审核记录、传播效果监测。",
+    "method": "维护媒介关系，撰写新闻稿与声明并审核口径，选择发布渠道与时机，监测覆盖与转载，评估传播效果。适用于公关传播，工具为媒介库、发布平台与覆盖监测。",
+    "judgment": "区分口径不一致、事实错误、渠道错配、发布时机不当；看稿件是否准确合规、覆盖是否达目标。口径统一准确、事实核实、渠道匹配、覆盖达目标，才算通过。",
+    "internTask": "维护媒介名单，撰写新闻稿与声明并审核口径事实，选择渠道发布，监测覆盖转载，评估传播效果，输出公关传播报告。",
+    "deliverable": "新闻稿与声明、口径审核记录、发布渠道与覆盖监测、传播效果报告。",
+    "metric": "发布稿件数；媒体覆盖率；口径错误数应为0；转载量。原始记录为稿件、媒介库与覆盖监测。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-3031.00",
+     "expect": [
+      "public relations",
+      "media"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-3031.00",
+     "expect": [
+      "writ",
+      "communicat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-pr-monitor",
+   "name": "舆情监测与议题研判",
+   "jdKeywords": [
+    "舆情",
+    "监测",
+    "议题",
+    "危机",
+    "public opinion",
+    "monitoring",
+    "crisis"
+   ],
+   "roles": [
+    {
+     "roleId": "pr-manager",
+     "direction": "舆情监测",
+     "priority": 1
+    },
+    {
+     "roleId": "public-relations-specialist",
+     "direction": "议题研判与回应口径",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "舆情监测数据、议题与情感分析、危机预警、回应口径与声明、舆情研判报告。",
+    "method": "用舆情工具监测品牌相关声量与情感，研判议题走向与危机风险，定回应口径与声明，跟踪处置效果。适用于舆情管理，工具为舆情监测平台、情感分析与危机预案。",
+    "judgment": "区分噪声与真实危机、情感误判、回应口径不当、升级滞后；看预警是否及时、回应是否得体。预警及时准确、议题研判有据、回应口径合规得体、危机处置闭环，才算通过。",
+    "internTask": "监测品牌舆情声量与情感，研判议题与危机风险，起草回应口径与声明，跟踪处置效果，输出舆情研判报告。",
+    "deliverable": "舆情监测数据、议题与情感分析、危机预警与回应口径、舆情研判报告。",
+    "metric": "监测声量；预警及时率；情感分析准确率；危机处置闭环率。原始记录为舆情数据、情感分析与处置。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2031.00",
+     "expect": [
+      "public relations",
+      "monitor"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2031.00",
+     "expect": [
+      "analy",
+      "communicat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-market-survey",
+   "name": "调研设计与数据质量",
+   "jdKeywords": [
+    "调研",
+    "问卷",
+    "数据质量",
+    "survey",
+    "questionnaire",
+    "research"
+   ],
+   "roles": [
+    {
+     "roleId": "market-research-analyst",
+     "direction": "调研设计",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "调研方案与问卷、抽样设计、回收数据、数据质量校验、调研分析报告。",
+    "method": "按研究目标设计问卷与抽样方案，控制问卷信效度，回收数据做质量校验（无效问卷、逻辑矛盾），加权还原总体，统计分析。适用于市场调研，工具为问卷平台、抽样方法与统计软件。",
+    "judgment": "区分问卷引导性、抽样偏差、无效问卷、信效度不足；看数据是否代表总体、结论是否可靠。问卷无引导、抽样代表性好、无效问卷剔除、信效度达标，才算通过。",
+    "internTask": "设计调研问卷与抽样方案，回收数据做质量校验剔除无效问卷，加权还原总体，做统计分析，输出调研数据质量与分析报告。",
+    "deliverable": "调研方案与问卷、抽样设计、数据质量校验记录、调研分析报告。",
+    "metric": "回收问卷数；有效问卷率；抽样误差；问卷信度系数。原始记录为问卷、回收数据与校验。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "market",
+      "research"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "data",
+      "analy"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-market-segment",
+   "name": "市场分析与用户分群",
+   "jdKeywords": [
+    "市场分析",
+    "分群",
+    "洞察",
+    "market analysis",
+    "segmentation",
+    "insight"
+   ],
+   "roles": [
+    {
+     "roleId": "market-research-analyst",
+     "direction": "分析与分群",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "市场与用户数据、分群模型（聚类、RFM）、用户画像、市场洞察报告、分群策略建议。",
+    "method": "用聚类或RFM做用户分群，建各群画像与需求洞察，分析市场规模与竞争，输出分群策略与产品建议。适用于市场洞察，工具为统计软件、聚类模型与画像模板。",
+    "judgment": "区分分群无业务意义、画像失真、洞察主观、规模估算偏差；看分群是否可行动、洞察是否有据。分群可行动、画像有数据支撑、洞察客观、规模估算有据，才算通过。",
+    "internTask": "用聚类或RFM做用户分群，建各群画像与需求洞察，分析市场规模竞争，起草分群策略建议，输出市场洞察报告。",
+    "deliverable": "用户分群模型与画像、市场洞察、分群策略建议、市场分析报告。",
+    "metric": "分群数；分群可行动率；画像覆盖率；洞察数据支撑率。原始记录为用户数据、聚类与画像。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "market",
+      "analy"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "consumer",
+      "research"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-brand-launch",
+   "name": "品牌发布与跨渠道传播",
+   "jdKeywords": [
+    "品牌发布",
+    "传播",
+    "跨渠道",
+    "brand launch",
+    "communication",
+    "cross-channel"
+   ],
+   "roles": [
+    {
+     "roleId": "brand-planner",
+     "direction": "品牌发布与跨渠道传播",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "品牌发布方案、跨渠道传播排期、传播素材、覆盖与互动数据、品牌活动测量报告。",
+    "method": "策划品牌发布与跨渠道传播（自有、付费、赢得媒体），协调素材与排期，监测覆盖互动与品牌提升，测量活动效果。适用于品牌传播，工具为传播排期、素材库与效果监测。",
+    "judgment": "区分渠道信息不一致、排期冲突、覆盖不足、品牌提升不显著；看传播是否一致且达目标。跨渠道信息一致、排期协调、覆盖达目标、品牌提升可测量，才算通过。",
+    "internTask": "策划品牌发布跨渠道传播排期，协调素材，监测覆盖互动与品牌提升，测量活动效果，输出品牌传播测量报告。",
+    "deliverable": "品牌发布与传播排期、传播素材、覆盖互动监测、品牌活动测量报告。",
+    "metric": "传播渠道数；覆盖率；互动率；品牌提升度。原始记录为传播排期、素材与监测数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "brand",
+      "marketing"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "promot",
+      "media"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-event-conversion",
+   "name": "活动报名转化与复盘",
+   "jdKeywords": [
+    "报名",
+    "转化",
+    "活动复盘",
+    "registration",
+    "conversion",
+    "event review"
+   ],
+   "roles": [
+    {
+     "roleId": "event-planner",
+     "direction": "报名转化与现场协调",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "活动报名漏斗、报名与到场数据、现场签到、转化与满意度、活动复盘报告。",
+    "method": "追踪活动报名漏斗（曝光、报名、到场、转化），分析各环节流失，现场签到管理，收集满意度，复盘活动效果与ROI。适用于活动转化管理，工具为报名系统、签到工具与复盘模板。",
+    "judgment": "区分报名流失环节、到场率低、转化口径错、满意度偏差；看漏斗是否优化、效果是否达标。报名漏斗各环节可优化、到场率达标、转化口径准确、复盘有改进项，才算通过。",
+    "internTask": "追踪活动报名漏斗分析流失，管理现场签到，收集满意度与转化数据，计算活动ROI，起草活动复盘报告。",
+    "deliverable": "报名漏斗分析、签到与到场记录、满意度与转化数据、活动复盘报告。",
+    "metric": "报名数；到场率；转化率；满意度；活动ROI。原始记录为报名系统、签到与满意度。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1121.00",
+     "expect": [
+      "event",
+      "meeting"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1121.00",
+     "expect": [
+      "analy",
+      "measure"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  }
+ ]
+}

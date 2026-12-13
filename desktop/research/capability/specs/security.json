@@ -1,0 +1,131 @@
+{
+ "family": "security",
+ "capabilities": [
+  {
+   "id": "cap-security-arch",
+   "name": "安全架构与防护体系",
+   "jdKeywords": ["安全架构", "防护", "零信任", "security architecture", "zero trust", "defense"],
+   "roles": [{"roleId": "security-engineer", "direction": "安全架构与防护", "priority": 1}],
+   "fields": {
+    "object": "安全架构设计、威胁模型、防护控制（身份、网络、数据、应用）、安全基线、合规框架映射。",
+    "method": "用威胁建模（STRIDE）识别资产与威胁，按纵深防御与零信任设计身份、网络、数据、应用层控制，映射等保或NIST CSF合规框架，制定安全基线。适用于安全架构设计，工具为威胁建模工具、安全控制清单与合规框架。",
+    "judgment": "区分威胁遗漏、控制缺失或过度、合规映射缺口、架构单点；看威胁是否全覆盖、控制是否可落地。威胁模型覆盖关键资产、控制对应威胁、合规映射完整、基线可执行，才算通过。",
+    "internTask": "做威胁建模识别资产与威胁，设计分层安全控制并映射合规框架，制定安全基线，评审控制覆盖缺口，输出安全架构与威胁模型文档。",
+    "deliverable": "安全架构设计文档、威胁模型、安全控制清单、合规映射与安全基线。",
+    "metric": "威胁项数；控制覆盖率；合规映射缺口数应为0；基线项数。原始记录为威胁模型、控制清单与合规框架。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["security", "information"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["framework", "cyber"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-vuln-pentest",
+   "name": "漏洞挖掘与渗透测试",
+   "jdKeywords": ["漏洞", "渗透", "安全测试", "vulnerability", "penetration", "pentest"],
+   "roles": [{"roleId": "security-engineer", "direction": "漏洞与渗透测试", "priority": 1}],
+   "fields": {
+    "object": "目标系统、漏洞扫描结果、渗透测试用例、漏洞验证POC、风险评级与修复建议报告。",
+    "method": "用扫描器与手工渗透（OWASP方法）发现漏洞，验证POC确认可利用性，按CVSS评级风险，输出修复建议并复测验证；在授权范围内做测试。适用于安全测试，工具为扫描器、渗透工具与CVSS评分。",
+    "judgment": "区分误报（扫描器假阳）、真实可利用漏洞、风险评级偏差、修复无效；看POC是否可复现、评级是否准确。漏洞POC可复现、CVSS评级准确、修复建议可执行、复测确认修复，才算通过。",
+    "internTask": "在授权范围跑漏洞扫描与手工渗透，验证漏洞POC，按CVSS评级风险，编写修复建议并复测，输出渗透测试与漏洞报告。",
+    "deliverable": "渗透测试报告、漏洞POC与验证记录、CVSS风险评级、修复建议与复测记录。",
+    "metric": "测试系统数；确认漏洞数；误报率；高危漏洞修复率；复测通过率。原始记录为扫描结果、POC与复测输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["security", "test"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["security", "threat"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-incident-response",
+   "name": "安全事件响应与处置",
+   "jdKeywords": ["安全事件", "响应", "处置", "溯源", "incident response", "SOC", "forensics"],
+   "roles": [{"roleId": "security-engineer", "direction": "安全事件响应", "priority": 1}],
+   "fields": {
+    "object": "安全告警、事件时间线、IOC指标、处置与遏制记录、溯源分析报告、应急预案。",
+    "method": "按事件响应流程（准备、检测、遏制、根除、恢复、复盘）处置安全事件，提取IOC做溯源分析，遏制影响并根除威胁，恢复业务并无责复盘。适用于安全运营，工具为SIEM、EDR与事件响应平台。",
+    "judgment": "区分误报与真实入侵、遏制是否彻底、溯源是否准确、恢复是否带毒；看IOC是否清除、根因是否定位。事件定性准确、遏制彻底、IOC清除、根因定位、恢复验证无残留，才算通过。",
+    "internTask": "响应安全告警并定性，提取IOC做溯源分析，执行遏制与根除，记录事件时间线，验证恢复无残留，参与复盘，输出事件响应报告。",
+    "deliverable": "事件响应报告、事件时间线、IOC与溯源分析、处置与恢复验证记录。",
+    "metric": "事件数；平均响应时间MTTR；IOC清除率；误报率；复发事件数。原始记录为告警、SIEM日志与处置记录。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["security", "information"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["security", "incident"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-forensics",
+   "name": "电子数据取证与分析",
+   "jdKeywords": ["取证", "电子数据", "镜像", "forensics", "digital evidence", "disk image"],
+   "roles": [{"roleId": "security-forensics-analyst", "direction": "电子数据取证", "priority": 1}],
+   "fields": {
+    "object": "存储介质与内存、取证镜像、哈希校验、文件系统与日志分析、取证分析报告。",
+    "method": "按取证规范做只读镜像与哈希固定（MD5/SHA256），分析文件系统、注册表、日志与内存 artifacts，恢复删除数据，重建事件时间线，保证证据完整性。适用于电子取证，工具为取证镜像工具、分析平台与哈希校验。",
+    "judgment": "区分证据污染（写操作）、哈希不一致、artifacts误读、时间线错乱；看证据链是否完整、分析是否可复现。镜像哈希一致、操作只读可审计、artifacts解读准确、时间线可复现，才算通过。",
+    "internTask": "做只读取证镜像并哈希固定，分析文件系统日志与内存artifacts，恢复删除数据，重建事件时间线，记录取证操作链，输出取证分析报告。",
+    "deliverable": "取证镜像与哈希校验记录、artifacts分析、事件时间线、取证分析报告。",
+    "metric": "取证介质数；哈希一致率为100%；恢复数据项数；时间线重建准确率。原始记录为镜像、哈希、操作日志与分析输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["forensic", "evidence"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["analy", "investigat"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-evidence-chain",
+   "name": "证据链与司法鉴定",
+   "jdKeywords": ["证据链", "司法鉴定", "保管", "chain of custody", "forensic report", "admissibility"],
+   "roles": [{"roleId": "security-forensics-analyst", "direction": "证据链与司法鉴定", "priority": 1}],
+   "fields": {
+    "object": "证据保管链记录、证据登记台账、司法鉴定意见书、取证过程审计、证据可采性核查。",
+    "method": "建立证据保管链（chain of custody）逐环节登记交接与哈希，按司法鉴定规范出具意见书，记录取证过程可审计，核查证据可采性（合法性、真实性、关联性）。适用于司法鉴定，工具为证据管理系统与鉴定意见模板。",
+    "judgment": "区分保管链断裂、哈希变更、过程不可审计、可采性缺陷；看证据是否合法真实关联。保管链完整无断裂、哈希全程一致、过程可审计、可采性三性满足，才算通过。",
+    "internTask": "建立证据保管链逐环节登记交接与哈希，按规范起草司法鉴定意见书，记录取证过程审计轨迹，核查证据可采性，输出证据链与鉴定文档。",
+    "deliverable": "证据保管链记录、证据登记台账、司法鉴定意见书、取证过程审计与可采性核查。",
+    "metric": "证据项数；保管链完整率为100%；哈希一致率；可采性核查通过率。原始记录为保管链、哈希与鉴定意见。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["forensic", "evidence"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["record", "legal"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-content-risk",
+   "name": "内容风险分级审核",
+   "jdKeywords": ["内容审核", "风险分级", "违规", "content moderation", "risk", "policy"],
+   "roles": [{"roleId": "content-moderation", "direction": "风险分级审核", "priority": 1}],
+   "fields": {
+    "object": "待审内容（文本、图像、视频）、审核标准与风险分级、审核队列、违规判定记录、申诉复核。",
+    "method": "按审核标准对内容做风险分级（致命违规、限流、正常），机审加人审协同，记录违规判定依据，处理申诉复核，统计准确率与一致性。适用于内容安全审核，工具为审核平台、机审模型与质检抽样。",
+    "judgment": "区分致命违规与一般违规、误判（正常内容判违规）、漏判（违规放行）、标准歧义；看判定是否有依据、一致性是否达标。分级判定有依据、准确率达标、审核一致性达标、申诉复核闭环，才算通过。",
+    "internTask": "按审核标准对内容做风险分级判定，记录违规依据，处理申诉复核，参与质检抽样核对一致性，统计准确率，输出审核质量报告。",
+    "deliverable": "内容审核判定记录、风险分级台账、申诉复核记录、审核质量与一致性报告。",
+    "metric": "审核内容数；判定准确率；审核一致性Kappa；漏判率；申诉复核改判率。原始记录为审核队列、判定记录与质检抽样。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["customer", "information"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["security", "content"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-moderation-policy",
+   "name": "审核策略迭代与复盘",
+   "jdKeywords": ["审核策略", "迭代", "复盘", "moderation policy", "strategy", "review"],
+   "roles": [{"roleId": "content-moderation", "direction": "策略迭代", "priority": 1}],
+   "fields": {
+    "object": "审核策略规则、违规趋势数据、坏例样本集、策略评测集、策略迭代与效果复盘报告。",
+    "method": "分析违规趋势与坏例，迭代审核策略与机审规则，建策略评测集验证准召，灰度上线新策略并复盘效果（准确率、漏判、误伤）。适用于审核策略优化，工具为策略平台、评测集与效果看板。",
+    "judgment": "区分策略过严（误伤正常）、过松（漏判违规）、评测集偏差、灰度效果失真；看准召是否平衡、误伤是否可控。策略准召平衡、误伤在阈值内、评测集代表性好、灰度效果达标，才算通过。",
+    "internTask": "分析违规趋势与坏例样本，迭代审核策略规则，建评测集验证准召，灰度上线并监控误伤与漏判，复盘效果，输出策略迭代报告。",
+    "deliverable": "审核策略规则、坏例样本集、策略评测集、灰度效果与迭代复盘报告。",
+    "metric": "策略规则数；准确率与召回率；误伤率；漏判率；灰度效果达标率。原始记录为违规趋势、评测集与灰度监控。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["information", "analy"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["security", "monitor"], "supports": ["method", "judgment"]}
+   ]
+  }
+ ]
+}

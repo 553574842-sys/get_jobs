@@ -17,5 +17,5 @@ public class Locators {
 
     // 聊天相关元素（用于检测聊天窗口并关闭）
     public static final String CHAT_HEADER = ".__im_basic__header-wrap";
-    public static final String CHAT_CLOSE = "div.__im_basic__contacts-title svg";
+    public static final String CHAT_CLOSE = "button.ant-im-drawer-close, div.__im_basic__contacts-title svg";
 }

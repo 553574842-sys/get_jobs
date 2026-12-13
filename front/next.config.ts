@@ -4,9 +4,11 @@ import type { NextConfig } from "next";
 const serverConfig = require('./server.config.js');
 
 const nextConfig: NextConfig = {
+  basePath: process.env.NEXT_PUBLIC_GETJOBS_BASE_PATH ?? '',
+  ...(process.env.GETJOBS_WEB_EXPORT_DIRECTORY ? { distDir: process.env.GETJOBS_WEB_EXPORT_DIRECTORY } : {}),
   // 将API配置暴露给客户端
   env: {
-    API_BASE_URL: serverConfig.api.baseUrl,
+    API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE ?? serverConfig.api.baseUrl,
     APP_NAME: serverConfig.app.name,
     APP_VERSION: serverConfig.app.version,
   },

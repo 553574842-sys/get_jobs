@@ -30,6 +30,17 @@ public class AiService {
     private final ConfigService configService;
     private final AiMapper aiMapper;
 
+    /** Configuration readiness only; never returns credentials or calls a model. */
+    public boolean isConfigured() {
+        try {
+            var config = configService.getAiConfigs();
+            return java.util.List.of("BASE_URL", "API_KEY", "MODEL").stream()
+                    .allMatch(key -> config.get(key) != null && !config.get(key).isBlank());
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            return false;
+        }
+    }
+
     /**
      * 发送 AI 请求（非流式）并返回回复内容。
      * @param content 用户消息内容
@@ -55,7 +66,12 @@ public class AiService {
         // 构建 JSON 请求体
         JSONObject requestData = new JSONObject();
         requestData.put("model", model);
-        requestData.put("temperature", 0.5);
+        if ("MiniMax-M3".equalsIgnoreCase(model)) {
+            // Keep thinking out of the structured resume result; M3 uses a fixed temperature.
+            requestData.put("reasoning_split", true);
+        } else {
+            requestData.put("temperature", 0.5);
+        }
         if (endpoint.endsWith("/responses")) {
             // Responses API 采用 input 字段
             requestData.put("input", content);
@@ -75,6 +91,7 @@ public class AiService {
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(endpoint))
+                .timeout(Duration.ofSeconds(timeoutInSeconds))
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
                 .header("Authorization", "Bearer " + apiKey)
@@ -92,28 +109,7 @@ public class AiService {
                 long created = responseObject.optLong("created", 0);
                 String usedModel = responseObject.optString("model");
 
-                String responseContent;
-                if (endpoint.endsWith("/responses")) {
-                    // Responses API：优先读取 output_text
-                    responseContent = responseObject.optString("output_text", null);
-                    if (responseContent == null || responseContent.isEmpty()) {
-                        // 兜底：尝试从通用 choices/message 结构读取（部分代理/兼容层会返回该结构）
-                        try {
-                            JSONObject messageObject = responseObject.getJSONArray("choices")
-                                    .getJSONObject(0)
-                                    .getJSONObject("message");
-                            responseContent = messageObject.getString("content");
-                        } catch (Exception ignore) {
-                            responseContent = response.body(); // 最后兜底：返回原始文本，避免空值
-                        }
-                    }
-                } else {
-                    // Chat Completions API
-                    JSONObject messageObject = responseObject.getJSONArray("choices")
-                            .getJSONObject(0)
-                            .getJSONObject("message");
-                    responseContent = messageObject.getString("content");
-                }
+                String responseContent = responseText(responseObject);
 
                 JSONObject usageObject = responseObject.optJSONObject("usage");
                 int promptTokens = usageObject != null ? usageObject.optInt("prompt_tokens", -1) : -1;
@@ -144,6 +140,45 @@ public class AiService {
             log.error("调用AI服务异常", e);
             throw e instanceof RuntimeException ? (RuntimeException) e : new RuntimeException(e);
         }
+    }
+
+    /** HTTP JSON responses contain output blocks; output_text is also accepted from compatible servers. */
+    static String responseText(JSONObject response) {
+        JSONObject providerStatus = response.optJSONObject("base_resp");
+        if (providerStatus != null && providerStatus.optInt("status_code", -1) != 0)
+            throw new IllegalStateException("模型服务返回错误，代码: " + providerStatus.optInt("status_code", -1));
+        String status = response.optString("status", "");
+        if ((!status.isEmpty() && !status.equals("completed")) || !response.isNull("error"))
+            throw new IllegalStateException("模型响应未完成或包含错误");
+        JSONArray choices = response.optJSONArray("choices");
+        if (choices != null && !choices.isEmpty()) {
+            JSONObject choice = choices.getJSONObject(0);
+            String finish = choice.optString("finish_reason", "stop");
+            if (!finish.equals("stop")) throw new IllegalStateException("模型响应已截断或未返回最终正文");
+            JSONObject message = choice.getJSONObject("message");
+            if (!message.isNull("refusal")) throw new IllegalStateException("模型拒绝了此次请求");
+            String content = message.optString("content", "");
+            if (!content.isBlank()) return content;
+        }
+        StringBuilder content = new StringBuilder();
+        JSONArray output = response.optJSONArray("output");
+        if (output != null) for (int i = 0; i < output.length(); i++) {
+            JSONObject item = output.getJSONObject(i);
+            if (!item.optString("type").equals("message") || !item.optString("role", "assistant").equals("assistant")) continue;
+            if (item.optString("phase").equals("commentary")) continue;
+            if (!item.optString("status", "completed").equals("completed")) throw new IllegalStateException("模型消息未完成");
+            JSONArray parts = item.optJSONArray("content");
+            if (parts == null) continue;
+            for (int j = 0; j < parts.length(); j++) {
+                JSONObject part = parts.getJSONObject(j);
+                if (part.optString("type").equals("refusal")) throw new IllegalStateException("模型拒绝了此次请求");
+                if (part.optString("type").equals("output_text")) content.append(part.optString("text", ""));
+            }
+        }
+        if (!content.toString().isBlank()) return content.toString();
+        String text = response.optString("output_text", "");
+        if (!text.isBlank()) return text;
+        throw new IllegalStateException("模型没有返回可用的正文");
     }
 
     private String normalizeBaseUrl(String baseUrl) {
@@ -212,6 +247,7 @@ public class AiService {
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(endpoint))
+                .timeout(Duration.ofSeconds(timeoutInSeconds))
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
                 .header("Authorization", "Bearer " + apiKey)
@@ -223,20 +259,7 @@ public class AiService {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() == 200) {
                 JSONObject resp = new JSONObject(response.body());
-                String outputText = resp.optString("output_text", null);
-                if (outputText != null && !outputText.isEmpty()) {
-                    return outputText;
-                }
-                // 兜底解析：部分兼容层可能返回 choices/message 结构
-                try {
-                    JSONObject messageObject = resp.getJSONArray("choices")
-                            .getJSONObject(0)
-                            .getJSONObject("message");
-                    return messageObject.getString("content");
-                } catch (Exception ignore) {
-                }
-                // 无法解析则直接返回原始体，避免空值中断流程
-                return response.body();
+                return responseText(resp);
             }
             log.error("Responses API 调用失败: status={}, endpoint={}, body={}", response.statusCode(), endpoint, response.body());
             throw new RuntimeException("AI请求失败，状态码: " + response.statusCode() + ", 详情: " + response.body());

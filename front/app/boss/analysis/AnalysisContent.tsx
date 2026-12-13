@@ -67,20 +67,20 @@ type PagedResult = {
 import { API_BASE } from "@/lib/api"
 // 通用分类颜色（用于柱状/饼状图每个分类不同颜色）
 const CATEGORY_COLORS = [
-  "#3b82f6",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#6366f1",
-  "#22c55e",
-  "#fb7185",
-  "#a78bfa",
-  "#f97316",
-  "#06b6d4",
-  "#4ade80",
-  "#2dd4bf",
-  "#f472b6",
-  "#64748b",
+  "#303033",
+  "#8e8e93",
+  "#525258",
+  "#c7c7cc",
+  "#737378",
+  "#a4a4aa",
+  "#414145",
+  "#babac0",
+  "#636368",
+  "#dedee3",
+  "#98989e",
+  "#b0b0b6",
+  "#48484d",
+  "#7c7c82",
 ]
 
 function ChartCanvas({
@@ -88,7 +88,7 @@ function ChartCanvas({
   labels,
   data,
   title,
-  color = "#3b82f6",
+  color = "#303033",
   colors,
 }: {
   type: "pie" | "bar" | "line"
@@ -135,16 +135,16 @@ function ChartCanvas({
     let cancelled = false
 
     const pieColorsBase = [
-      "#3b82f6",
-      "#10b981",
-      "#f59e0b",
-      "#ef4444",
-      "#6366f1",
-      "#22c55e",
-      "#fb7185",
-      "#a78bfa",
-      "#f97316",
-      "#06b6d4",
+      "#303033",
+      "#8e8e93",
+      "#525258",
+      "#c7c7cc",
+      "#737378",
+      "#a4a4aa",
+      "#414145",
+      "#babac0",
+      "#636368",
+      "#dedee3",
     ]
 
     const backgroundColor = (() => {
@@ -157,7 +157,7 @@ function ChartCanvas({
         return colors.slice(0, data.length).map((c) => toSolid(c))
       }
       // 折线图/默认均使用纯色
-      return toSolid(color ?? "#3b82f6")
+      return toSolid(color ?? "#303033")
     })()
 
     const borderColor = (() => {
@@ -516,7 +516,7 @@ export default function AnalysisContent({ showHeader = false }: { showHeader?: b
   }, [stats])
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 flow-records">
       {showHeader && (
         <PageHeader
           title="Boss 投递分析"
@@ -525,20 +525,10 @@ export default function AnalysisContent({ showHeader = false }: { showHeader?: b
         />
       )}
 
-      {/* KPI 卡片 */}
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
-        {kpiCards.map((c, idx) => (
-          <Card key={idx} className="border">
-            <CardHeader>
-              <CardTitle className="text-sm">{c.title}</CardTitle>
-              <CardDescription className="text-xl font-semibold">{c.value}</CardDescription>
-            </CardHeader>
-          </Card>
-        ))}
-      </div>
+
 
       {/* 操作栏 */}
-      <Card>
+      <details className="flow-record-filters"><summary>筛选与导出</summary><Card>
         <CardHeader className="space-y-0">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -635,9 +625,18 @@ export default function AnalysisContent({ showHeader = false }: { showHeader?: b
             </Button>
           </div>
         </CardContent>
-      </Card>
+      </Card></details>
 
-      {/* 图表区：6个图表（已移除每日趋势与HR活跃度） */}
+      <details className="flow-record-statistics"><summary>查看统计图表</summary><div className="grid grid-cols-2 md:grid-cols-6 gap-4">
+        {kpiCards.map((c, idx) => (
+          <Card key={idx} className="border">
+            <CardHeader>
+              <CardTitle className="text-sm">{c.title}</CardTitle>
+              <CardDescription className="text-xl font-semibold">{c.value}</CardDescription>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>{/* 图表区：6个图表（已移除每日趋势与HR活跃度） */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
@@ -727,13 +726,15 @@ export default function AnalysisContent({ showHeader = false }: { showHeader?: b
           </CardHeader>
           <CardContent>
             {stats ? (
-              <ChartCanvas type="line" labels={stats.charts.salaryBuckets.map((x) => x.bucket)} data={stats.charts.salaryBuckets.map((x) => x.value)} color="#ef4444" />
+              <ChartCanvas type="line" labels={stats.charts.salaryBuckets.map((x) => x.bucket)} data={stats.charts.salaryBuckets.map((x) => x.value)} color="#c7c7cc" />
             ) : (
               <div className="h-64 flex items-center justify-center border-2 border-dashed rounded-lg text-muted-foreground">加载中...</div>
             )}
           </CardContent>
         </Card>
       </div>
+
+      </details>
 
       {/* 列表 */}
       <Card>

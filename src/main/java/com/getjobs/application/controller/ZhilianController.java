@@ -266,7 +266,7 @@ public class ZhilianController {
      * @return 响应结果
      */
     @PostMapping("/start")
-    public ResponseEntity<Map<String, Object>> startZhilianJob() {
+    public ResponseEntity<Map<String, Object>> startZhilianJob(@RequestBody(required = false) Map<String, String> options) {
         Map<String, Object> response = new HashMap<>();
 
         try {
@@ -290,7 +290,7 @@ public class ZhilianController {
             CompletableFuture.runAsync(() -> {
                 zhilianJobService.executeDelivery(progressMessage -> {
                     log.info("[{}] {}", progressMessage.getPlatform(), progressMessage.getMessage());
-                });
+                }, options == null ? null : options.get("resumeName"));
             });
 
             response.put("success", true);

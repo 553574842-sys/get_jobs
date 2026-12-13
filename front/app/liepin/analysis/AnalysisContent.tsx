@@ -62,20 +62,20 @@ type PagedResult = {
 
 import { API_BASE } from "@/lib/api"
 const CATEGORY_COLORS = [
-  "#3b82f6",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#6366f1",
-  "#22c55e",
-  "#fb7185",
-  "#a78bfa",
-  "#f97316",
-  "#06b6d4",
-  "#4ade80",
-  "#2dd4bf",
-  "#f472b6",
-  "#64748b",
+  "#303033",
+  "#8e8e93",
+  "#525258",
+  "#c7c7cc",
+  "#737378",
+  "#a4a4aa",
+  "#414145",
+  "#babac0",
+  "#636368",
+  "#dedee3",
+  "#98989e",
+  "#b0b0b6",
+  "#48484d",
+  "#7c7c82",
 ]
 
 function ChartCanvas({
@@ -83,7 +83,7 @@ function ChartCanvas({
   labels,
   data,
   title,
-  color = "#3b82f6",
+  color = "#303033",
   colors,
 }: {
   type: "pie" | "bar" | "line"
@@ -128,16 +128,16 @@ function ChartCanvas({
     let cancelled = false
 
     const pieColorsBase = [
-      "#3b82f6",
-      "#10b981",
-      "#f59e0b",
-      "#ef4444",
-      "#6366f1",
-      "#22c55e",
-      "#fb7185",
-      "#a78bfa",
-      "#f97316",
-      "#06b6d4",
+      "#303033",
+      "#8e8e93",
+      "#525258",
+      "#c7c7cc",
+      "#737378",
+      "#a4a4aa",
+      "#414145",
+      "#babac0",
+      "#636368",
+      "#dedee3",
     ]
 
     const backgroundColor = (() => {
@@ -148,7 +148,7 @@ function ChartCanvas({
       if (type === "bar" && colors && colors.length) {
         return colors.slice(0, data.length).map((c) => toSolid(c))
       }
-      return toSolid(color ?? "#3b82f6")
+      return toSolid(color ?? "#303033")
     })()
 
     const borderColor = (() => {
@@ -520,7 +520,7 @@ export default function AnalysisContent({ showHeader = false }: { showHeader?: b
   // 需求变更：删去 HR 活跃度卡片（保留相关类型定义无需使用）
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 flow-records">
       {showHeader && (
         <PageHeader
           icon={<BiBriefcase className="text-2xl" />}
@@ -541,20 +541,10 @@ export default function AnalysisContent({ showHeader = false }: { showHeader?: b
         />
       )}
 
-      {/* KPI */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        {kpiCards.map((k) => (
-          <Card key={k.title} className="border-white/20">
-            <CardContent className="pt-6">
-              <p className="text-sm font-medium text-muted-foreground mb-1">{k.title}</p>
-              <p className="text-3xl font-bold text-primary">{k.value}</p>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+
 
       {/* 筛选区域 */}
-      <Card>
+      <details className="flow-record-filters"><summary>筛选与导出</summary><Card>
         <CardHeader>
           <CardTitle className="text-base">筛选条件</CardTitle>
           <CardDescription>根据状态、地区、经验、学历、薪资区间与关键词筛选</CardDescription>
@@ -627,9 +617,18 @@ export default function AnalysisContent({ showHeader = false }: { showHeader?: b
             </Button>
           </div>
         </CardContent>
-      </Card>
+      </Card></details>
 
-      {/* 图表 */}
+      <details className="flow-record-statistics"><summary>查看统计图表</summary><div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        {kpiCards.map((k) => (
+          <Card key={k.title} className="border-white/20">
+            <CardContent className="pt-6">
+              <p className="text-sm font-medium text-muted-foreground mb-1">{k.title}</p>
+              <p className="text-3xl font-bold text-primary">{k.value}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>{/* 图表 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
@@ -668,7 +667,7 @@ export default function AnalysisContent({ showHeader = false }: { showHeader?: b
               const arr = (stats?.charts?.byExperience && stats.charts.byExperience.length > 0)
                 ? stats.charts.byExperience
                 : fallbackByExperience
-              return <ChartCanvas type="line" title="经验趋势" labels={arr.map(x => x.name)} data={arr.map(x => x.value)} color="#3b82f6" />
+              return <ChartCanvas type="line" title="经验趋势" labels={arr.map(x => x.name)} data={arr.map(x => x.value)} color="#303033" />
             })()}
           </CardContent>
         </Card>
@@ -696,7 +695,7 @@ export default function AnalysisContent({ showHeader = false }: { showHeader?: b
             <CardDescription>已投递与未投递占比</CardDescription>
           </CardHeader>
           <CardContent>
-            <ChartCanvas type="pie" title="按状态" labels={(stats?.charts?.byStatus || []).map(x => x.name)} data={(stats?.charts?.byStatus || []).map(x => x.value)} colors={["#10b981", "#64748b"]} />
+            <ChartCanvas type="pie" title="按状态" labels={(stats?.charts?.byStatus || []).map(x => x.name)} data={(stats?.charts?.byStatus || []).map(x => x.value)} colors={["#8e8e93", "#7c7c82"]} />
           </CardContent>
         </Card>
         <Card>
@@ -729,6 +728,8 @@ export default function AnalysisContent({ showHeader = false }: { showHeader?: b
         </Card>
         {/* 已按需求移除 HR 活跃度图表卡片 */}
       </div>
+
+      </details>
 
       {/* 列表 */}
       <Card>

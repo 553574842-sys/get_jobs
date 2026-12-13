@@ -1,0 +1,314 @@
+{
+ "family": "design",
+ "extend": [
+  {"id": "cap-frontend-a11y", "roles": [{"roleId": "ux-designer", "direction": "界面视觉与无障碍", "priority": 2}]}
+ ],
+ "capabilities": [
+  {
+   "id": "cap-ux-research",
+   "name": "用户研究与需求洞察",
+   "jdKeywords": ["用户研究", "访谈", "可用性", "UX research", "usability", "interview"],
+   "roles": [{"roleId": "ux-designer", "direction": "用户研究", "priority": 1}],
+   "fields": {
+    "object": "用户访谈与可用性测试、用户画像与旅程图、需求洞察、研究分析报告。",
+    "method": "用访谈、问卷与可用性测试收集用户行为与痛点，建用户画像与旅程图，提炼需求洞察支撑设计决策。适用于UX研究，工具为访谈提纲、可用性测试与旅程图模板。",
+    "judgment": "区分样本偏差、引导性提问、洞察主观、痛点误判；看研究是否客观可行动。样本代表性、提问中立、洞察有数据支撑、痛点可验证，才算通过。",
+    "internTask": "做用户访谈与可用性测试，建用户画像与旅程图，提炼需求洞察，输出用户研究分析报告。",
+    "deliverable": "用户访谈与可用性测试记录、用户画像与旅程图、用户研究报告。",
+    "metric": "研究用户数；可用性任务完成率；洞察数；痛点验证率。原始记录为访谈、测试与旅程图。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["user", "design"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["research", "analy"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-ux-prototype",
+   "name": "交互原型与流程设计",
+   "jdKeywords": ["交互", "原型", "流程", "prototype", "interaction", "wireframe"],
+   "roles": [{"roleId": "ux-designer", "direction": "交互原型", "priority": 1}],
+   "fields": {
+    "object": "信息架构、交互流程图、线框图与高保真原型、交互规范、可用性验证记录。",
+    "method": "设计信息架构与交互流程，做线框图到高保真原型，定交互规范（状态、反馈、异常），用原型做可用性验证迭代。适用于交互设计，工具为Figma/Axure、流程图与原型测试。",
+    "judgment": "区分流程断点、状态遗漏、反馈缺失、原型与实现脱节；看交互是否完整可用。流程无断点、状态完整、反馈清晰、可用性验证通过，才算通过。",
+    "internTask": "设计信息架构与交互流程，做线框与高保真原型，定交互规范，用原型做可用性验证迭代，输出交互原型与规范。",
+    "deliverable": "信息架构与交互流程、线框与高保真原型、交互规范、可用性验证记录。",
+    "metric": "原型页面数；交互状态覆盖率；可用性任务完成率；流程断点数应为0。原始记录为原型、规范与测试。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["design", "user"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["software", "interface"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-graphic-design",
+   "name": "平面视觉与品牌设计",
+   "jdKeywords": ["平面", "视觉", "品牌", "graphic", "visual", "branding"],
+   "roles": [{"roleId": "graphic-designer", "direction": "平面视觉设计", "priority": 1}],
+   "fields": {
+    "object": "视觉设计稿、品牌视觉规范、排版与色彩系统、多尺寸适配、设计交付文件。",
+    "method": "按品牌规范做视觉设计（排版、色彩、图形），建视觉系统保证一致性，做多尺寸多媒介适配，输出可交付设计文件。适用于平面设计，工具为设计软件、品牌规范与交付模板。",
+    "judgment": "区分品牌偏离、排版混乱、色彩不当、适配失真；看视觉是否一致且专业。符合品牌规范、排版清晰、色彩协调、多媒介适配正确，才算通过。",
+    "internTask": "按品牌规范做视觉设计稿，建排版色彩系统，做多尺寸适配，输出设计交付文件与规范核对。",
+    "deliverable": "视觉设计稿、品牌视觉规范、多尺寸适配、设计交付文件。",
+    "metric": "设计稿数；品牌一致率；适配尺寸数；交付准时率。原始记录为设计稿、品牌规范与交付。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["graphic", "design"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["visual", "creative"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-3d-model",
+   "name": "3D建模与资产制作",
+   "jdKeywords": ["3D", "建模", "资产", "角色", "3D modeling", "asset", "character"],
+   "roles": [
+    {"roleId": "visual-3d-artist", "direction": "3D 建模与角色/场景资产制作", "priority": 1},
+    {"roleId": "game-artist", "direction": "游戏美术资产", "priority": 2}
+   ],
+   "fields": {
+    "object": "3D模型（角色、场景）、拓扑与UV、贴图材质、资产规范、模型审核记录。",
+    "method": "按原画做3D建模（高模低模）、拓扑与UV展开，烘焙贴图材质，按资产规范（面数、命名、比例）优化交付，经审核入库。适用于3D资产制作，工具为建模软件（Maya/Blender）、贴图工具与资产规范。",
+    "judgment": "区分拓扑不当、UV重叠、贴图失真、面数超标；看模型是否规范可用。拓扑合理、UV无重叠、贴图准确、面数符合规范，才算通过。",
+    "internTask": "按原画做3D建模与拓扑UV，烘焙贴图材质，按资产规范优化面数命名，提交审核入库，输出3D资产与审核记录。",
+    "deliverable": "3D模型与贴图、拓扑UV记录、资产规范核对、模型审核记录。",
+    "metric": "资产数；面数达标率；UV重叠数应为0；审核通过率。原始记录为模型、贴图与审核。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["design", "animation"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["software", "creative"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-animation",
+   "name": "动画动作与特效制作",
+   "jdKeywords": ["动画", "动作", "特效", "绑定", "animation", "motion", "VFX"],
+   "roles": [
+    {"roleId": "visual-3d-artist", "direction": "动画/动作与特效制作", "priority": 1},
+    {"roleId": "game-artist", "direction": "动作设计", "priority": 1}
+   ],
+   "fields": {
+    "object": "角色绑定、关键帧动画、动作曲线、特效粒子、动画预览与审核。",
+    "method": "做角色绑定与权重，用关键帧或动捕制作动画，调动作曲线与节奏，制作特效粒子，预览审核迭代。适用于动画制作，工具为动画软件、绑定工具与特效系统。",
+    "judgment": "区分动作僵硬、穿模、节奏不当、特效失真；看动画是否流畅自然。动作流畅符合运动规律、无穿模、节奏合理、特效真实，才算通过。",
+    "internTask": "做角色绑定与权重，制作关键帧动画调曲线节奏，制作特效，预览审核迭代，输出动画与审核记录。",
+    "deliverable": "角色绑定与动画、动作曲线、特效、动画预览与审核记录。",
+    "metric": "动画时长；穿模数应为0；动作流畅度；审核通过率。原始记录为绑定、动画工程与预览。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["animation", "design"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["creative", "media"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-game-design",
+   "name": "游戏系统与数值策划",
+   "jdKeywords": ["游戏策划", "系统", "数值", "game design", "systems", "balance"],
+   "roles": [{"roleId": "game-designer", "direction": "游戏系统与数值策划", "priority": 1}],
+   "fields": {
+    "object": "游戏系统设计文档、数值表与经济模型、玩法原型、平衡性测试、策划案。",
+    "method": "设计游戏系统与玩法循环，建数值表与经济模型（产出、消耗、成长），做玩法原型验证，平衡性测试调数值。适用于游戏策划，工具为策划文档、数值表与原型工具。",
+    "judgment": "区分系统漏洞、数值失衡（通胀或卡点）、玩法枯燥、原型与目标脱节；看系统是否自洽平衡。系统逻辑自洽、数值平衡、玩法有趣、原型验证目标，才算通过。",
+    "internTask": "设计游戏系统与玩法循环，建数值表与经济模型，做玩法原型，平衡性测试调数值，输出策划案与数值表。",
+    "deliverable": "游戏系统设计文档、数值表与经济模型、玩法原型、平衡性测试记录。",
+    "metric": "系统数；数值平衡度；玩法测试通过率；经济模型自洽性。原始记录为策划文档、数值表与测试。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["design", "game"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["software", "analy"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-industrial-design",
+   "name": "产品概念与人机设计",
+   "jdKeywords": ["工业设计", "产品", "人机", "industrial design", "ergonomics", "concept"],
+   "roles": [{"roleId": "industrial-designer", "direction": "产品概念与人机设计", "priority": 1}],
+   "fields": {
+    "object": "产品概念草图、人机工程分析、CMF（色彩材质工艺）、结构可行性、设计验证。",
+    "method": "做产品概念草图与人机工程分析，定义CMF与结构可行性，制作手板或渲染验证，对接工程落地。适用于工业设计，工具为草图、CAD、人机分析与渲染。",
+    "judgment": "区分人机不适、结构不可行、CMF不当、概念与需求脱节；看设计是否可用可制造。人机舒适、结构可行、CMF合理、概念匹配需求，才算通过。",
+    "internTask": "做产品概念草图与人机分析，定义CMF与结构可行性，制作手板渲染验证，对接工程，输出工业设计方案与验证。",
+    "deliverable": "产品概念草图、人机工程分析、CMF定义、设计验证与工程对接记录。",
+    "metric": "概念方案数；人机评估通过率；结构可行性；验证轮次。原始记录为草图、人机分析与验证。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["design", "product"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["engineer", "creative"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-auto-styling",
+   "name": "车身造型与曲面设计",
+   "jdKeywords": ["汽车造型", "曲面", "油泥", "styling", "surface", "clay model"],
+   "roles": [{"roleId": "automotive-design-engineer", "direction": "车身造型草图与曲面", "priority": 1}],
+   "fields": {
+    "object": "车身造型草图、A级曲面、油泥与数字模型、造型评审、设计交付与工程对接。",
+    "method": "做车身造型草图与A级曲面建模，制作油泥或数字模型，经造型评审迭代，对接工程可行性交付。适用于汽车造型设计，工具为Alias/ICEM Surf、油泥工具与评审。",
+    "judgment": "区分曲面质量（光顺度）、造型与工程冲突、比例失调、评审偏差；看曲面是否光顺可行。A级曲面光顺、造型工程可行、比例协调、评审通过，才算通过。",
+    "internTask": "做车身造型草图与A级曲面，制作油泥数字模型，参与造型评审迭代，对接工程可行性，输出造型设计与交付。",
+    "deliverable": "造型草图与A级曲面、油泥数字模型、造型评审记录、工程对接交付。",
+    "metric": "曲面数；曲面光顺度；评审通过率；工程冲突数。原始记录为草图、曲面与评审。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["design", "product"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["engineer", "creative"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-fashion-design",
+   "name": "款式版型与工艺单",
+   "jdKeywords": ["服装", "款式", "版型", "工艺单", "fashion", "pattern", "garment"],
+   "roles": [
+    {"roleId": "textile-apparel-designer", "direction": "款式/版型设计", "priority": 1},
+    {"roleId": "footwear-designer", "direction": "鞋款造型", "priority": 2}
+   ],
+   "fields": {
+    "object": "款式设计图、版型与纸样、面辅料选型、工艺单、样衣评审与系列规划。",
+    "method": "做款式设计与系列规划，打版型纸样，选面辅料，编工艺单（工序、尺寸、公差），样衣评审迭代量产对接。适用于服装设计，工具为设计软件、打版工具与工艺单模板。",
+    "judgment": "区分版型不合体、面辅料不当、工艺单缺漏、样衣与图不符；看版型工艺是否可量产。版型合体、面辅料匹配、工艺单完整、样衣达标，才算通过。",
+    "internTask": "做款式设计与系列规划，打版型纸样选面辅料，编工艺单，样衣评审迭代，输出款式版型与工艺单。",
+    "deliverable": "款式设计图与系列规划、版型纸样、面辅料与工艺单、样衣评审记录。",
+    "metric": "款式数；版型合体率；工艺单完整率；样衣通过率。原始记录为设计图、版型与工艺单。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["fashion", "design"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["textile", "creative"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-jewelry-design",
+   "name": "珠宝设计与工艺质检",
+   "jdKeywords": ["珠宝", "宝石", "贵金属", "jewelry", "gemstone", "precious metal"],
+   "roles": [{"roleId": "jewelry-designer", "direction": "珠宝草图与系列规划", "priority": 1}],
+   "fields": {
+    "object": "珠宝草图与系列、宝石贵金属选材、工艺与镶嵌、质检核对、设计交付。",
+    "method": "做珠宝草图与系列规划，选宝石与贵金属，定义工艺与镶嵌方式，质检核对（成色、克拉、工艺），交付量产。适用于珠宝设计，工具为设计软件、选材库与质检标准。",
+    "judgment": "区分选材不当、工艺不可行、镶嵌不牢、质检偏差；看设计是否可制作品质达标。选材匹配设计、工艺可行、镶嵌牢固、质检达标，才算通过。",
+    "internTask": "做珠宝草图与系列规划，选宝石贵金属，定义工艺镶嵌，质检核对成色工艺，输出珠宝设计与质检记录。",
+    "deliverable": "珠宝草图与系列、选材与工艺定义、质检核对、设计交付。",
+    "metric": "设计款数；选材匹配度；质检合格率；工艺可行性。原始记录为草图、选材与质检。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["design", "jewel"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["creative", "craft"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-arch-design",
+   "name": "建筑方案图纸与合规",
+   "jdKeywords": ["建筑", "方案", "图纸", "合规", "architecture", "drawing", "code"],
+   "roles": [
+    {"roleId": "architectural-designer", "direction": "建筑设计方案与图纸", "priority": 1},
+    {"roleId": "urban-landscape-designer", "direction": "方案设计", "priority": 2}
+   ],
+   "fields": {
+    "object": "建筑方案、平立剖图纸、建筑制图与可视化、规范合规核对、设计验收。",
+    "method": "做建筑方案与平立剖设计，用CAD/BIM制图与可视化，核对建筑规范（防火、疏散、日照），做设计合规验收。适用于建筑设计，工具为CAD/BIM、规范库与可视化。",
+    "judgment": "区分规范违反（防火疏散不足）、图纸错漏、方案与场地脱节、合规缺口；看设计是否合规可建。规范合规、图纸完整准确、方案适配场地、验收通过，才算通过。",
+    "internTask": "做建筑方案与平立剖图纸，用CAD/BIM制图可视化，核对建筑规范合规，做设计验收，输出建筑方案与图纸。",
+    "deliverable": "建筑方案与平立剖图纸、可视化、规范合规核对、设计验收记录。",
+    "metric": "图纸数；规范合规率；图纸错漏数；验收通过率。原始记录为方案、图纸与规范核对。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["architect", "design"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["drawing", "code"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-urban-landscape",
+   "name": "城市景观与空间方案",
+   "jdKeywords": ["景观", "城市规划", "室内", "landscape", "urban", "spatial"],
+   "roles": [{"roleId": "urban-landscape-designer", "direction": "城市/景观/室内方案设计", "priority": 1}],
+   "fields": {
+    "object": "景观与空间方案、环境艺术表现、植物与铺装选型、专项设计、方案汇报与交付。",
+    "method": "做城市景观或室内空间方案，环境艺术表现与效果图，选植物铺装材料，做幕墙精装等专项设计，方案汇报交付。适用于景观空间设计，工具为设计软件、渲染与材料库。",
+    "judgment": "区分空间尺度不当、植物不适地、材料不当、专项冲突；看方案是否生态可行美观。尺度合理、植物适地、材料匹配、专项协调，才算通过。",
+    "internTask": "做景观空间方案与效果图，选植物铺装材料，做专项设计，方案汇报交付，输出景观空间方案与表现。",
+    "deliverable": "景观空间方案、环境艺术表现、植物铺装选型、专项设计与交付。",
+    "metric": "方案数；效果图数；植物适地率；专项协调度。原始记录为方案、渲染与材料选型。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["landscape", "design"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["plan", "creative"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-concept-art",
+   "name": "视觉概念与原画",
+   "jdKeywords": ["原画", "概念", "视觉", "concept art", "illustration", "visual"],
+   "roles": [
+    {"roleId": "visual-3d-artist", "direction": "视觉概念/原画与品牌视觉呈现", "priority": 1},
+    {"roleId": "game-artist", "direction": "界面美术", "priority": 2}
+   ],
+   "fields": {
+    "object": "概念原画、角色场景设定、视觉风格指南、品牌视觉呈现、原画审核。",
+    "method": "按世界观做概念原画与角色场景设定，定视觉风格指南，呈现品牌视觉，经审核迭代供下游制作。适用于概念原画，工具为绘画软件、风格指南与审核。",
+    "judgment": "区分风格不统一、设定矛盾、品牌偏离、原画不可制作；看视觉是否一致可落地。风格统一、设定自洽、品牌一致、原画可制作，才算通过。",
+    "internTask": "按世界观做概念原画与角色场景设定，定视觉风格指南，呈现品牌视觉，审核迭代，输出原画与风格指南。",
+    "deliverable": "概念原画与设定、视觉风格指南、品牌视觉呈现、原画审核记录。",
+    "metric": "原画数；风格一致率；设定自洽性；审核通过率。原始记录为原画、风格指南与审核。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["design", "creative"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["visual", "art"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-game-level",
+   "name": "关卡与玩法设计",
+   "jdKeywords": ["关卡", "玩法", "level", "gameplay", "level design"],
+   "roles": [{"roleId": "game-designer", "direction": "关卡与玩法设计", "priority": 1}],
+   "fields": {
+    "object": "关卡布局、玩法机制、难度曲线、玩家测试、关卡迭代记录。",
+    "method": "设计关卡布局与玩法机制，调难度曲线与节奏，做玩家测试观察行为，迭代关卡提升体验。适用于关卡设计，工具为关卡编辑器、玩法原型与玩家测试。",
+    "judgment": "区分难度失衡、引导缺失、玩法重复、卡点；看关卡是否有趣流畅。难度曲线合理、引导清晰、玩法多样、无恶性卡点，才算通过。",
+    "internTask": "设计关卡布局与玩法机制，调难度曲线，做玩家测试观察行为，迭代关卡，输出关卡设计与测试记录。",
+    "deliverable": "关卡布局与玩法机制、难度曲线、玩家测试记录、关卡迭代。",
+    "metric": "关卡数；玩家通关率；难度曲线合理度；卡点数。原始记录为关卡、玩家测试与迭代。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["design", "game"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["software", "test"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-design-validation",
+   "name": "设计验证与工程交付",
+   "jdKeywords": ["设计验证", "交付", "工程对接", "design validation", "handoff", "engineering"],
+   "roles": [
+    {"roleId": "industrial-designer", "direction": "设计验证与交付", "priority": 1},
+    {"roleId": "automotive-design-engineer", "direction": "设计交付与工程对接", "priority": 1}
+   ],
+   "fields": {
+    "object": "设计验证计划、手板与测试、工程可行性核对、设计交付文档、量产对接。",
+    "method": "做设计验证（功能、人机、可靠性），核对手板与工程可行性，输出设计交付文档（图纸、BOM、公差），对接量产。适用于设计交付，工具为验证测试、CAD与交付模板。",
+    "judgment": "区分验证不足、工程不可行、交付缺漏、量产偏差；看设计是否可量产。验证覆盖关键项、工程可行、交付完整、量产对接清晰，才算通过。",
+    "internTask": "做设计验证测试，核对工程可行性，输出设计交付文档图纸BOM公差，对接量产，输出设计验证与交付记录。",
+    "deliverable": "设计验证报告、工程可行性核对、设计交付文档、量产对接记录。",
+    "metric": "验证项数；工程可行率；交付完整率；量产偏差数。原始记录为验证、图纸与交付。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["design", "engineer"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["test", "product"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-footwear-design",
+   "name": "鞋款楦型与样鞋评审",
+   "jdKeywords": ["鞋", "楦型", "样鞋", "footwear", "last", "shoe design"],
+   "roles": [{"roleId": "footwear-designer", "direction": "鞋款造型与楦型设计", "priority": 1}],
+   "fields": {
+    "object": "鞋款造型、楦型设计、鞋材工艺选型、样鞋评审、量产对接。",
+    "method": "做鞋款造型与楦型设计，选鞋材与工艺，制作样鞋评审（舒适、外观、工艺），对接量产。适用于鞋类设计，工具为设计软件、楦型工具与样鞋制作。",
+    "judgment": "区分楦型不合脚、鞋材不当、工艺不可行、样鞋偏差；看鞋款是否舒适可量产。楦型合脚、鞋材匹配、工艺可行、样鞋达标，才算通过。",
+    "internTask": "做鞋款造型与楦型设计，选鞋材工艺，制作样鞋评审舒适外观，对接量产，输出鞋款设计与样鞋记录。",
+    "deliverable": "鞋款造型与楦型、鞋材工艺选型、样鞋评审、量产对接记录。",
+    "metric": "鞋款数；楦型合脚率；样鞋通过率；工艺可行性。原始记录为设计、楦型与样鞋。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["fashion", "design"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["creative", "product"], "supports": ["method", "judgment"]}
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "iteration": 1,
+  "iou": 0.9963373386737873,
+  "sourceOnly": 547,
+  "renderOnly": 276,
+  "parts": 2,
+  "method": "Two smooth paths; original silhouette retained; raster texture removed."
+}

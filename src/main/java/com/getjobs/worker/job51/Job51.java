@@ -16,6 +16,7 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 /**
  * @author loks666
@@ -27,6 +28,9 @@ import java.util.function.Supplier;
 @Scope("prototype")
 @RequiredArgsConstructor
 public class Job51 {
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    private com.getjobs.worker.service.DeliveryAttemptStore attempts;
+    @Setter private com.getjobs.worker.service.JobSearchCriteria unifiedCriteria;
 
     // 显式setter，避免对 Lombok 的依赖导致编译问题
     @Setter
@@ -41,18 +45,19 @@ public class Job51 {
     @Setter
     private Supplier<Boolean> shouldStopCallback;
 
-    private final List<String> resultList = new ArrayList<>();
+    private int confirmedDeliveries;
+    @Setter private Runnable confirmedDeliveryCallback;
     private final Job51Service job51Service;
     private boolean networkHooked = false;
     private boolean reachedDailyLimit = false;
+    private boolean requiresReview;
+    @Getter private String stopReason;
     private final java.util.Set<String> processedRequestIds = new java.util.HashSet<>();
     @Getter
     private int currentPageNum = 0;
-    // 当前页从JSON拦截到的jobId列表
-    private final java.util.List<Long> currentPageJobIds = new java.util.ArrayList<>();
-
     private static final int DEFAULT_MAX_PAGE = 50;
     private static final String BASE_URL = "https://we.51job.com/pc/search?";
+    private static final Pattern RECEIPT_COUNT = Pattern.compile("投递成功\\s*(\\d+)\\s*个");
 
     /**
      * 进度回调接口
@@ -66,7 +71,10 @@ public class Job51 {
      * 准备工作：加载配置、初始化数据
      */
     public void prepare() {
-        resultList.clear();
+        confirmedDeliveries = 0;
+        reachedDailyLimit = false;
+        requiresReview = false;
+        stopReason = null;
     }
 
     /**
@@ -92,6 +100,10 @@ public class Job51 {
             
             // 遍历所有关键词进行投递
             for (String keyword : config.getKeywords()) {
+                if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())break;
+                if (requiresReview || reachedDailyLimit) {
+                    break;
+                }
                 if (shouldStop()) {
                     sendProgress("用户取消投递", null, null);
                     break;
@@ -102,16 +114,17 @@ public class Job51 {
             }
 
             long duration = System.currentTimeMillis() - startTime;
-            String message = String.format("51job投递完成，共投递%d个简历，用时%s",
-                resultList.size(), formatDuration(duration));
+            String message = String.format("51job本轮结束，已确认投递%d个职位，用时%s",
+                confirmedDeliveries, formatDuration(duration));
             sendProgress(message, null, null);
 
         } catch (Exception e) {
             log.error("51job投递过程出现异常", e);
-            sendProgress("投递出现异常: " + e.getMessage(), null, null);
+            requireReview("投递出现异常: " + e.getMessage());
         }
 
-        return resultList.size();
+        if (reachedDailyLimit && stopReason == null) stopReason = "51job 今日投递已达上限";
+        return confirmedDeliveries;
     }
 
     /**
@@ -164,14 +177,6 @@ public class Job51 {
                                     if (isJson) {
                                         // 解析并保存到数据库
                                         job51Service.parseAndPersistJob51SearchJson(text);
-                                        // 📋 提取当前页的jobId列表并缓存
-                                        List<Long> jobIds = extractJobIdsFromJson(text);
-                                        if (jobIds != null && !jobIds.isEmpty()) {
-                                            synchronized (currentPageJobIds) {
-                                                currentPageJobIds.clear();
-                                                currentPageJobIds.addAll(jobIds);
-                                            }
-                                        }
                                         if (requestId != null && !requestId.isBlank()) processedRequestIds.add(requestId);
                                     } // 非JSON静默跳过
                                 }
@@ -192,7 +197,7 @@ public class Job51 {
 
             // 检查是否需要登录
             if (checkNeedLogin()) {
-                sendProgress("需要重新登录，跳过关键词: " + keyword, null, null);
+                requireReview("51job 需要重新登录，请在现有窗口完成登录");
                 return;
             }
 
@@ -207,6 +212,7 @@ public class Job51 {
 
             // 遍历页面投递
             for (int pageNum = 1; pageNum <= DEFAULT_MAX_PAGE; pageNum++) {
+                if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())break;
                 if (shouldStop()) {
                     sendProgress("用户取消投递", null, null);
                     return;
@@ -237,231 +243,221 @@ public class Job51 {
                 } catch (Exception ignored) {}
 
                 // 投递当前页面的所有职位
-                deliverCurrentPage();
-                if (reachedDailyLimit) break;
+                if (!deliverCurrentPage() || reachedDailyLimit) break;
 
                 PlaywrightUtil.sleep(3);
             }
 
             // 关键词完成不输出日志
-        } catch (Exception e) { /* 静默 */ }
+        } catch (Exception e) { requireReview("51job 搜索或翻页异常：" + e.getMessage()); }
     }
 
     /**
      * 投递当前页面的所有职位
      */
-    private void deliverCurrentPage() {
+    private boolean deliverCurrentPage() {
+        // New cards also contain checkboxes, which can appear after hovering or pagination.
+        if (page.locator(".joblist-item button.apply").count() > 0) {
+            return deliverIndividualCards();
+        }
+        if (unifiedCriteria != null) return requireReview("51job 当前批量列表无法逐岗核对城市和薪资，请切换新版岗位列表后继续。");
+        Locator eligible = page.locator("div.ick:visible:not(.sel-no):not(.sel-xyz)");
+        Locator selected = eligible.and(page.locator(".sel-yes"));
+        Locator applied = page.locator("div.ick.sel-no:visible");
+        Locator receipt = page.locator(".el-dialog__body:visible")
+                .filter(new Locator.FilterOptions().setHasText("投递成功")).first();
+
         try {
-            PlaywrightUtil.sleep(1);
-
-            // 查找所有职位的checkbox
-            Locator checkboxes = page.locator("div.ick");
-            if (checkboxes.count() == 0) { return; }
-
-            // 查找职位名称和公司名称
-            Locator titles = page.locator("[class*='jname text-cut']");
-            Locator companies = page.locator("[class*='cname text-cut']");
-
-            int jobCount = checkboxes.count();
-
-            // 选中所有职位
-            for (int i = 0; i < jobCount; i++) {
+            if (receipt.isVisible()) {
+                return requireReview("请先关闭上一批 51job 投递结果，再重新启动。");
+            }
+            for (Locator checkbox : eligible.all()) {
                 if (shouldStop()) {
-                    return;
+                    return false;
                 }
-
-                try {
-                    Locator checkbox = checkboxes.nth(i);
-                    // 使用JavaScript点击，避免元素被遮挡
-                    checkbox.evaluate("el => el.click()");
-
-                    String title = i < titles.count() ? titles.nth(i).textContent() : "未知职位";
-                    String company = i < companies.count() ? companies.nth(i).textContent() : "未知公司";
-                    String jobInfo = company + " | " + title;
-                    resultList.add(jobInfo);
-//                    log.info("选中: {}", jobInfo);
-                } catch (Exception e) { /* 静默 */ }
+                String css = checkbox.getAttribute("class");
+                if (css == null || !css.contains("sel-yes")) {
+                    checkbox.click(new Locator.ClickOptions().setTimeout(3000));
+                }
+            }
+            int selectedCount = selected.count();
+            if (selectedCount == 0) {
+                if (eligible.count() == 0 && applied.count() == 0) {
+                    com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "51job");
+                    return requireReview("51job 未识别到可选岗位，已记录页面结构并停止本轮。");
+                }
+                return true;
             }
 
-            PlaywrightUtil.sleep(1);
+            Locator batch = page.locator("button.all_apply:visible").first();
+            if (!batch.isVisible() || !batch.isEnabled()) {
+                return requireReview("51job 未找到可用的一键投递按钮，已停止本轮。");
+            }
 
-            // 滚动到页面顶部
-            page.evaluate("window.scrollTo(0, 0)");
-            PlaywrightUtil.sleep(1);
+            int previouslyApplied = applied.count();
+            batch.click(new Locator.ClickOptions().setTimeout(5000));
+            try {
+                page.waitForCondition(() -> receipt.isVisible()
+                        || applied.count() - previouslyApplied == selectedCount
+                        || shouldStop() || checkAccessVerification() || detectDailyLimitToast51job(),
+                        new Page.WaitForConditionOptions().setTimeout(8000));
+            } catch (com.microsoft.playwright.TimeoutError ignored) {
+                // 页面仍可能已更新部分岗位，继续检查已确认的状态。
+            }
 
-            // 点击批量投递按钮
-            clickBatchDeliverButton();
-
-            PlaywrightUtil.sleep(3);
-
-            // 处理投递成功弹窗
-            handleDeliverySuccessDialog();
-
-            // 处理单独投递申请弹窗
+            int appliedCount = applied.count() - previouslyApplied;
+            boolean numericReceipt = false;
+            if (receipt.isVisible()) {
+                var match = RECEIPT_COUNT.matcher(receipt.innerText());
+                if (match.find()) {
+                    appliedCount = Integer.parseInt(match.group(1));
+                    numericReceipt = true;
+                }
+            }
+            if (appliedCount < 0 || appliedCount > selectedCount) {
+                return requireReview("51job 回执与本批岗位数量不符，请检查投递记录。");
+            }
+            confirmedDeliveries += appliedCount;
+            if (appliedCount > 0 || numericReceipt) {
+                sendProgress("51job 本批已确认投递 " + appliedCount + " 个职位", null, null);
+            }
+            if (checkAccessVerification()) {
+                return requireReview("51job 要求访问验证，请在平台页面手动完成。");
+            }
+            if (detectDailyLimitToast51job()) {
+                reachedDailyLimit = true;
+                sendProgress("51job 今日投递已达上限", null, null);
+                return false;
+            }
+            if (!numericReceipt && appliedCount < selectedCount) {
+                return requireReview("51job 尚未确认整批结果，请在平台核对后再启动。");
+            }
             handleSeparateDeliveryDialog();
-
-        } catch (Exception e) {
-            log.error("投递当前页面失败", e);
-        }
-    }
-
-    /**
-     * 点击批量投递按钮
-     */
-    private void clickBatchDeliverButton() {
-        int retryCount = 0;
-        boolean success = false;
-
-        while (!success && retryCount < 5) {
-            try {
-                if (shouldStop()) {
-                    return;
-                }
-
-                // 查找批量投递按钮
-                Locator parent = page.locator("div.tabs_in");
-                Locator buttons = parent.locator("button.p_but");
-
-                if (buttons.count() > 1) {
-                    PlaywrightUtil.sleep(1);
-                    buttons.nth(1).click();
-                    
-                    // 🚨 点击后立即检测“日投递上限”提示（短暂出现，需快速多次检测）
-                    for (int i = 0; i < 10; i++) {
-                        try { Thread.sleep(200); } catch (InterruptedException ignored) {} // 每200ms检测一次
-                        if (detectDailyLimitToast51job()) {
-                            reachedDailyLimit = true;
-                            log.warn("点击投递按钮后，检测到 51job 日投递上限提示，停止投递");
-                            sendProgress("检测到日投递上限，任务已停止", null, null);
-                            return;
-                        }
-                    }
-                    
-                    success = true;
-                } else {
-                    break;
-                }
-            } catch (Exception e) {
-                retryCount++;
-                PlaywrightUtil.sleep(1);
-            }
-        }
-    }
-
-    /**
-     * 处理投递成功弹窗
-     */
-    private void handleDeliverySuccessDialog() {
-        try {
-            PlaywrightUtil.sleep(2);
-
-            Locator successContent = page.locator("//div[@class='successContent']");
-            if (successContent.count() > 0) {
-                String text = successContent.textContent();
-                if (text != null && text.contains("快来扫码下载")) {
-                    log.info("检测到下载App弹窗，关闭中...");
-                    // 关闭弹窗
-                    Locator closeButton = page.locator("[class*='van-icon van-icon-cross van-popup__close-icon van-popup__close-icon--top-right']");
-                    if (closeButton.count() > 0) {
-                        closeButton.click();
-                        log.info("成功关闭下载App弹窗");
-                    }
-                }
-            }
-
-            // 兼容提示弹框：投递成功N个，未投递M个（更稳健选择器）
-            Locator elDialogBody = page.locator(".el-dialog__body");
-            if (elDialogBody.count() > 0) {
-                String dialogText = elDialogBody.first().innerText();
-                if (dialogText != null && dialogText.contains("投递成功")) {
-                    Integer successNum = null;
-                    Integer failNum = null;
-                    try {
-                        java.util.regex.Matcher m1 = java.util.regex.Pattern.compile("投递成功\\D*(\\d+)").matcher(dialogText);
-                        if (m1.find()) successNum = Integer.parseInt(m1.group(1));
-                        java.util.regex.Matcher m2 = java.util.regex.Pattern.compile("未投递\\D*(\\d+)").matcher(dialogText);
-                        if (m2.find()) failNum = Integer.parseInt(m2.group(1));
-                    } catch (Exception ignored) {}
-                    log.info("[51job] 投递结果：成功 {} 个，未投递 {} 个", successNum, failNum);
-                    sendProgress(String.format("投递结果：成功 %s 个，未投递 %s 个", successNum == null ? "?" : successNum, failNum == null ? "?" : failNum), null, null);
-
-                    // ✅ 投递成功后，标记数据库中的岗位为已投递
-                    if (successNum != null && successNum > 0) {
-                        try {
-                            List<Long> deliveredIds = new ArrayList<>();
-                            synchronized (currentPageJobIds) {
-                                deliveredIds.addAll(currentPageJobIds);
-                            }
-                            if (!deliveredIds.isEmpty()) {
-                                // 只标记成功投递的数量（取成功数和缓存数的较小值）
-                                int markCount = Math.min(successNum, deliveredIds.size());
-                                List<Long> toMark = deliveredIds.subList(0, markCount);
-                                job51Service.markDeliveredBatch(toMark);
-                                log.info("[51job] 标记已投递 {} 个职位", toMark.size());
-                            } else {
-                                log.warn("[51job] 当前页没有缓存的jobId，无法标记投递状态");
-                            }
-                        } catch (Exception e) {
-                            log.warn("[51job] 标记投递状态失败: {}", e.getMessage());
-                        }
-                    } else {
-                        log.warn("[51job] 投递成功数量为0或未解析到，不标记投递状态");
-                    }
-
-                    // 优先点击“确定/关闭”按钮，其次点右上角关闭，再次退格键
-                    try {
-                        Locator okBtn = page.locator(".el-dialog__footer button:has-text('确定'), .el-message-box__btns button:has-text('确定')");
-                        if (okBtn.count() > 0) {
-                            okBtn.first().click();
-                        } else {
-                            // 1) 点击关闭图标的父按钮
-                            Locator iconClose = page.locator("i.el-dialog__close.el-icon.el-icon-close");
-                            boolean closed = false;
-                            if (iconClose.count() > 0 && iconClose.first().isVisible()) {
-                                try {
-                                    // 有些站点图标本身不接收点击，点击其父按钮更稳定
-                                    iconClose.first().evaluate("el => el.parentElement && el.parentElement.click()");
-                                    closed = true;
-                                } catch (Exception ignored) {}
-                            }
-                            // 2) 直接点击 header 关闭按钮（带 aria-label="Close"）
-                            if (!closed) {
-                                Locator headerBtn = page.locator("button.el-dialog__headerbtn, .el-dialog__header button.el-dialog__headerbtn, button[aria-label='Close']");
-                                if (headerBtn.count() > 0 && headerBtn.first().isVisible()) {
-                                    try {
-                                        headerBtn.first().click(new Locator.ClickOptions().setForce(true).setTimeout(2000));
-                                        closed = true;
-                                    } catch (Exception ignored) {}
-                                }
-                            }
-                            // 3) JS 兜底点击
-                            if (!closed) {
-                                try {
-                                    page.evaluate("document.querySelector('button.el-dialog__headerbtn')?.click() || document.querySelector('button[aria-label=\\'Close\\']')?.click() ");
-                                    closed = true;
-                                } catch (Exception ignored) {}
-                            }
-                            // 4) 最终兜底：按 ESC
-                            if (!closed) {
-                                page.keyboard().press("Escape");
-                            }
-                        }
-                        PlaywrightUtil.sleep(1);
-                    } catch (Exception ignored) {}
-                }
-            }
-
-            // 统一尝试关闭任何残留的弹框覆盖层
             closeAnyModalOverlays();
-            // 弹窗处理后再次检测是否出现“日投递上限”提示
-            try {
-                if (detectDailyLimitToast51job()) {
-                    reachedDailyLimit = true;
-                    log.warn("处理成功弹窗后，检测到 51job 日投递上限提示，停止当前页");
-                }
-            } catch (Exception ignored) {}
+            return !shouldStop();
         } catch (Exception e) {
-            log.debug("未找到投递成功弹窗或处理失败: {}", e.getMessage());
+            log.warn("51job 批量投递未能完成", e);
+            return requireReview("51job 本批投递中断，请在平台核对结果。");
+        }
+    }
+
+    private boolean requireReview(String message) {
+        requiresReview = true;
+        stopReason = message;
+        sendProgress(message, null, null);
+        return false;
+    }
+
+    private boolean deliverIndividualCards() {
+        Locator cards = page.locator(".joblist-item");
+        for (int i = 0; i < cards.count(); i++) {
+            if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())return true;
+            if (shouldStop()) return false;
+            Locator card = cards.nth(i);
+            String title = card.locator(".jname").innerText().strip();
+            if (config.getKeywords().stream().noneMatch(keyword -> JobUtils.matchesRequestedTitle(title, keyword))) continue;
+            Locator metadata = card.locator(".joblist-item-job[sensorsdata]");
+            if (metadata.count() != 1) return requireReview("51job 无法确认当前岗位编号，已停止。");
+            org.json.JSONObject data = new org.json.JSONObject(metadata.getAttribute("sensorsdata"));
+            long id = data.optLong("jobId", 0);
+            if (id <= 0) return requireReview("51job 未读到有效岗位编号，已停止。");
+            String company = card.locator(".cname").innerText().strip();
+            var job = new com.getjobs.application.entity.Job51Entity();
+            job.setJobId(id);
+            job.setJobTitle(title);
+            job.setCompName(company);
+            job.setJobSalaryText(data.optString("jobSalary"));
+            job.setJobArea(data.optString("jobArea"));
+            job.setJobLink("https://we.51job.com/pc/jobdetail?jobId=" + id);
+            job51Service.batchInsertIfNotExists(List.of(job));
+            if (unifiedCriteria != null) {
+                String excluded = unifiedCriteria.exclusion(title, job.getJobArea(), job.getJobSalaryText());
+                if (excluded != null) { log.info("统一条件跳过 | {} | {}", title, excluded); continue; }
+            }
+            Locator apply = card.locator("button.apply");
+            if (apply.count() == 0 && card.locator(".ick.sel-xyz").count() > 0) continue;
+            if (apply.count() != 1) return requireReview("51job 无法确认当前岗位的投递按钮，已停止。");
+            if (isApplied(apply)) {
+                job51Service.markDelivered(id);
+                if(attempts!=null&&attempts.reconcileExisting("51job",String.valueOf(id),"恢复核验：岗位按钮已投递")){
+                    confirmedDeliveries++;if(confirmedDeliveryCallback!=null)confirmedDeliveryCallback.run();
+                }
+                continue;
+            }
+            if (!apply.innerText().strip().equals("投递")) continue;
+            Locator receipt = page.locator(".el-dialog__body:visible, .el-message:visible, [role='dialog']:visible")
+                    .filter(new Locator.FilterOptions().setHasText(java.util.regex.Pattern.compile("投递成功|申请成功"))).first();
+            if (receipt.isVisible() && !closeConfirmedReceipt(receipt)) {
+                return requireReview("请先关闭上一份51job申请结果。");
+            }
+            card.hover(new Locator.HoverOptions().setTimeout(3000));
+            if(attempts!=null&&!attempts.begin("51job",String.valueOf(id),title,company,job.getJobLink()))continue;
+            apply.click(new Locator.ClickOptions().setTimeout(5000));
+            try {
+                page.waitForCondition(() -> isApplied(apply) || receipt.isVisible() || shouldStop(),
+                        new Page.WaitForConditionOptions().setTimeout(8000));
+            } catch (com.microsoft.playwright.TimeoutError ignored) {}
+            boolean confirmed = isApplied(apply);
+            if (!confirmed && receipt.isVisible()) {
+                var count = RECEIPT_COUNT.matcher(receipt.innerText());
+                confirmed = !count.find() || Integer.parseInt(count.group(1)) == 1;
+            }
+            if (!confirmed) {
+                if(attempts!=null)attempts.uncertain("51job",String.valueOf(id),"未取得已申请按钮或成功回执");
+                com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "51job-submit");
+                return requireReview("51job 尚未返回本岗位的投递确认，请核对申请窗口。");
+            }
+            confirmedDeliveries++;
+            if(attempts!=null)attempts.confirmed("51job",String.valueOf(id),isApplied(apply)?"岗位按钮已投递":receipt.innerText().strip());
+            job51Service.markDelivered(id);
+            sendProgress("51job 已确认投递 | 公司：" + company + " | 岗位：" + title + " | jobId：" + id, null, null);
+            if (confirmedDeliveryCallback != null) confirmedDeliveryCallback.run();
+            if (receipt.isVisible() && !closeConfirmedReceipt(receipt)) {
+                com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "51job-result");
+                return requireReview("这份51job申请已确认，请关闭结果窗口后继续。");
+            }
+            PlaywrightUtil.sleep(1);
+        }
+        return !shouldStop();
+    }
+
+    private boolean isApplied(Locator apply) {
+        return Pattern.compile("已投递|已申请").matcher(apply.innerText()).find();
+    }
+
+    /** Dismiss only a confirmed receipt, never an unknown dialog's confirmation button. */
+    private boolean closeConfirmedReceipt(Locator receipt) {
+        if (!receipt.isVisible()) return true;
+        if (!Pattern.compile("投递成功|申请成功").matcher(receipt.innerText()).find()) return false;
+        Locator dialog = receipt.locator("xpath=ancestor-or-self::*[@role='dialog' or "
+                + "contains(concat(' ', normalize-space(@class), ' '), ' van-popup ') or "
+                + "contains(concat(' ', normalize-space(@class), ' '), ' el-dialog ')][1]");
+        if (dialog.count() != 1) {
+            log.warn("51job 已确认结果无法定位唯一窗口，匹配数={}", dialog.count());
+            return false;
+        }
+        Locator close = dialog.locator("img.close-button[role='button']:visible").first();
+        if (!close.isVisible()) close = dialog.locator("button.el-dialog__headerbtn:visible").first();
+        if (!close.isVisible()) close = dialog.locator(".van-popup__close-icon:visible").first();
+        if (!close.isVisible()) {
+            log.warn("51job 已确认结果窗口没有可见关闭控件");
+            return false;
+        }
+        com.microsoft.playwright.ElementHandle currentDialog = dialog.elementHandle();
+        try {
+            for (int attempt = 1; attempt <= 2; attempt++) {
+                if (currentDialog.isHidden()) return true;
+                try {
+                    close.click(new Locator.ClickOptions().setTimeout(3000));
+                    page.waitForCondition(currentDialog::isHidden, new Page.WaitForConditionOptions().setTimeout(5000));
+                    return true;
+                } catch (com.microsoft.playwright.PlaywrightException e) {
+                    log.warn("51job 已确认结果关闭未完成，第{}次：{}", attempt, e.getMessage());
+                }
+            }
+            return false;
+        } finally {
+            currentDialog.dispose();
         }
     }
 
@@ -503,8 +499,20 @@ public class Job51 {
 
                 Locator pageInput = page.locator("#jump_page");
                 if (pageInput.count() == 0) {
-                    log.warn("未找到页码输入框");
-                    return false;
+                    Locator next = page.locator("button.btn-next:visible").first();
+                    if (!next.isVisible() || !next.isEnabled()) return false;
+                    String before = (String) page.locator(".joblist-item-job[sensorsdata]").evaluateAll(
+                            "nodes => nodes.map(node => node.getAttribute('sensorsdata')).join('|')");
+                    next.click(new Locator.ClickOptions().setTimeout(4000));
+                    com.microsoft.playwright.JSHandle changed = page.waitForFunction("""
+                            previous => {
+                              const nodes = [...document.querySelectorAll('.joblist-item-job[sensorsdata]')];
+                              return nodes.length > 0 && nodes.map(node => node.getAttribute('sensorsdata')).join('|') !== previous;
+                            }
+                            """, before, new Page.WaitForFunctionOptions().setTimeout(8000));
+                    changed.dispose();
+                    log.info("51job 已切换到第{}页并确认岗位列表更新", pageNum);
+                    return true;
                 }
 
                 PlaywrightUtil.sleep(1);
@@ -650,8 +658,8 @@ public class Job51 {
         try {
             Locator wafTitle = page.locator("//p[@class='waf-nc-title']");
             Locator wafScript = page.locator("script[name^='aliyunwaf_']");
-            Locator verifyText = page.locator("text=访问验证, text=请按住滑块");
-            if ((wafTitle.count() > 0 && wafTitle.first().isVisible()) || wafScript.count() > 0 || verifyText.count() > 0) {
+            Locator verifyText = page.getByText(Pattern.compile("^(访问验证|请按住滑块.*)$")).first();
+            if (wafTitle.first().isVisible() || wafScript.count() > 0 || verifyText.isVisible()) {
                 log.error("出现访问验证，需要手动处理");
                 return true;
             }
@@ -822,54 +830,6 @@ public class Job51 {
      * 检查是否应该停止
      */
     private boolean shouldStop() {
-        return shouldStopCallback != null && shouldStopCallback.get();
-    }
-
-    /**
-     * 从JSON文本中提取jobId列表
-     */
-    private List<Long> extractJobIdsFromJson(String json) {
-        List<Long> jobIds = new ArrayList<>();
-        if (json == null || json.trim().isEmpty()) {
-            return jobIds;
-        }
-        
-        try {
-            com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
-            com.fasterxml.jackson.databind.JsonNode root = mapper.readTree(json);
-            
-            // 兼容多种列表命名
-            com.fasterxml.jackson.databind.JsonNode list = root.path("data").path("items");
-            if (!list.isArray()) list = root.path("data").path("jobList");
-            if (!list.isArray()) list = root.path("data").path("list");
-            if (!list.isArray()) list = root.path("data").path("jobs");
-            if (!list.isArray()) list = root.path("resultbody").path("job").path("items");
-            if (!list.isArray()) list = root.path("job").path("items");
-            if (!list.isArray()) list = root.path("resultbody").path("items");
-            
-            if (!list.isArray()) {
-                return jobIds;
-            }
-            
-            // 提取每个jobId
-            for (com.fasterxml.jackson.databind.JsonNode item : list) {
-                com.fasterxml.jackson.databind.JsonNode jobIdNode = item.path("jobId");
-                if (!jobIdNode.isMissingNode() && !jobIdNode.isNull()) {
-                    try {
-                        Long jobId = jobIdNode.asLong();
-                        if (jobId != null && jobId > 0) {
-                            jobIds.add(jobId);
-                        }
-                    } catch (Exception e) {
-                        // 忽略单个解析失败
-                    }
-                }
-            }
-            
-        } catch (Exception e) {
-            log.warn("[51job] 解析JSON提取jobId失败: {}", e.getMessage());
-        }
-        
-        return jobIds;
+        return JobUtils.reachedDeliveryLimit(confirmedDeliveries) || (shouldStopCallback != null && shouldStopCallback.get());
     }
 }

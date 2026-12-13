@@ -1,0 +1,21 @@
+{
+  "tool": "built-in image_gen",
+  "purpose": "Non-letter logo direction previews for Get Jobs; not yet final vector artwork.",
+  "concepts": [
+    {
+      "name": "机会之门",
+      "file": "opportunity.png",
+      "prompt": "Use case: logo-brand. Create ONE refined non-letter pictorial brand mark for Get Jobs, a Windows job-search automation app. Concept: an opening into an opportunity, suggested by a partially opened portal. Design two or three bold, carefully balanced geometric planes whose negative space creates an inviting passage and quiet forward movement. This should feel authored as a memorable brand symbol, not a stock doorway or logout button. Style: exceptionally restrained, polished flat graphic design with optical balance, confident weight, softened precise corners. Palette: solid near-black on pure white only. Composition: single centered symbol occupying about half the square canvas, ample whitespace. No words, letters, initials, G or J shapes, typography, arrows, briefcases, checkmarks, Apple logo, gradients, shadows, textures, 3D effects, mockups, watermarks, or decorative presentation elements. Prioritize a distinctive silhouette that can later be redrawn as a clean SVG and remain legible as a small desktop icon."
+    },
+    {
+      "name": "精准连接",
+      "file": "connection.png",
+      "prompt": "Use case: logo-brand. Create ONE refined non-letter pictorial brand mark for Get Jobs, a Windows job-search automation app. Concept: a person finding the right opportunity, expressed through complementary forms fitting together. Invent two bold rounded geometric forms that approach and interlock through a purposeful narrow negative-space channel. A subtle small circular counter may suggest a person, but keep the figure abstract and integrated into the silhouette. The mark should communicate a satisfying fit and connection through its construction, with no literal handshake, magnifying glass, puzzle piece, chain-link, HR avatar, letter or typographic monogram. Polished flat identity design, precise optical spacing, strong compact silhouette, very few elements. Palette: solid near-black on pure white only. Composition: one centered symbol occupying about half the square canvas, ample whitespace. No letters, G or J shapes, text, arrows, briefcases, checkmarks, Apple logo, gradients, shadows, textures, 3D effects, mockups, watermarks, or decorative presentation elements. Keep it suitable for future SVG tracing and a small Windows app icon."
+    },
+    {
+      "name": "幸运草",
+      "file": "clover.png",
+      "prompt": "Use case: logo-brand. Create ONE exceptional non-letter pictorial brand mark for Get Jobs, a job-search desktop app whose original symbol was a four-leaf clover. Reinterpret the recognizable FOUR-LEAF CLOVER as a refined monochrome identity: four substantial, subtly asymmetric organic leaves arranged into one compact, balanced botanical silhouette, with carefully carved white seams and a short elegant curved stem. Convey finding an opportunity, hope, and forward growth, with restrained precise geometry rather than a cute cartoon. Make the leaf construction distinctive and optically balanced; avoid four mechanically identical hearts or circles. Style: premium flat black-and-white graphic mark, thick substantial shapes with smooth controlled curves, suitable for a tiny Windows app icon and future clean SVG tracing. Composition: ONE centered clover occupying approximately half of a pure white square, ample whitespace. Solid near-black only, no tonal shading. No letters, typographic initials, G, J, S, words, numbers, arrows, briefcases, checkmarks, stars, sparkles, Apple logos, gradients, shadows, textures, 3D, mockups, watermarks, or presentation decorations."
+    }
+  ]
+}

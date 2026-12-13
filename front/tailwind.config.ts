@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss"
+import colors from "tailwindcss/colors"
 
 const config: Config = {
   darkMode: ["class"],
@@ -19,9 +20,14 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        sans: ['Microsoft YaHei', 'sans-serif'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Microsoft YaHei UI', 'sans-serif'],
       },
       colors: {
+        // Existing per-platform accents use the same neutral ramp in the desktop design.
+        blue: colors.zinc, indigo: colors.zinc, purple: colors.zinc, violet: colors.zinc,
+        cyan: colors.zinc, sky: colors.zinc, teal: colors.zinc, emerald: colors.zinc,
+        green: colors.zinc, orange: colors.zinc, amber: colors.zinc, yellow: colors.zinc,
+        pink: colors.zinc,
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -78,6 +84,11 @@ const config: Config = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      backgroundImage: {
+        'gradient-to-r': 'none', 'gradient-to-l': 'none', 'gradient-to-t': 'none',
+        'gradient-to-b': 'none', 'gradient-to-tr': 'none', 'gradient-to-tl': 'none',
+        'gradient-to-br': 'none', 'gradient-to-bl': 'none',
       },
       // Solid Next.js 阴影系统
       boxShadow: {

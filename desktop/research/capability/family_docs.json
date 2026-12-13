@@ -1,0 +1,55 @@
+{
+ "accounting": [
+  "https://corporatefinanceinstitute.com/resources/accounting/bank-reconciliation/",
+  "https://corporatefinanceinstitute.com/resources/accounting/balance-sheet/"
+ ],
+ "ai": [
+  "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-enrichment-phase",
+  "https://learn.microsoft.com/en-us/azure/search/semantic-search-overview",
+  "https://learn.microsoft.com/en-us/semantic-kernel/concepts/ai-services/chat-completion/function-calling/",
+  "https://learn.microsoft.com/en-us/azure/ai-services/agents/concepts/agents",
+  "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai"
+ ],
+ "data": [
+  "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/data-warehousing",
+  "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-query-overview",
+  "https://www.montecarlodata.com/blog-what-is-data-quality/"
+ ],
+ "software": [
+  "https://learn.microsoft.com/en-us/azure/devops/pipelines/get-started/what-is-azure-pipelines",
+  "https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/overview",
+  "https://learn.microsoft.com/en-us/azure/azure-monitor/overview"
+ ],
+ "security": [
+  "https://learn.microsoft.com/en-us/azure/security/fundamentals/overview",
+  "https://www.nist.gov/cyberframework"
+ ],
+ "finance": [
+  "https://corporatefinanceinstitute.com/resources/accounting/financial-ratios-definitive-guide/",
+  "https://www.ifrs.org/issued-standards/list-of-standards/"
+ ],
+ "manufacturing": [
+  "https://asq.org/quality-resources/quality-glossary",
+  "https://www.iso.org/iso-9001-quality-management.html"
+ ],
+ "construction": [
+  "https://www.osha.gov/construction",
+  "https://www.gov.uk/guidance/construction-design-and-management-regulations-2015"
+ ],
+ "logistics": [
+  "https://www.ascm.org/topics/supply-chain-management/",
+  "https://www.gov.uk/guidance/drivers-hours-rules-and-regulations"
+ ],
+ "hr": [
+  "https://www.shrm.org/topics-tools",
+  "https://www.cipd.org/uk/knowledge/factsheets/"
+ ],
+ "medical": [
+  "https://www.who.int/health-topics",
+  "https://www.cdc.gov/infectioncontrol/guidelines/index.html"
+ ],
+ "marketing": [],
+ "education": [
+  "https://www.cipd.org/uk/knowledge/factsheets/"
+ ]
+}

@@ -1,0 +1,781 @@
+﻿SIC代码,行业描述,作为主行业的公司数,映射方式,行业岗位标签,通用标签
+68209,Other letting and operating of own or leased real estate,40534,override,房地产/物业,财务/会计;人事/行政
+70229,Management consultancy activities other than financial management,30855,override,咨询;项目管理,财务/会计;人事/行政
+68100,Buying and selling of own real estate,35274,override,房地产/物业,财务/会计;人事/行政
+82990,Other business support service activities n.e.c.,29215,override,运营;客服,财务/会计;人事/行政
+62020,Information technology consultancy activities,18604,override,程序员;运维/IT支持;测试;咨询;数据/BI,财务/会计;人事/行政
+96090,Other service activities n.e.c.,15777,division,生活服务,财务/会计;人事/行政
+47910,Retail sale via mail order houses or via Internet,15219,override,电商运营;零售;客服;运营;物流/仓储;新媒体/内容;采购/供应链,财务/会计;人事/行政
+68320,Management of real estate on a fee or contract basis,7639,override,房地产/物业,财务/会计;人事/行政
+62012,Business and domestic software development,14414,override,程序员;前端开发;移动开发;测试;运维/IT支持;产品经理;数据/BI;AI/算法;设计,财务/会计;人事/行政
+64209,Activities of other holding companies n.e.c.,16402,division,金融/投资,财务/会计;人事/行政
+98000,Residents property management,14498,override,房地产/物业,财务/会计;人事/行政
+62090,Other information technology service activities,8812,override,程序员;运维/IT支持;测试,财务/会计;人事/行政
+41100,Development of building projects,14239,override,房地产/物业;建筑/土木;项目管理,财务/会计;人事/行政
+None Supplied,,13466,override,,财务/会计;人事/行政
+86900,Other human health activities,8214,division,医疗/护理,财务/会计;人事/行政
+74909,"Other professional, scientific and technical activities n.e.c.",7944,override,咨询,财务/会计;人事/行政
+74100,specialised design activities,5593,override,设计,财务/会计;人事/行政
+85590,Other education n.e.c.,4953,override,教育培训;咨询,财务/会计;人事/行政
+90030,Artistic creation,5022,override,设计;影视/传媒,财务/会计;人事/行政
+73110,Advertising agencies,5073,override,市场/公关/广告;设计;新媒体/内容;销售,财务/会计;人事/行政
+41202,Construction of domestic buildings,5234,division,建筑/土木;房地产/物业;项目管理,财务/会计;人事/行政
+96020,Hairdressing and other beauty treatment,6808,override,美容/健身;生活服务,财务/会计;人事/行政
+64999,Financial intermediation not elsewhere classified,6395,division,金融/投资,财务/会计;人事/行政
+85600,Educational support services,3042,override,教育培训;咨询,财务/会计;人事/行政
+68310,Real estate agencies,4099,override,房地产/物业;销售,财务/会计;人事/行政
+43390,Other building completion and finishing,3546,division,装修/技工;建筑/土木,财务/会计;人事/行政
+56101,Licensed restaurants,5373,division,餐饮;客服,财务/会计;人事/行政
+59111,Motion picture production activities,5483,division,影视/传媒;设计,财务/会计;人事/行政
+69201,Accounting and auditing activities,5179,override,财务/会计;审计/税务,财务/会计;人事/行政
+43999,Other specialised construction activities n.e.c.,3754,division,装修/技工;建筑/土木,财务/会计;人事/行政
+56103,Take-away food shops and mobile food stands,3871,override,餐饮;司机/配送,财务/会计;人事/行政
+59112,Video production activities,3944,division,影视/传媒;设计,财务/会计;人事/行政
+70100,Activities of head offices,4425,override,咨询;项目管理;人事/行政;财务/会计,财务/会计;人事/行政
+90010,Performing arts,3559,override,影视/传媒,财务/会计;人事/行政
+47990,"Other retail sale not in stores, stalls or markets",2995,override,零售;销售;电商运营,财务/会计;人事/行政
+78109,Other activities of employment placement agencies,3700,division,人事/行政;销售;客服,财务/会计;人事/行政
+41201,Construction of commercial buildings,3861,division,建筑/土木;房地产/物业;项目管理,财务/会计;人事/行政
+56102,Unlicensed restaurants and cafes,3937,division,餐饮;客服,财务/会计;人事/行政
+59200,Sound recording and music publishing activities,3675,override,影视/传媒;新媒体/内容,财务/会计;人事/行政
+46900,Non-specialised wholesale trade,3110,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+63990,Other information service activities n.e.c.,2756,override,咨询;运营;客服,财务/会计;人事/行政
+71111,Architectural activities,3306,override,建筑/土木;设计,财务/会计;人事/行政
+86220,Specialists medical practice activities,3047,division,医疗/护理,财务/会计;人事/行政
+90020,Support activities to performing arts,1991,override,影视/传媒,财务/会计;人事/行政
+69202,Bookkeeping activities,1698,override,财务/会计,财务/会计;人事/行政
+63110,"Data processing, hosting and related activities",1254,override,运维/IT支持;程序员;数据/BI;测试,财务/会计;人事/行政
+71122,Engineering related scientific and technical consulting activities,1942,override,咨询;机械/机电;建筑/土木;科研,财务/会计;人事/行政
+56290,Other food services,2098,division,餐饮;客服,财务/会计;人事/行政
+47190,Other retail sale in non-specialised stores,2944,division,零售;销售;客服,财务/会计;人事/行政
+59113,Television programme production activities,2534,division,影视/传媒;设计,财务/会计;人事/行政
+70221,Financial management,2513,override,财务/会计;咨询;金融/投资,财务/会计;人事/行政
+47710,Retail sale of clothing in specialised stores,2600,division,零售;销售;客服,财务/会计;人事/行政
+43210,Electrical installation,2960,division,装修/技工;建筑/土木,财务/会计;人事/行政
+63120,Web portals,1265,override,程序员;前端开发;产品经理;运营;新媒体/内容;设计;数据/BI,财务/会计;人事/行政
+70210,Public relations and communications activities,2718,override,市场/公关/广告;新媒体/内容,财务/会计;人事/行政
+88990,Other social work activities without accommodation n.e.c.,2141,division,社工/公益,财务/会计;人事/行政
+74990,Non-trading company,3198,override,,财务/会计;人事/行政
+43220,"Plumbing, heat and air-conditioning installation",2378,division,装修/技工;建筑/土木,财务/会计;人事/行政
+71129,Other engineering activities,1732,override,机械/机电;建筑/土木;咨询,财务/会计;人事/行政
+56210,Event catering activities,1994,division,餐饮;客服,财务/会计;人事/行政
+58190,Other publishing activities,2450,division,出版/编辑;新媒体/内容,财务/会计;人事/行政
+58290,Other software publishing,2499,override,程序员;前端开发;测试;产品经理;运维/IT支持;运营,财务/会计;人事/行政
+43290,Other construction installation,1900,division,装修/技工;建筑/土木,财务/会计;人事/行政
+93199,Other sports activities,1809,division,美容/健身;运营,财务/会计;人事/行政
+47110,"Retail sale in non-specialised stores with food, beverages or tobacco predominating",2598,division,零售;销售;客服,财务/会计;人事/行政
+86210,General medical practice activities,2285,division,医疗/护理,财务/会计;人事/行政
+68201,Renting and operating of Housing Association real estate,971,override,房地产/物业,财务/会计;人事/行政
+49410,Freight transport by road,2174,division,物流/仓储;司机/配送,财务/会计;人事/行政
+78200,Temporary employment agency activities,1301,division,人事/行政;销售;客服,财务/会计;人事/行政
+99999,Dormant Company,2487,override,,财务/会计;人事/行政
+55100,Hotels and similar accommodation,2519,division,酒店/旅游;餐饮;客服,财务/会计;人事/行政
+79110,Travel agency activities,1725,division,酒店/旅游;客服;销售,财务/会计;人事/行政
+73120,Media representation services,1326,override,市场/公关/广告;销售,财务/会计;人事/行政
+45200,Maintenance and repair of motor vehicles,1892,override,汽车维修;客服,财务/会计;人事/行政
+64205,Activities of financial services holding companies,2259,division,金融/投资,财务/会计;人事/行政
+78300,Human resources provision and management of human resources functions,1192,division,人事/行政;销售;客服,财务/会计;人事/行政
+46190,Agents involved in the sale of a variety of goods,1856,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+93290,Other amusement and recreation activities n.e.c.,1429,override,运营;客服;酒店/旅游,财务/会计;人事/行政
+81210,General cleaning of buildings,1471,division,安保/保洁;房地产/物业,财务/会计;人事/行政
+58110,Book publishing,1834,override,出版/编辑;新媒体/内容;设计,财务/会计;人事/行政
+69203,Tax consultancy,475,override,审计/税务;财务/会计,财务/会计;人事/行政
+46420,Wholesale of clothing and footwear,1600,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+96040,Physical well-being activities,984,override,美容/健身;生活服务,财务/会计;人事/行政
+59120,"Motion picture, video and television programme post-production activities",1117,division,影视/传媒;设计,财务/会计;人事/行政
+82110,Combined office administrative service activities,1138,override,人事/行政;运营,财务/会计;人事/行政
+45112,Sale of used cars and light motor vehicles,1813,override,销售;汽车维修,财务/会计;人事/行政
+85520,Cultural education,1205,override,教育培训;设计;影视/传媒,财务/会计;人事/行政
+35110,Production of electricity,1989,division,能源;机械/机电,财务/会计;人事/行政
+94990,Activities of other membership organizations n.e.c.,1422,division,社工/公益;运营,财务/会计;人事/行政
+69102,Solicitors,1875,override,法律,财务/会计;人事/行政
+52290,Other transportation support activities,1083,override,物流/仓储;采购/供应链;客服,财务/会计;人事/行政
+81299,Other cleaning services,838,division,安保/保洁;房地产/物业,财务/会计;人事/行政
+62011,Ready-made interactive leisure and entertainment software development,1222,override,游戏开发;程序员;设计;测试,财务/会计;人事/行政
+86230,Dental practice activities,1635,division,医疗/护理,财务/会计;人事/行政
+69109,Activities of patent and copyright agents; other legal activities n.e.c.,1459,override,法律,财务/会计;人事/行政
+56302,Public houses and bars,1346,override,餐饮;客服,财务/会计;人事/行政
+80100,Private security activities,1308,division,安保/保洁,财务/会计;人事/行政
+49320,Taxi operation,1563,override,司机/配送;客服,财务/会计;人事/行政
+66300,Fund management activities,1423,override,金融/投资;数据/BI,财务/会计;人事/行政
+65120,Non-life insurance,1152,override,保险;金融/投资,财务/会计;人事/行政
+72190,Other research and experimental development on natural sciences and engineering,656,override,科研;数据/BI;机械/机电,财务/会计;人事/行政
+43341,Painting,899,division,装修/技工;建筑/土木,财务/会计;人事/行政
+66190,Activities auxiliary to financial intermediation n.e.c.,1205,override,金融/投资,财务/会计;人事/行政
+61900,Other telecommunications activities,1227,override,通信工程;运维/IT支持;程序员;客服,财务/会计;人事/行政
+74209,Photographic activities not elsewhere classified,738,override,影视/传媒;设计,财务/会计;人事/行政
+85510,Sports and recreation education,1142,override,教育培训;美容/健身,财务/会计;人事/行政
+86101,Hospital activities,1307,division,医疗/护理,财务/会计;人事/行政
+73200,Market research and public opinion polling,642,override,市场/公关/广告;数据/BI;咨询,财务/会计;人事/行政
+55900,Other accommodation,1250,division,酒店/旅游;餐饮;客服,财务/会计;人事/行政
+74901,Environmental consulting activities,716,override,环保;咨询,财务/会计;人事/行政
+47770,Retail sale of watches and jewellery in specialised stores,939,division,零售;销售;客服,财务/会计;人事/行政
+47750,Retail sale of cosmetic and toilet articles in specialised stores,838,division,零售;销售;客服,财务/会计;人事/行政
+74202,Other specialist photography,678,override,影视/传媒;设计,财务/会计;人事/行政
+93130,Fitness facilities,1011,override,美容/健身,财务/会计;人事/行政
+87900,Other residential care activities n.e.c.,620,division,医疗/护理,财务/会计;人事/行政
+47290,Other retail sale of food in specialised stores,800,division,零售;销售;客服,财务/会计;人事/行政
+46450,Wholesale of perfume and cosmetics,918,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+42990,Construction of other civil engineering projects n.e.c.,927,division,建筑/土木;项目管理,财务/会计;人事/行政
+94910,Activities of religious organizations,1022,division,社工/公益;运营,财务/会计;人事/行政
+32990,Other manufacturing n.e.c.,1080,division,生产/制造;设计,财务/会计;人事/行政
+90040,Operation of arts facilities,576,override,影视/传媒;运营,财务/会计;人事/行政
+79120,Tour operator activities,603,division,酒店/旅游;客服;销售,财务/会计;人事/行政
+47789,Other retail sale of new goods in specialised stores (not commercial art galleries and opticians),779,division,零售;销售;客服,财务/会计;人事/行政
+46160,"Agents involved in the sale of textiles, clothing, fur, footwear and leather goods",1040,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+71121,Engineering design activities for industrial process and production,669,override,机械/机电;设计;生产/制造,财务/会计;人事/行政
+81300,Landscape service activities,767,override,农业/畜牧;装修/技工,财务/会计;人事/行政
+43320,Joinery installation,676,division,装修/技工;建筑/土木,财务/会计;人事/行政
+88910,Child day-care activities,776,override,教育培训;社工/公益,财务/会计;人事/行政
+81100,Combined facilities support activities,669,override,房地产/物业;安保/保洁;人事/行政,财务/会计;人事/行政
+87200,"Residential care activities for learning difficulties, mental health and substance abuse",540,division,医疗/护理,财务/会计;人事/行政
+65202,Non-life reinsurance,51,override,保险;金融/投资,财务/会计;人事/行政
+64303,Activities of venture and development capital companies,869,division,金融/投资,财务/会计;人事/行政
+77110,Renting and leasing of cars and light motor vehicles,556,division,销售;客服,财务/会计;人事/行政
+46180,Agents specialized in the sale of other particular products,904,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+46342,"Wholesale of wine, beer, spirits and other alcoholic beverages",850,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+64991,Security dealing on own account,815,division,金融/投资,财务/会计;人事/行政
+87300,Residential care activities for the elderly and disabled,533,division,医疗/护理,财务/会计;人事/行政
+82302,Activities of conference organisers,399,override,市场/公关/广告;项目管理;酒店/旅游,财务/会计;人事/行政
+66220,Activities of insurance agents and brokers,794,override,保险;销售;客服,财务/会计;人事/行政
+62030,Computer facilities management activities,321,override,运维/IT支持;程序员,财务/会计;人事/行政
+47599,"Retail of furniture, lighting, and similar (not musical instruments or scores) in specialised store",678,division,零售;销售;客服,财务/会计;人事/行政
+47890,Retail sale via stalls and markets of other goods,573,division,零售;销售;客服,财务/会计;人事/行政
+72110,Research and experimental development on biotechnology,633,override,医药研发;科研;数据/BI,财务/会计;人事/行政
+88100,Social work activities without accommodation for the elderly and disabled,513,override,医疗/护理;社工/公益,财务/会计;人事/行政
+64304,Activities of open-ended investment companies,784,division,金融/投资,财务/会计;人事/行政
+81222,Specialised cleaning services,448,division,安保/保洁;房地产/物业,财务/会计;人事/行政
+93120,Activities of sport clubs,649,division,美容/健身;运营,财务/会计;人事/行政
+82301,Activities of exhibition and fair organisers,481,override,市场/公关/广告;项目管理;酒店/旅游,财务/会计;人事/行政
+49390,Other passenger land transport,687,division,物流/仓储;司机/配送,财务/会计;人事/行政
+43330,Floor and wall covering,551,division,装修/技工;建筑/土木,财务/会计;人事/行政
+85100,Pre-primary education,852,division,教育培训,财务/会计;人事/行政
+80200,Security systems service activities,399,override,安保/保洁;硬件/电子;运维/IT支持,财务/会计;人事/行政
+79909,Other reservation service activities n.e.c.,423,division,酒店/旅游;客服;销售,财务/会计;人事/行政
+72200,Research and experimental development on social sciences and humanities,407,override,科研;咨询,财务/会计;人事/行政
+74300,Translation and interpretation activities,448,override,翻译,财务/会计;人事/行政
+14190,Manufacture of other wearing apparel and accessories n.e.c.,722,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+85200,Primary education,649,division,教育培训,财务/会计;人事/行政
+94120,Activities of professional membership organizations,599,division,社工/公益;运营,财务/会计;人事/行政
+85310,General secondary education,393,division,教育培训,财务/会计;人事/行政
+55209,Other holiday and other collective accommodation,667,division,酒店/旅游;餐饮;客服,财务/会计;人事/行政
+47820,"Retail sale via stalls and markets of textiles, clothing and footwear",344,division,零售;销售;客服,财务/会计;人事/行政
+85320,Technical and vocational secondary education,471,division,教育培训,财务/会计;人事/行政
+60200,Television programming and broadcasting activities,509,override,影视/传媒;新媒体/内容;出版/编辑,财务/会计;人事/行政
+18129,Printing n.e.c.,750,division,生产/制造;设计,财务/会计;人事/行政
+45320,Retail trade of motor vehicle parts and accessories,405,override,零售;汽车维修;采购/供应链,财务/会计;人事/行政
+58210,Publishing of computer games,673,override,游戏开发;程序员;设计;测试;运营,财务/会计;人事/行政
+47640,"Retail sale of sports goods, fishing gear, camping goods, boats and bicycles",561,division,零售;销售;客服,财务/会计;人事/行政
+46390,"Non-specialised wholesale of food, beverages and tobacco",484,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+50200,Sea and coastal freight water transport,570,division,物流/仓储;司机/配送,财务/会计;人事/行政
+74902,Quantity surveying activities,503,override,建筑/土木;咨询,财务/会计;人事/行政
+43310,Plastering,454,division,装修/技工;建筑/土木,财务/会计;人事/行政
+10890,Manufacture of other food products n.e.c.,629,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+49420,Removal services,469,division,物流/仓储;司机/配送,财务/会计;人事/行政
+47240,"Retail sale of bread, cakes, flour confectionery and sugar confectionery in specialised stores",466,division,零售;销售;客服,财务/会计;人事/行政
+71200,Technical testing and analysis,273,override,科研;机械/机电;化工/材料,财务/会计;人事/行政
+96010,Washing and (dry-)cleaning of textile and fur products,624,division,生活服务,财务/会计;人事/行政
+47781,Retail sale in commercial art galleries,625,override,零售;设计;影视/传媒,财务/会计;人事/行政
+46499,Wholesale of household goods (other than musical instruments) n.e.c.,466,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+32120,Manufacture of jewellery and related articles,625,override,设计;生产/制造;零售,财务/会计;人事/行政
+43910,Roofing activities,434,division,装修/技工;建筑/土木,财务/会计;人事/行政
+58142,Publishing of  consumer and business journals and periodicals,551,division,出版/编辑;新媒体/内容,财务/会计;人事/行政
+71112,Urban planning and landscape architectural activities,304,override,建筑/土木;设计;环保,财务/会计;人事/行政
+46520,Wholesale of electronic and telecommunications equipment and parts,434,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+65110,Life insurance,618,override,保险;金融/投资,财务/会计;人事/行政
+46410,Wholesale of textiles,506,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+47730,Dispensing chemist in specialised stores,619,override,零售;医疗/护理;销售,财务/会计;人事/行政
+53202,Unlicensed carrier,366,division,物流/仓储;司机/配送;客服,财务/会计;人事/行政
+87100,Residential nursing care facilities,460,division,医疗/护理,财务/会计;人事/行政
+46510,"Wholesale of computers, computer peripheral equipment and software",543,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+64922,Activities of mortgage finance companies,592,override,金融/投资;销售,财务/会计;人事/行政
+46310,Wholesale of fruit and vegetables,545,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+47250,Retail sale of beverages in specialised stores,403,division,零售;销售;客服,财务/会计;人事/行政
+47760,"Retail sale of flowers, plants, seeds, fertilizers, pet animals and pet food in specialised stores",474,division,零售;销售;客服,财务/会计;人事/行政
+85422,Post-graduate level higher education,188,division,教育培训,财务/会计;人事/行政
+46370,"Wholesale of coffee, tea, cocoa and spices",383,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+46460,Wholesale of pharmaceutical goods,416,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+46480,Wholesale of watches and jewellery,412,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+93110,Operation of sports facilities,421,division,美容/健身;运营,财务/会计;人事/行政
+84120,"Regulation of health care, education, cultural and other social services, not incl. social security",460,division,公务员/公共管理,财务/会计;人事/行政
+66120,Security and commodity contracts dealing activities,414,override,金融/投资,财务/会计;人事/行政
+77390,"Renting and leasing of other machinery, equipment and tangible goods n.e.c.",330,division,销售;客服,财务/会计;人事/行政
+47210,Retail sale of fruit and vegetables in specialised stores,383,division,零售;销售;客服,财务/会计;人事/行政
+74201,Portrait photographic activities,306,override,影视/传媒;设计,财务/会计;人事/行政
+46690,Wholesale of other machinery and equipment,310,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+47510,Retail sale of textiles in specialised stores,362,division,零售;销售;客服,财务/会计;人事/行政
+94110,Activities of business and employers membership organizations,415,division,社工/公益;运营,财务/会计;人事/行政
+31090,Manufacture of other furniture,416,division,生产/制造;设计;装修/技工,财务/会计;人事/行政
+61200,Wireless telecommunications activities,343,override,通信工程;运维/IT支持;程序员;客服,财务/会计;人事/行政
+10710,Manufacture of bread; manufacture of fresh pastry goods and cakes,531,override,餐饮;生产/制造;零售,财务/会计;人事/行政
+95110,Repair of computers and peripheral equipment,155,override,运维/IT支持;生活服务,财务/会计;人事/行政
+52103,Operation of warehousing and storage facilities for land transport activities,313,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+46170,"Agents involved in the sale of food, beverages and tobacco",472,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+65201,Life reinsurance,11,override,保险;金融/投资,财务/会计;人事/行政
+66290,Other activities auxiliary to insurance and pension funding,417,override,保险;销售;客服,财务/会计;人事/行政
+46380,"Wholesale of other food, including fish, crustaceans and molluscs",308,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+64306,Activities of real estate investment trusts,416,division,金融/投资,财务/会计;人事/行政
+85421,First-degree level higher education,287,division,教育培训,财务/会计;人事/行政
+86102,Medical nursing home activities,340,division,医疗/护理,财务/会计;人事/行政
+81229,Other building and industrial cleaning activities,140,division,安保/保洁;房地产/物业,财务/会计;人事/行政
+59131,Motion picture distribution activities,239,division,影视/传媒;设计,财务/会计;人事/行政
+47421,Retail sale of mobile telephones,334,division,零售;销售;客服,财务/会计;人事/行政
+47220,Retail sale of meat and meat products in specialised stores,287,division,零售;销售;客服,财务/会计;人事/行政
+47410,"Retail sale of computers, peripheral units and software in specialised stores",335,division,零售;销售;客服,财务/会计;人事/行政
+43342,Glazing,307,division,装修/技工;建筑/土木,财务/会计;人事/行政
+64301,Activities of investment trusts,412,division,金融/投资,财务/会计;人事/行政
+38110,Collection of non-hazardous waste,455,division,环保;司机/配送,财务/会计;人事/行政
+47721,Retail sale of footwear in specialised stores,177,division,零售;销售;客服,财务/会计;人事/行政
+46150,"Agents involved in the sale of furniture, household goods, hardware and ironmongery",388,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+42220,Construction of utility projects for electricity and telecommunications,299,division,建筑/土木;项目管理,财务/会计;人事/行政
+45310,Wholesale trade of motor vehicle parts and accessories,307,override,销售;汽车维修;采购/供应链,财务/会计;人事/行政
+59132,Video distribution activities,149,division,影视/传媒;设计,财务/会计;人事/行政
+46140,"Agents involved in the sale of machinery, industrial equipment, ships and aircraft",319,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+64929,Other credit granting n.e.c.,351,division,金融/投资,财务/会计;人事/行政
+46470,"Wholesale of furniture, carpets and lighting equipment",280,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+61100,Wired telecommunications activities,325,override,通信工程;运维/IT支持;程序员;客服,财务/会计;人事/行政
+77400,"Leasing of intellectual property and similar products, except copyright works",213,override,法律;金融/投资,财务/会计;人事/行政
+14132,Manufacture of other women's outerwear,261,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+16230,Manufacture of other builders' carpentry and joinery,412,division,生产/制造;装修/技工,财务/会计;人事/行政
+47810,"Retail sale via stalls and markets of food, beverages and tobacco products",255,division,零售;销售;客服,财务/会计;人事/行政
+47530,"Retail sale of carpets, rugs, wall and floor coverings in specialised stores",297,division,零售;销售;客服,财务/会计;人事/行政
+47650,Retail sale of games and toys in specialised stores,267,division,零售;销售;客服,财务/会计;人事/行政
+79901,Activities of tourist guides,130,division,酒店/旅游;客服;销售,财务/会计;人事/行政
+46760,Wholesale of other intermediate products,250,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+47791,Retail sale of antiques including antique books in stores,310,division,零售;销售;客服,财务/会计;人事/行政
+35140,Trade of electricity,303,override,能源;销售;金融/投资,财务/会计;人事/行政
+33190,Repair of other equipment,327,division,机械/机电;装修/技工,财务/会计;人事/行政
+46730,"Wholesale of wood, construction materials and sanitary equipment",204,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+78101,"Motion picture, television and other theatrical casting activities",245,override,影视/传媒;人事/行政,财务/会计;人事/行政
+42120,Construction of railways and underground railways,326,division,建筑/土木;项目管理,财务/会计;人事/行政
+52219,"Other service activities incidental to land transportation, n.e.c.",218,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+46320,Wholesale of meat and meat products,274,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+46341,"Wholesale of fruit and vegetable juices, mineral water and soft drinks",220,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+45190,Sale of other motor vehicles,195,override,销售;汽车维修,财务/会计;人事/行政
+64202,Activities of production holding companies,325,division,金融/投资,财务/会计;人事/行政
+60100,Radio broadcasting,247,override,影视/传媒;新媒体/内容;出版/编辑,财务/会计;人事/行政
+85410,Post-secondary non-tertiary education,177,division,教育培训,财务/会计;人事/行政
+47799,Retail sale of other second-hand goods in stores (not incl. antiques),202,division,零售;销售;客服,财务/会计;人事/行政
+64203,Activities of construction holding companies,300,division,金融/投资,财务/会计;人事/行政
+47749,Retail sale of medical and orthopaedic goods in specialised stores (not incl. hearing aids) n.e.c.,237,division,零售;销售;客服,财务/会计;人事/行政
+33140,Repair of electrical equipment,319,override,机械/机电;硬件/电子,财务/会计;人事/行政
+06100,Extraction of crude petroleum,345,division,能源;矿业,财务/会计;人事/行政
+32500,Manufacture of medical and dental instruments and supplies,299,override,医药研发;硬件/电子;生产/制造,财务/会计;人事/行政
+47610,Retail sale of books in specialised stores,300,division,零售;销售;客服,财务/会计;人事/行政
+75000,Veterinary activities,278,override,医疗/护理;农业/畜牧,财务/会计;人事/行政
+20420,Manufacture of perfumes and toilet preparations,281,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+51210,Freight air transport,116,division,物流/仓储;司机/配送,财务/会计;人事/行政
+09100,Support activities for petroleum and natural gas extraction,288,division,矿业;能源,财务/会计;人事/行政
+77291,Renting and leasing of media entertainment equipment,138,division,销售;客服,财务/会计;人事/行政
+43120,Site preparation,178,division,装修/技工;建筑/土木,财务/会计;人事/行政
+53201,Licensed carriers,181,division,物流/仓储;司机/配送;客服,财务/会计;人事/行政
+47540,Retail sale of electrical household appliances in specialised stores,173,division,零售;销售;客服,财务/会计;人事/行政
+81221,Window cleaning services,131,division,安保/保洁;房地产/物业,财务/会计;人事/行政
+47429,Retail sale of telecommunications equipment other than mobile telephones,150,division,零售;销售;客服,财务/会计;人事/行政
+47722,Retail sale of leather goods in specialised stores,106,division,零售;销售;客服,财务/会计;人事/行政
+43991,Scaffold erection,274,division,装修/技工;建筑/土木,财务/会计;人事/行政
+45111,Sale of new cars and light motor vehicles,289,override,销售;汽车维修,财务/会计;人事/行政
+80300,Investigation activities,137,division,安保/保洁,财务/会计;人事/行政
+82190,"Photocopying, document preparation and other specialised office support activities",114,override,人事/行政;运营,财务/会计;人事/行政
+33200,Installation of industrial machinery and equipment,196,division,机械/机电;装修/技工,财务/会计;人事/行政
+46720,Wholesale of metals and metal ores,177,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+47520,"Retail sale of hardware, paints and glass in specialised stores",202,division,零售;销售;客服,财务/会计;人事/行政
+46130,Agents involved in the sale of timber and building materials,209,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+64921,Credit granting by non-deposit taking finance houses and other specialist consumer credit grantors,245,division,金融/投资,财务/会计;人事/行政
+85530,Driving school activities,227,override,教育培训;司机/配送,财务/会计;人事/行政
+66110,Administration of financial markets,191,override,金融/投资,财务/会计;人事/行政
+46120,"Agents involved in the sale of fuels, ores, metals and industrial chemicals",238,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+46740,"Wholesale of hardware, plumbing and heating equipment and supplies",156,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+63910,News agency activities,136,override,出版/编辑;影视/传媒,财务/会计;人事/行政
+25990,Manufacture of other fabricated metal products n.e.c.,209,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+01500,Mixed farming,229,division,农业/畜牧;销售,财务/会计;人事/行政
+45400,"Sale, maintenance and repair of motorcycles and related parts and accessories",167,division,销售;汽车维修,财务/会计;人事/行政
+14131,Manufacture of other men's outerwear,225,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+46750,Wholesale of chemical products,140,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+46330,"Wholesale of dairy products, eggs and edible oils and fats",151,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+59133,Television programme distribution activities,110,division,影视/传媒;设计,财务/会计;人事/行政
+33170,Repair and maintenance of other transport equipment n.e.c.,237,override,机械/机电;生产/制造,财务/会计;人事/行政
+18130,Pre-press and pre-media services,222,division,生产/制造;设计,财务/会计;人事/行政
+74203,Film processing,122,override,影视/传媒;设计,财务/会计;人事/行政
+47230,"Retail sale of fish, crustaceans and molluscs in specialised stores",130,division,零售;销售;客服,财务/会计;人事/行政
+53100,Postal activities under universal service obligation,135,division,物流/仓储;司机/配送;客服,财务/会计;人事/行政
+52242,Cargo handling for air transport activities,79,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+91020,Museums activities,105,division,出版/编辑;运营,财务/会计;人事/行政
+47782,Retail sale by opticians,207,override,零售;医疗/护理,财务/会计;人事/行政
+56301,Licensed clubs,155,override,餐饮;客服,财务/会计;人事/行政
+42110,Construction of roads and motorways,147,division,建筑/土木;项目管理,财务/会计;人事/行政
+82920,Packaging activities,103,override,物流/仓储;生产/制造,财务/会计;人事/行政
+52243,Cargo handling for land transport activities,68,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+47620,Retail sale of newspapers and stationery in specialised stores,114,division,零售;销售;客服,财务/会计;人事/行政
+64204,Activities of distribution holding companies,146,division,金融/投资,财务/会计;人事/行政
+39000,Remediation activities and other waste management services,164,division,环保,财务/会计;人事/行政
+11070,Manufacture of soft drinks; production of mineral waters and other bottled waters,164,division,生产/制造;销售,财务/会计;人事/行政
+06200,Extraction of natural gas,51,division,能源;矿业,财务/会计;人事/行政
+26400,Manufacture of consumer electronics,175,override,硬件/电子;生产/制造,财务/会计;人事/行政
+95220,Repair of household appliances and home and garden equipment,97,override,生活服务;硬件/电子,财务/会计;人事/行政
+18201,Reproduction of sound recording,204,override,影视/传媒;生产/制造,财务/会计;人事/行政
+10832,Production of coffee and coffee substitutes,188,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+95250,"Repair of watches, clocks and jewellery",54,division,生活服务,财务/会计;人事/行政
+33120,Repair of machinery,179,division,机械/机电;装修/技工,财务/会计;人事/行政
+95240,Repair of furniture and home furnishings,72,division,生活服务,财务/会计;人事/行政
+58130,Publishing of newspapers,164,division,出版/编辑;新媒体/内容,财务/会计;人事/行政
+32409,"Manufacture of other games and toys, n.e.c.",174,division,生产/制造;设计,财务/会计;人事/行政
+47260,Retail sale of tobacco products in specialised stores,105,division,零售;销售;客服,财务/会计;人事/行政
+51102,Non-scheduled passenger air transport,153,division,物流/仓储;司机/配送,财务/会计;人事/行政
+58141,Publishing of learned journals,126,division,出版/编辑;新媒体/内容,财务/会计;人事/行政
+52220,Service activities incidental to water transportation,127,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+82200,Activities of call centres,79,override,客服;销售,财务/会计;人事/行政
+84110,General public administration activities,112,division,公务员/公共管理,财务/会计;人事/行政
+52230,Service activities incidental to air transportation,122,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+64191,Banks,178,override,银行;金融/投资;客服,财务/会计;人事/行政
+68202,Letting and operating of conference and exhibition centres,91,override,房地产/物业;酒店/旅游;市场/公关/广告,财务/会计;人事/行政
+99000,Activities of extraterritorial organizations and bodies,115,override,,财务/会计;人事/行政
+47630,Retail sale of music and video recordings in specialised stores,147,division,零售;销售;客服,财务/会计;人事/行政
+64910,Financial leasing,158,division,金融/投资,财务/会计;人事/行政
+95290,Repair of personal and household goods n.e.c.,83,division,生活服务,财务/会计;人事/行政
+46360,Wholesale of sugar and chocolate and sugar confectionery,106,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+27900,Manufacture of other electrical equipment,148,division,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+35130,Distribution of electricity,113,division,能源;机械/机电,财务/会计;人事/行政
+22290,Manufacture of other plastic products,159,division,生产/制造;化工/材料,财务/会计;人事/行政
+97000,Activities of households as employers of domestic personnel,100,division,生活服务,财务/会计;人事/行政
+31020,Manufacture of kitchen furniture,136,division,生产/制造;设计;装修/技工,财务/会计;人事/行政
+15120,"Manufacture of luggage, handbags and the like, saddlery and harness",132,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+77320,Renting and leasing of construction and civil engineering machinery and equipment,101,division,销售;客服,财务/会计;人事/行政
+69101,Barristers at law,157,override,法律,财务/会计;人事/行政
+13990,Manufacture of other textiles n.e.c.,153,division,服装/纺织;生产/制造,财务/会计;人事/行政
+43110,Demolition,81,division,装修/技工;建筑/土木,财务/会计;人事/行政
+46439,"Wholesale of radio, television goods & electrical household appliances (other than records, tapes, CD's & video tapes and the equipment used for playing them)",127,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+96030,Funeral and related activities,141,division,生活服务,财务/会计;人事/行政
+25110,Manufacture of metal structures and parts of structures,152,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+46770,Wholesale of waste and scrap,79,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+84250,Fire service activities,86,division,公务员/公共管理,财务/会计;人事/行政
+32300,Manufacture of sports goods,140,division,生产/制造;设计,财务/会计;人事/行政
+46210,"Wholesale of grain, unmanufactured tobacco, seeds and animal feeds",111,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+38320,Recovery of sorted materials,103,division,环保;司机/配送,财务/会计;人事/行政
+52241,Cargo handling for water transport activities,81,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+11010,"Distilling, rectifying and blending of spirits",157,division,生产/制造;销售,财务/会计;人事/行政
+46711,Wholesale of petroleum and petroleum products,93,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+38210,Treatment and disposal of non-hazardous waste,73,division,环保;司机/配送,财务/会计;人事/行政
+21100,Manufacture of basic pharmaceutical products,141,division,医药研发;生产/制造;科研,财务/会计;人事/行政
+46110,"Agents selling agricultural raw materials, livestock, textile raw materials and semi-finished goods",138,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+47430,Retail sale of audio and video equipment in specialised stores,108,division,零售;销售;客服,财务/会计;人事/行政
+08990,Other mining and quarrying n.e.c.,125,division,矿业,财务/会计;人事/行政
+84130,Regulation of and contribution to more efficient operation of businesses,40,division,公务员/公共管理,财务/会计;人事/行政
+91012,Archives activities,46,division,出版/编辑;运营,财务/会计;人事/行政
+09900,Support activities for other mining and quarrying,109,division,矿业;能源,财务/会计;人事/行政
+35300,Steam and air conditioning supply,113,division,能源;机械/机电,财务/会计;人事/行政
+61300,Satellite telecommunications activities,87,override,通信工程;运维/IT支持;程序员,财务/会计;人事/行政
+66210,Risk and damage evaluation,108,override,保险;销售;客服,财务/会计;人事/行政
+10850,Manufacture of prepared meals and dishes,114,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+95210,Repair of consumer electronics,46,override,生活服务;硬件/电子,财务/会计;人事/行政
+95120,Repair of communication equipment,36,override,通信工程;生活服务,财务/会计;人事/行政
+28990,Manufacture of other special-purpose machinery n.e.c.,115,division,机械/机电;生产/制造,财务/会计;人事/行政
+35120,Transmission of electricity,91,division,能源;机械/机电,财务/会计;人事/行政
+92000,Gambling and betting activities,102,division,运营;客服,财务/会计;人事/行政
+59140,Motion picture projection activities,76,division,影视/传媒;设计,财务/会计;人事/行政
+46220,Wholesale of flowers and plants,114,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+11050,Manufacture of beer,121,division,生产/制造;销售,财务/会计;人事/行政
+49319,"Other urban, suburban or metropolitan passenger land transport (not underground, metro or similar)",112,division,物流/仓储;司机/配送,财务/会计;人事/行政
+91030,Operation of historical sites and buildings and similar visitor attractions,54,division,出版/编辑;运营,财务/会计;人事/行政
+13921,Manufacture of soft furnishings,123,division,服装/纺织;生产/制造,财务/会计;人事/行政
+36000,"Water collection, treatment and supply",114,division,能源;环保,财务/会计;人事/行政
+46719,Wholesale of other fuels and related products,67,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+81291,Disinfecting and exterminating services,79,division,安保/保洁;房地产/物业,财务/会计;人事/行政
+33150,Repair and maintenance of ships and boats,90,override,机械/机电;生产/制造,财务/会计;人事/行政
+13300,Finishing of textiles,113,division,服装/纺织;生产/制造,财务/会计;人事/行政
+21200,Manufacture of pharmaceutical preparations,80,division,医药研发;生产/制造;科研,财务/会计;人事/行政
+31010,Manufacture of office and shop furniture,101,division,生产/制造;设计;装修/技工,财务/会计;人事/行政
+94920,Activities of political organizations,84,division,社工/公益;运营,财务/会计;人事/行政
+77351,Renting and leasing of air passenger transport equipment,80,division,销售;客服,财务/会计;人事/行政
+10840,Manufacture of condiments and seasonings,94,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+91011,Library activities,45,division,出版/编辑;运营,财务/会计;人事/行政
+01110,"Growing of cereals (except rice), leguminous crops and oil seeds",111,division,农业/畜牧;销售,财务/会计;人事/行政
+77210,Renting and leasing of recreational and sports goods,59,division,销售;客服,财务/会计;人事/行政
+98200,Undifferentiated service-producing activities of private households for own use,67,override,生活服务,财务/会计;人事/行政
+47591,Retail sale of musical instruments and scores,72,division,零售;销售;客服,财务/会计;人事/行政
+25120,Manufacture of doors and windows of metal,93,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+65300,Pension funding,68,override,保险;金融/投资,财务/会计;人事/行政
+29320,Manufacture of other parts and accessories for motor vehicles,86,division,汽车制造;机械/机电;生产/制造;硬件/电子,财务/会计;人事/行政
+02100,Silviculture and other forestry activities,101,division,农业/畜牧,财务/会计;人事/行政
+42910,Construction of water projects,60,division,建筑/土木;项目管理,财务/会计;人事/行政
+26200,Manufacture of computers and peripheral equipment,99,override,硬件/电子;程序员;生产/制造,财务/会计;人事/行政
+84220,Defence activities,40,division,公务员/公共管理,财务/会计;人事/行政
+01610,Support activities for crop production,88,division,农业/畜牧;销售,财务/会计;人事/行政
+33160,Repair and maintenance of aircraft and spacecraft,94,override,机械/机电;生产/制造,财务/会计;人事/行政
+26511,"Manufacture of electronic measuring, testing etc. equipment, not for industrial process control",90,division,硬件/电子;生产/制造;程序员;测试,财务/会计;人事/行政
+07290,Mining of other non-ferrous metal ores,99,division,矿业,财务/会计;人事/行政
+50100,Sea and coastal passenger water transport,91,division,物流/仓储;司机/配送,财务/会计;人事/行政
+10821,Manufacture of cocoa and chocolate confectionery,83,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+47300,Retail sale of automotive fuel in specialised stores,57,division,零售;销售;客服,财务/会计;人事/行政
+10720,Manufacture of rusks and biscuits; manufacture of preserved pastry goods and cakes,51,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+27400,Manufacture of electric lighting equipment,88,division,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+18202,Reproduction of video recording,69,override,影视/传媒;生产/制造,财务/会计;人事/行政
+64201,Activities of agricultural holding companies,70,division,金融/投资,财务/会计;人事/行政
+26110,Manufacture of electronic components,90,division,硬件/电子;生产/制造;程序员;测试,财务/会计;人事/行政
+77299,Renting and leasing of other personal and household goods,46,division,销售;客服,财务/会计;人事/行政
+49100,"Passenger rail transport, interurban",88,division,物流/仓储;司机/配送,财务/会计;人事/行政
+64305,Activities of property unit trusts,78,division,金融/投资,财务/会计;人事/行政
+01430,Raising of horses and other equines,93,division,农业/畜牧;销售,财务/会计;人事/行政
+16290,"Manufacture of other products of wood; manufacture of articles of cork, straw and plaiting materials",84,division,生产/制造;装修/技工,财务/会计;人事/行政
+46650,Wholesale of office furniture,54,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+77120,Renting and leasing of trucks and other heavy vehicles,34,division,销售;客服,财务/会计;人事/行政
+91040,Botanical and zoological gardens and nature reserves activities,39,division,出版/编辑;运营,财务/会计;人事/行政
+10390,Other processing and preserving of fruit and vegetables,76,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+35230,Trade of gas through mains,38,division,能源;机械/机电,财务/会计;人事/行政
+46610,"Wholesale of agricultural machinery, equipment and supplies",42,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+98100,Undifferentiated goods-producing activities of private households for own use,66,override,生活服务,财务/会计;人事/行政
+25620,Machining,74,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+82911,Activities of collection agencies,49,override,金融/投资;客服,财务/会计;人事/行政
+55300,"Recreational vehicle parks, trailer parks and camping grounds",72,division,酒店/旅游;餐饮;客服,财务/会计;人事/行政
+23700,"Cutting, shaping and finishing of stone",80,division,生产/制造;化工/材料,财务/会计;人事/行政
+02400,Support services to forestry,72,division,农业/畜牧,财务/会计;人事/行政
+20411,Manufacture of soap and detergents,77,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+58120,Publishing of directories and mailing lists,67,division,出版/编辑;新媒体/内容,财务/会计;人事/行政
+20590,Manufacture of other chemical products n.e.c.,64,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+46440,Wholesale of china and glassware and cleaning materials,61,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+18203,Reproduction of computer media,68,division,生产/制造;设计,财务/会计;人事/行政
+51101,Scheduled passenger air transport,72,division,物流/仓储;司机/配送,财务/会计;人事/行政
+15200,Manufacture of footwear,66,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+84240,Public order and safety activities,44,division,公务员/公共管理,财务/会计;人事/行政
+33130,Repair of electronic and optical equipment,74,override,硬件/电子;机械/机电,财务/会计;人事/行政
+23410,Manufacture of ceramic household and ornamental articles,72,division,生产/制造;化工/材料,财务/会计;人事/行政
+17230,Manufacture of paper stationery,68,division,生产/制造;化工/材料,财务/会计;人事/行政
+77330,Renting and leasing of office machinery and equipment (including computers),40,division,销售;客服,财务/会计;人事/行政
+01130,"Growing of vegetables and melons, roots and tubers",73,division,农业/畜牧;销售,财务/会计;人事/行政
+84230,Justice and judicial activities,37,division,公务员/公共管理,财务/会计;人事/行政
+13923,manufacture of household textiles,59,division,服装/纺织;生产/制造,财务/会计;人事/行政
+46620,Wholesale of machine tools,39,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+46630,"Wholesale of mining, construction and civil engineering machinery",36,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+01629,Support activities for animal production (other than farm animal boarding and care) n.e.c.,54,division,农业/畜牧;销售,财务/会计;人事/行政
+10520,Manufacture of ice cream,71,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+55201,Holiday centres and villages,48,division,酒店/旅游;餐饮;客服,财务/会计;人事/行政
+55202,Youth hostels,54,division,酒店/旅游;餐饮;客服,财务/会计;人事/行政
+10130,Production of meat and poultry meat products,55,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+10320,Manufacture of fruit and vegetable juice,66,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+32130,Manufacture of imitation jewellery and related articles,35,division,生产/制造;设计,财务/会计;人事/行政
+29100,Manufacture of motor vehicles,61,division,汽车制造;机械/机电;生产/制造;硬件/电子,财务/会计;人事/行政
+10831,Tea processing,58,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+77341,Renting and leasing of passenger water transport equipment,37,division,销售;客服,财务/会计;人事/行政
+37000,Sewerage,58,division,环保,财务/会计;人事/行政
+10920,Manufacture of prepared pet foods,61,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+35210,Manufacture of gas,41,division,能源;机械/机电,财务/会计;人事/行政
+14142,Manufacture of women's underwear,40,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+30300,Manufacture of air and spacecraft and related machinery,50,division,生产/制造;机械/机电;硬件/电子,财务/会计;人事/行政
+52102,Operation of warehousing and storage facilities for air transport activities,24,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+49200,Freight rail transport,46,division,物流/仓储;司机/配送,财务/会计;人事/行政
+01490,Raising of other animals,58,division,农业/畜牧;销售,财务/会计;人事/行政
+14110,Manufacture of leather clothes,57,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+46431,"Wholesale of audio tapes, records, CDs and video tapes and the equipment on which these are played",46,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+42130,Construction of bridges and tunnels,15,division,建筑/土木;项目管理,财务/会计;人事/行政
+14120,Manufacture of workwear,52,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+42210,Construction of utility projects for fluids,38,division,建筑/土木;项目管理,财务/会计;人事/行政
+32200,Manufacture of musical instruments,51,division,生产/制造;设计,财务/会计;人事/行政
+64992,Factoring,41,division,金融/投资,财务/会计;人事/行政
+84210,Foreign affairs,21,division,公务员/公共管理,财务/会计;人事/行政
+93210,Activities of amusement parks and theme parks,35,override,运营;客服;酒店/旅游,财务/会计;人事/行政
+01621,Farm animal boarding and care,38,division,农业/畜牧;销售,财务/会计;人事/行政
+33110,Repair of fabricated metal products,39,division,机械/机电;装修/技工,财务/会计;人事/行政
+10860,Manufacture of homogenized food preparations and dietetic food,47,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+17219,Manufacture of other paper and paperboard containers,48,division,生产/制造;化工/材料,财务/会计;人事/行政
+11040,Manufacture of other non-distilled fermented beverages,36,division,生产/制造;销售,财务/会计;人事/行政
+52101,Operation of warehousing and storage facilities for water transport activities,35,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+27120,Manufacture of electricity distribution and control apparatus,42,division,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+28290,Manufacture of other general-purpose machinery n.e.c.,40,division,机械/机电;生产/制造,财务/会计;人事/行政
+38120,Collection of hazardous waste,16,division,环保;司机/配送,财务/会计;人事/行政
+10110,Processing and preserving of meat,50,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+77342,Renting and leasing of freight water transport equipment,33,division,销售;客服,财务/会计;人事/行政
+29310,Manufacture of electrical and electronic equipment for motor vehicles and their engines,29,division,汽车制造;机械/机电;生产/制造;硬件/电子,财务/会计;人事/行政
+01300,Plant propagation,34,division,农业/畜牧;销售,财务/会计;人事/行政
+46350,Wholesale of tobacco products,29,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+46660,Wholesale of other office machinery and equipment,29,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+95230,Repair of footwear and leather goods,35,division,生活服务,财务/会计;人事/行政
+26512,Manufacture of electronic industrial process control equipment,35,division,硬件/电子;生产/制造;程序员;测试,财务/会计;人事/行政
+38220,Treatment and disposal of hazardous waste,14,division,环保;司机/配送,财务/会计;人事/行政
+10822,Manufacture of sugar confectionery,27,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+17220,Manufacture of household and sanitary goods and of toilet requisites,42,division,生产/制造;化工/材料,财务/会计;人事/行政
+25610,Treatment and coating of metals,37,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+46240,"Wholesale of hides, skins and leather",25,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+20530,Manufacture of essential oils,23,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+17290,Manufacture of other articles of paper and paperboard n.e.c.,32,division,生产/制造;化工/材料,财务/会计;人事/行政
+49311,"Urban and suburban passenger railway transportation by underground, metro and similar systems",28,division,物流/仓储;司机/配送,财务/会计;人事/行政
+30110,Building of ships and floating structures,34,division,生产/制造;机械/机电;硬件/电子,财务/会计;人事/行政
+50300,Inland passenger water transport,33,division,物流/仓储;司机/配送,财务/会计;人事/行政
+25730,Manufacture of tools,33,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+23610,Manufacture of concrete products for construction purposes,35,division,生产/制造;化工/材料,财务/会计;人事/行政
+28250,Manufacture of non-domestic cooling and ventilation equipment,30,division,机械/机电;生产/制造,财务/会计;人事/行政
+30120,Building of pleasure and sporting boats,36,division,生产/制造;机械/机电;硬件/电子,财务/会计;人事/行政
+18121,Manufacture of printed labels,32,division,生产/制造;设计,财务/会计;人事/行政
+94200,Activities of trade unions,18,division,社工/公益;运营,财务/会计;人事/行政
+35220,Distribution of gaseous fuels through mains,24,division,能源;机械/机电,财务/会计;人事/行政
+01630,Post-harvest crop activities,20,division,农业/畜牧;销售,财务/会计;人事/行政
+26120,Manufacture of loaded electronic boards,28,division,硬件/电子;生产/制造;程序员;测试,财务/会计;人事/行政
+20140,Manufacture of other organic basic chemicals,23,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+28220,Manufacture of lifting and handling equipment,29,division,机械/机电;生产/制造,财务/会计;人事/行政
+27510,Manufacture of electric domestic appliances,27,division,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+64302,Activities of unit trusts,29,division,金融/投资,财务/会计;人事/行政
+13910,Manufacture of knitted and crocheted fabrics,31,division,服装/纺织;生产/制造,财务/会计;人事/行政
+26520,Manufacture of watches and clocks,34,override,生产/制造;设计,财务/会计;人事/行政
+10612,Manufacture of breakfast cereals and cereals-based food,33,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+22190,Manufacture of other rubber products,28,division,生产/制造;化工/材料,财务/会计;人事/行政
+30990,Manufacture of other transport equipment n.e.c.,28,division,生产/制造;机械/机电;硬件/电子,财务/会计;人事/行政
+43130,Test drilling and boring,22,division,装修/技工;建筑/土木,财务/会计;人事/行政
+27110,"Manufacture of electric motors, generators and transformers",34,division,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+93191,Activities of racehorse owners,21,division,美容/健身;运营,财务/会计;人事/行政
+27200,Manufacture of batteries and accumulators,23,division,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+24410,Precious metals production,33,division,生产/制造;化工/材料,财务/会计;人事/行政
+30920,Manufacture of bicycles and invalid carriages,28,division,生产/制造;机械/机电;硬件/电子,财务/会计;人事/行政
+23190,"Manufacture and processing of other glass, including technical glassware",29,division,生产/制造;化工/材料,财务/会计;人事/行政
+27320,Manufacture of other electronic and electric wires and cables,24,division,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+50400,Inland freight water transport,11,division,物流/仓储;司机/配送,财务/会计;人事/行政
+11020,Manufacture of wine from grape,25,division,生产/制造;销售,财务/会计;人事/行政
+20301,"Manufacture of paints, varnishes and similar coatings, mastics and sealants",32,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+26309,"Manufacture of communication equipment other than telegraph, and telephone apparatus and equipment",27,override,通信工程;硬件/电子;生产/制造,财务/会计;人事/行政
+14390,Manufacture of other knitted and crocheted apparel,13,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+7499,Non-trading company,30,override,,财务/会计;人事/行政
+29201,Manufacture of bodies (coachwork) for motor vehicles (except caravans),24,division,汽车制造;机械/机电;生产/制造;硬件/电子,财务/会计;人事/行政
+24100,Manufacture of basic iron and steel and of ferro-alloys,29,division,生产/制造;化工/材料,财务/会计;人事/行政
+47741,Retail sale of hearing aids,32,division,零售;销售;客服,财务/会计;人事/行政
+10410,Manufacture of oils and fats,28,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+01450,Raising of sheep and  goats,12,division,农业/畜牧;销售,财务/会计;人事/行政
+03110,Marine fishing,30,division,农业/畜牧,财务/会计;人事/行政
+02200,Logging,22,division,农业/畜牧,财务/会计;人事/行政
+20110,Manufacture of industrial gases,26,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+32401,Manufacture of professional and arcade games and toys,26,division,生产/制造;设计,财务/会计;人事/行政
+18110,Printing of newspapers,28,division,生产/制造;设计,财务/会计;人事/行政
+13200,Weaving of textiles,27,division,服装/纺织;生产/制造,财务/会计;人事/行政
+01290,Growing of other perennial crops,19,division,农业/畜牧;销售,财务/会计;人事/行政
+22220,Manufacture of plastic packing goods,21,division,生产/制造;化工/材料,财务/会计;人事/行政
+01700,"Hunting, trapping and related service activities",27,division,农业/畜牧;销售,财务/会计;人事/行政
+17120,Manufacture of paper and paperboard,25,division,生产/制造;化工/材料,财务/会计;人事/行政
+03210,Marine aquaculture,20,division,农业/畜牧,财务/会计;人事/行政
+13960,Manufacture of other technical and industrial textiles,26,division,服装/纺织;生产/制造,财务/会计;人事/行政
+24200,"Manufacture of tubes, pipes, hollow profiles and related fittings, of steel",22,division,生产/制造;化工/材料,财务/会计;人事/行政
+26702,Manufacture of photographic and cinematographic equipment,22,division,硬件/电子;生产/制造;程序员;测试,财务/会计;人事/行政
+23120,Shaping and processing of flat glass,21,division,生产/制造;化工/材料,财务/会计;人事/行政
+23990,Manufacture of other non-metallic mineral products n.e.c.,20,division,生产/制造;化工/材料,财务/会计;人事/行政
+51220,Space transport,8,division,物流/仓储;司机/配送,财务/会计;人事/行政
+25720,Manufacture of locks and hinges,24,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+10200,"Processing and preserving of fish, crustaceans and molluscs",19,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+13100,Preparation and spinning of textile fibres,25,division,服装/纺织;生产/制造,财务/会计;人事/行政
+03120,Freshwater fishing,24,division,农业/畜牧,财务/会计;人事/行政
+01250,Growing of other tree and bush fruits and nuts,19,division,农业/畜牧;销售,财务/会计;人事/行政
+10519,Manufacture of other milk products,18,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+20130,Manufacture of other inorganic basic chemicals,19,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+18140,Binding and related services,16,division,生产/制造;设计,财务/会计;人事/行政
+28930,"Manufacture of machinery for food, beverage and tobacco processing",17,division,机械/机电;生产/制造,财务/会计;人事/行政
+01410,Raising of dairy cattle,19,division,农业/畜牧;销售,财务/会计;人事/行政
+01420,Raising of other cattle and buffaloes,17,division,农业/畜牧;销售,财务/会计;人事/行政
+11030,Manufacture of cider and other fruit wines,16,division,生产/制造;销售,财务/会计;人事/行政
+19201,Mineral oil refining,18,division,化工/材料;能源;生产/制造,财务/会计;人事/行政
+46491,Wholesale of musical instruments,14,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+26600,"Manufacture of irradiation, electromedical and electrotherapeutic equipment",22,override,医药研发;硬件/电子;生产/制造,财务/会计;人事/行政
+26701,Manufacture of optical precision instruments,18,division,硬件/电子;生产/制造;程序员;测试,财务/会计;人事/行政
+03220,Freshwater aquaculture,15,division,农业/畜牧,财务/会计;人事/行政
+24450,Other non-ferrous metal production,18,division,生产/制造;化工/材料,财务/会计;人事/行政
+28490,Manufacture of other machine tools,15,division,机械/机电;生产/制造,财务/会计;人事/行政
+25500,"Forging, pressing, stamping and roll-forming of metal; powder metallurgy",17,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+25210,Manufacture of central heating radiators and boilers,20,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+28131,Manufacture of pumps,19,division,机械/机电;生产/制造,财务/会计;人事/行政
+13939,Manufacture of other carpets and rugs,15,division,服装/纺织;生产/制造,财务/会计;人事/行政
+20412,Manufacture of cleaning and polishing preparations,17,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+16100,Sawmilling and planing of wood,18,division,生产/制造;装修/技工,财务/会计;人事/行政
+01210,Growing of grapes,19,division,农业/畜牧;销售,财务/会计;人事/行政
+19209,Other treatment of petroleum products (excluding petrochemicals manufacture),14,division,化工/材料;能源;生产/制造,财务/会计;人事/行政
+22210,"Manufacture of plastic plates, sheets, tubes and profiles",17,division,生产/制造;化工/材料,财务/会计;人事/行政
+13931,Manufacture of woven or tufted carpets and rugs,17,division,服装/纺织;生产/制造,财务/会计;人事/行政
+01190,Growing of other non-perennial crops,15,division,农业/畜牧;销售,财务/会计;人事/行政
+28140,Manufacture of taps and valves,16,division,机械/机电;生产/制造,财务/会计;人事/行政
+31030,Manufacture of mattresses,18,division,生产/制造;设计;装修/技工,财务/会计;人事/行政
+01470,Raising of poultry,16,division,农业/畜牧;销售,财务/会计;人事/行政
+10910,Manufacture of prepared feeds for farm animals,14,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+10730,"Manufacture of macaroni, noodles, couscous and similar farinaceous products",16,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+12000,Manufacture of tobacco products,16,division,生产/制造,财务/会计;人事/行政
+20200,Manufacture of pesticides and other agrochemical products,16,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+20150,Manufacture of fertilizers and nitrogen compounds,12,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+17211,"Manufacture of corrugated paper and paperboard, sacks and bags",10,division,生产/制造;化工/材料,财务/会计;人事/行政
+23490,Manufacture of other ceramic products n.e.c.,12,division,生产/制造;化工/材料,财务/会计;人事/行政
+23620,Manufacture of plaster products for construction purposes,14,division,生产/制造;化工/材料,财务/会计;人事/行政
+10120,Processing and preserving of poultry meat,9,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+20160,Manufacture of plastics in primary forms,15,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+24540,Casting of other non-ferrous metals,10,division,生产/制造;化工/材料,财务/会计;人事/行政
+23630,Manufacture of ready-mixed concrete,15,division,生产/制造;化工/材料,财务/会计;人事/行政
+10611,Grain milling,13,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+28110,"Manufacture of engines and turbines, except aircraft, vehicle and cycle engines",13,division,机械/机电;生产/制造,财务/会计;人事/行政
+15110,Tanning and dressing of leather; dressing and dyeing of fur,13,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+28302,Manufacture of agricultural and forestry machinery other than tractors,12,division,机械/机电;生产/制造,财务/会计;人事/行政
+08120,Operation of gravel and sand pits; mining of clays and kaolin,12,division,矿业,财务/会计;人事/行政
+17240,Manufacture of wallpaper,11,division,生产/制造;化工/材料,财务/会计;人事/行政
+14141,Manufacture of men's underwear,8,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+26301,Manufacture of telegraph and telephone apparatus and equipment,12,override,通信工程;硬件/电子;生产/制造,财务/会计;人事/行政
+07100,Mining of iron ores,14,division,矿业,财务/会计;人事/行政
+52212,Operation of rail passenger facilities at railway stations,7,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+24420,Aluminium production,13,division,生产/制造;化工/材料,财务/会计;人事/行政
+10512,Butter and cheese production,12,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+23110,Manufacture of flat glass,13,division,生产/制造;化工/材料,财务/会计;人事/行政
+16210,Manufacture of veneer sheets and wood-based panels,12,division,生产/制造;装修/技工,财务/会计;人事/行政
+01280,"Growing of spices, aromatic, drug and pharmaceutical crops",13,division,农业/畜牧;销售,财务/会计;人事/行政
+01640,Seed processing for propagation,5,division,农业/畜牧;销售,财务/会计;人事/行政
+16220,Manufacture of assembled parquet floors,13,division,生产/制造;装修/技工,财务/会计;人事/行政
+77310,Renting and leasing of agricultural machinery and equipment,4,division,销售;客服,财务/会计;人事/行政
+08910,Mining of chemical and fertilizer minerals,10,division,矿业,财务/会计;人事/行政
+46640,Wholesale of machinery for the textile industry and of sewing and knitting machines,9,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+16240,Manufacture of wooden containers,11,division,生产/制造;装修/技工,财务/会计;人事/行政
+23690,"Manufacture of other articles of concrete, plaster and cement",7,division,生产/制造;化工/材料,财务/会计;人事/行政
+02300,Gathering of wild growing non-wood products,5,division,农业/畜牧,财务/会计;人事/行政
+84300,Compulsory social security activities,5,division,公务员/公共管理,财务/会计;人事/行政
+38310,Dismantling of wrecks,5,division,环保;司机/配送,财务/会计;人事/行政
+28150,"Manufacture of bearings, gears, gearing and driving elements",8,division,机械/机电;生产/制造,财务/会计;人事/行政
+49500,Transport via pipeline,7,division,物流/仓储;司机/配送,财务/会计;人事/行政
+77352,Renting and leasing of freight air transport equipment,5,division,销售;客服,财务/会计;人事/行政
+64192,Building societies,10,override,银行;金融/投资;客服,财务/会计;人事/行政
+81223,Furnace and chimney cleaning services,6,division,安保/保洁;房地产/物业,财务/会计;人事/行政
+13922,"manufacture of canvas goods, sacks, etc.",11,division,服装/纺织;生产/制造,财务/会计;人事/行政
+28940,"Manufacture of machinery for textile, apparel and leather production",6,division,机械/机电;生产/制造,财务/会计;人事/行政
+20120,Manufacture of dyes and pigments,8,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+13950,"Manufacture of non-wovens and articles made from non-wovens, except apparel",8,division,服装/纺织;生产/制造,财务/会计;人事/行政
+52213,Operation of bus and coach passenger facilities at bus and coach stations,6,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+46230,Wholesale of live animals,6,division,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+24530,Casting of light metals,7,division,生产/制造;化工/材料,财务/会计;人事/行政
+10310,Processing and preserving of potatoes,8,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+30910,Manufacture of motorcycles,7,division,生产/制造;机械/机电;硬件/电子,财务/会计;人事/行政
+23320,"Manufacture of bricks, tiles and construction products, in baked clay",9,division,生产/制造;化工/材料,财务/会计;人事/行政
+14310,Manufacture of knitted and crocheted hosiery,6,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+4521,Gen construction & civil engineer,9,override,建筑/土木;项目管理,财务/会计;人事/行政
+22230,Manufacture of builders  ware of plastic,9,division,生产/制造;化工/材料,财务/会计;人事/行政
+26513,"Manufacture of non-electronic measuring, testing etc. equipment, not for industrial process control",5,division,硬件/电子;生产/制造;程序员;测试,财务/会计;人事/行政
+01240,Growing of pome fruits and stone fruits,8,division,农业/畜牧;销售,财务/会计;人事/行政
+30200,Manufacture of railway locomotives and rolling stock,8,division,生产/制造;机械/机电;硬件/电子,财务/会计;人事/行政
+82912,Activities of credit bureaus,3,override,金融/投资;客服,财务/会计;人事/行政
+32910,Manufacture of brooms and brushes,6,division,生产/制造;设计,财务/会计;人事/行政
+20600,Manufacture of man-made fibres,4,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+08110,"Quarrying of ornamental and building stone, limestone, gypsum, chalk and slate",8,division,矿业,财务/会计;人事/行政
+25930,"Manufacture of wire products, chain and springs",7,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+28960,Manufacture of plastics and rubber machinery,6,division,机械/机电;生产/制造,财务/会计;人事/行政
+7011,Development & sell real estate,7,override,房地产/物业;建筑/土木,财务/会计;人事/行政
+11060,Manufacture of malt,3,division,生产/制造;销售,财务/会计;人事/行政
+25920,Manufacture of light metal packaging,6,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+01120,Growing of rice,6,division,农业/畜牧;销售,财务/会计;人事/行政
+27310,Manufacture of fibre optic cables,6,division,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+22110,Manufacture of rubber tyres and tubes; retreading and rebuilding of rubber tyres,7,division,生产/制造;化工/材料,财务/会计;人事/行政
+28410,Manufacture of metal forming machinery,6,division,机械/机电;生产/制造,财务/会计;人事/行政
+23440,Manufacture of other technical ceramic products,6,division,生产/制造;化工/材料,财务/会计;人事/行政
+7415,Holding Companies including Head Offices,6,override,金融/投资,财务/会计;人事/行政
+2222,Printing not elsewhere classified,5,override,生产/制造;设计,财务/会计;人事/行政
+10810,Manufacture of sugar,6,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+25400,Manufacture of weapons and ammunition,6,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+19100,Manufacture of coke oven products,6,division,化工/材料;能源;生产/制造,财务/会计;人事/行政
+10620,Manufacture of starches and starch products,4,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+29202,Manufacture of trailers and semi-trailers,6,division,汽车制造;机械/机电;生产/制造;硬件/电子,财务/会计;人事/行政
+7487,Other business activities,5,override,运营;客服,财务/会计;人事/行政
+26800,Manufacture of magnetic and optical media,4,division,硬件/电子;生产/制造;程序员;测试,财务/会计;人事/行政
+01460,Raising of swine/pigs,4,division,农业/畜牧;销售,财务/会计;人事/行政
+25300,"Manufacture of steam generators, except central heating hot water boilers",5,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+20302,Manufacture of printing ink,4,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+24440,Copper production,5,division,生产/制造;化工/材料,财务/会计;人事/行政
+27520,Manufacture of non-electric domestic appliances,5,division,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+24330,Cold forming or folding,4,division,生产/制造;化工/材料,财务/会计;人事/行政
+14200,Manufacture of articles of fur,4,division,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+23510,Manufacture of cement,4,division,生产/制造;化工/材料,财务/会计;人事/行政
+24520,Casting of steel,4,division,生产/制造;化工/材料,财务/会计;人事/行政
+28120,Manufacture of fluid power equipment,5,division,机械/机电;生产/制造,财务/会计;人事/行政
+25710,Manufacture of cutlery,5,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+23310,Manufacture of ceramic tiles and flags,6,division,生产/制造;化工/材料,财务/会计;人事/行政
+5010,Sale of motor vehicles,5,override,销售;汽车维修,财务/会计;人事/行政
+28132,Manufacture of compressors,1,division,机械/机电;生产/制造,财务/会计;人事/行政
+10511,Liquid milk and cream production,4,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+23200,Manufacture of refractory products,3,division,生产/制造;化工/材料,财务/会计;人事/行政
+28230,Manufacture of office machinery and equipment (except computers and peripheral equipment),4,division,机械/机电;生产/制造,财务/会计;人事/行政
+28921,Manufacture of machinery for mining,3,division,机械/机电;生产/制造,财务/会计;人事/行政
+28950,Manufacture of machinery for paper and paperboard production,2,division,机械/机电;生产/制造,财务/会计;人事/行政
+28210,"Manufacture of ovens, furnaces and furnace burners",2,division,机械/机电;生产/制造,财务/会计;人事/行政
+01220,Growing of tropical and subtropical fruits,1,division,农业/畜牧;销售,财务/会计;人事/行政
+25940,Manufacture of fasteners and screw machine products,4,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+26514,Manufacture of non-electronic industrial process control equipment,2,division,硬件/电子;生产/制造;程序员;测试,财务/会计;人事/行政
+24510,Casting of iron,3,division,生产/制造;化工/材料,财务/会计;人事/行政
+20520,Manufacture of glues,2,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+05102,Open cast coal working,4,division,矿业;能源,财务/会计;人事/行政
+10420,Manufacture of margarine and similar edible fats,4,division,生产/制造;销售;物流/仓储,财务/会计;人事/行政
+23130,Manufacture of hollow glass,1,division,生产/制造;化工/材料,财务/会计;人事/行政
+25290,"Manufacture of other tanks, reservoirs and containers of metal",3,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+9999,Dormant company,3,override,,财务/会计;人事/行政
+01160,Growing of fibre crops,3,division,农业/畜牧;销售,财务/会计;人事/行政
+2875,Manufacture other fabricated metal products,3,override,生产/制造;机械/机电,财务/会计;人事/行政
+7484,Other business activities,3,override,运营;客服,财务/会计;人事/行政
+23430,Manufacture of ceramic insulators and insulating fittings,3,division,生产/制造;化工/材料,财务/会计;人事/行政
+01260,Growing of oleaginous fruits,2,division,农业/畜牧;销售,财务/会计;人事/行政
+27330,Manufacture of wiring devices,3,division,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+30400,Manufacture of military fighting vehicles,0,division,生产/制造;机械/机电;硬件/电子,财务/会计;人事/行政
+01270,Growing of beverage crops,2,division,农业/畜牧;销售,财务/会计;人事/行政
+17110,Manufacture of pulp,1,division,生产/制造;化工/材料,财务/会计;人事/行政
+77220,Renting of video tapes and disks,3,division,销售;客服,财务/会计;人事/行政
+28923,Manufacture of equipment for concrete crushing and screening and roadworks,2,division,机械/机电;生产/制造,财务/会计;人事/行政
+29203,Manufacture of caravans,2,division,汽车制造;机械/机电;生产/制造;硬件/电子,财务/会计;人事/行政
+7020,Letting of own property,3,override,房地产/物业,财务/会计;人事/行政
+7012,Buying & sell own real estate,2,override,房地产/物业,财务/会计;人事/行政
+2320,Manufacture of refined petroleum products,2,override,化工/材料;能源;生产/制造,财务/会计;人事/行政
+2416,Manufacture of plastics in primary forms,1,override,化工/材料;生产/制造,财务/会计;人事/行政
+64110,Central banking,2,override,银行;金融/投资;客服,财务/会计;人事/行政
+3611,Manufacture of chairs and seats,2,override,生产/制造;设计,财务/会计;人事/行政
+5050,Retail sale of automotive fuel,2,override,零售;销售,财务/会计;人事/行政
+25910,Manufacture of steel drums and similar containers,2,division,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+5190,Other wholesale,1,override,销售;采购/供应链;物流/仓储,财务/会计;人事/行政
+9305,Other service activities n.e.c.,1,override,生活服务,财务/会计;人事/行政
+08930,Extraction of salt,1,division,矿业,财务/会计;人事/行政
+5020,Maintenance & repair of motors,1,override,汽车维修;客服,财务/会计;人事/行政
+7032,"Manage real estate, fee or contract",2,override,房地产/物业,财务/会计;人事/行政
+28922,Manufacture of earthmoving equipment,1,division,机械/机电;生产/制造,财务/会计;人事/行政
+01440,Raising of camels and camelids,2,division,农业/畜牧;销售,财务/会计;人事/行政
+24310,Cold drawing of bars,1,division,生产/制造;化工/材料,财务/会计;人事/行政
+20170,Manufacture of synthetic rubber in primary forms,2,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+13940,"Manufacture of cordage, rope, twine and netting",2,division,服装/纺织;生产/制造,财务/会计;人事/行政
+4525,Other special trades construction,2,override,装修/技工;建筑/土木,财务/会计;人事/行政
+07210,Mining of uranium and thorium ores,2,division,矿业,财务/会计;人事/行政
+2612,Shaping & process of flat glass,1,override,生产/制造;化工/材料,财务/会计;人事/行政
+7132,Rent civil engineering machinery,1,override,建筑/土木;销售,财务/会计;人事/行政
+1581,"Manufacture of bread, fresh pastry & cakes",1,override,餐饮;生产/制造;零售,财务/会计;人事/行政
+5224,"Retail bread, cakes, confectionery",0,override,零售;餐饮,财务/会计;人事/行政
+4531,Installation electrical wiring etc.,0,override,装修/技工;建筑/土木,财务/会计;人事/行政
+2215,Other publishing,1,override,出版/编辑;新媒体/内容,财务/会计;人事/行政
+01230,Growing of citrus fruits,1,division,农业/畜牧;销售,财务/会计;人事/行政
+2411,Manufacture of industrial gases,0,override,化工/材料;生产/制造,财务/会计;人事/行政
+2417,Manufacture synthetic rubber primary forms,0,override,化工/材料;生产/制造,财务/会计;人事/行政
+9211,Motion picture and video production,1,override,影视/传媒;设计,财务/会计;人事/行政
+6024,Freight transport by road,1,override,物流/仓储;司机/配送,财务/会计;人事/行政
+6312,Storage & warehousing,0,override,物流/仓储,财务/会计;人事/行政
+2524,Manufacture of other plastic products,1,override,生产/制造;化工/材料,财务/会计;人事/行政
+3430,Manufacture motor vehicle & engine parts,1,override,汽车制造;机械/机电;生产/制造,财务/会计;人事/行政
+5186,Wholesale of other electronic parts & equipment,1,override,销售;采购/供应链;硬件/电子,财务/会计;人事/行政
+4550,Rent construction equipment with operator,1,override,建筑/土木;销售,财务/会计;人事/行政
+2811,Manufacture metal structures & parts,1,override,生产/制造;机械/机电;装修/技工,财务/会计;人事/行政
+6010,Transport via railways,1,override,物流/仓储;司机/配送,财务/会计;人事/行政
+5114,"Agents in industrial equipment, etc.",1,override,销售;采购/供应链,财务/会计;人事/行政
+1822,Manufacture of other outerwear,1,override,服装/纺织;生产/制造;设计,财务/会计;人事/行政
+1930,Manufacture of footwear,0,override,服装/纺织;生产/制造,财务/会计;人事/行政
+5142,Wholesale of clothing and footwear,0,override,销售;采购/供应链;服装/纺织,财务/会计;人事/行政
+3110,"Manufacture electric motors, generators etc.",1,override,硬件/电子;机械/机电;生产/制造,财务/会计;人事/行政
+6110,Sea and coastal water transport,1,override,物流/仓储;司机/配送,财务/会计;人事/行政
+08920,Extraction of peat,1,division,矿业,财务/会计;人事/行政
+3614,Manufacture of other furniture,1,override,生产/制造;设计,财务/会计;人事/行政
+32110,Striking of coins,1,division,生产/制造;设计,财务/会计;人事/行政
+5151,Wholesale fuels & related products,0,override,销售;采购/供应链;能源,财务/会计;人事/行政
+8021,General secondary education,0,override,教育培训,财务/会计;人事/行政
+24320,Cold rolling of narrow strip,1,division,生产/制造;化工/材料,财务/会计;人事/行政
+28301,Manufacture of agricultural tractors,1,division,机械/机电;生产/制造,财务/会计;人事/行政
+05200,Mining of lignite,1,division,矿业;能源,财务/会计;人事/行政
+23520,Manufacture of lime and plaster,1,division,生产/制造;化工/材料,财务/会计;人事/行政
+52211,Operation of rail freight terminals,0,division,物流/仓储;采购/供应链,财务/会计;人事/行政
+28910,Manufacture of machinery for metallurgy,0,division,机械/机电;生产/制造,财务/会计;人事/行政
+01140,Growing of sugar cane,0,division,农业/畜牧;销售,财务/会计;人事/行政
+05101,Deep coal mines,1,division,矿业;能源,财务/会计;人事/行政
+23140,Manufacture of glass fibres,1,division,生产/制造;化工/材料,财务/会计;人事/行政
+2873,Manufacture of wire products,1,override,生产/制造;机械/机电,财务/会计;人事/行政
+20510,Manufacture of explosives,1,division,化工/材料;生产/制造;科研,财务/会计;人事/行政
+6420,Telecommunications,1,override,通信工程;运维/IT支持;客服,财务/会计;人事/行政
+3520,Manufacture of railway locomotives & stock,1,override,生产/制造;机械/机电,财务/会计;人事/行政
+23420,Manufacture of ceramic sanitary fixtures,0,division,生产/制造;化工/材料,财务/会计;人事/行政
+6523,Other financial intermediation,1,override,金融/投资,财务/会计;人事/行政
+6330,Travel agencies etc; tourist,1,override,酒店/旅游;客服;销售,财务/会计;人事/行政
+4511,Demolition buildings; earth moving,1,override,建筑/土木;装修/技工,财务/会计;人事/行政
+28240,Manufacture of power-driven hand tools,0,division,机械/机电;生产/制造,财务/会计;人事/行政
+7222,Other software consultancy and supply,1,override,程序员;运维/IT支持;咨询,财务/会计;人事/行政
+01150,Growing of tobacco,1,division,农业/畜牧;销售,财务/会计;人事/行政

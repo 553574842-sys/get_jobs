@@ -1,0 +1,957 @@
+{
+ "family": "manufacturing",
+ "capabilities": [
+  {
+   "id": "cap-machine-op",
+   "name": "设备操作与安全规程",
+   "jdKeywords": [
+    "设备操作",
+    "安全",
+    "规程",
+    "machine operation",
+    "safety",
+    "SOP"
+   ],
+   "roles": [
+    {
+     "roleId": "machine-operator",
+     "direction": "设备操作与安全规程",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "生产设备、操作规程SOP、点检表、安全防护、操作与异常记录。",
+    "method": "按SOP操作设备，执行开机点检与安全防护，监控运行参数，按规程处理异常与停机，记录操作与交接班。适用于设备操作，工具为设备SOP、点检表与防护装置。",
+    "judgment": "区分违规操作、点检遗漏、参数异常、安全隐患；看操作是否合规安全。按SOP操作、点检完整、参数正常、安全防护到位，才算通过。",
+    "internTask": "按SOP操作设备并执行点检，监控运行参数，按规程处理异常停机，做好安全防护与交接班记录，输出设备操作记录。",
+    "deliverable": "设备操作记录、点检表、异常处理记录、交接班记录。",
+    "metric": "操作台时；点检完成率；违规操作数应为0；异常停机数。原始记录为SOP、点检与操作日志。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-4081.00",
+     "expect": [
+      "machine",
+      "operat"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-4081.00",
+     "expect": [
+      "safety",
+      "equipment"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-process-selfcheck",
+   "name": "工艺参数执行与自检",
+   "jdKeywords": [
+    "工艺",
+    "参数",
+    "自检",
+    "process",
+    "parameters",
+    "self-check"
+   ],
+   "roles": [
+    {
+     "roleId": "machine-operator",
+     "direction": "工艺参数执行与自检",
+     "priority": 1
+    },
+    {
+     "roleId": "production-operations-manager",
+     "direction": "现场运营",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "工艺卡与参数标准、首件检验、过程自检记录、量具、不合格品处理。",
+    "method": "按工艺卡设定参数，做首件检验确认，过程按频次自检（尺寸、外观），用量具测量记录，不合格品隔离标识处理。适用于工艺执行，工具为工艺卡、量具与自检表。",
+    "judgment": "区分参数偏离、首件未确认、自检漏检、不合格品混入；看工艺是否受控。参数符合工艺卡、首件确认、自检按频次、不合格品隔离，才算通过。",
+    "internTask": "按工艺卡设定参数做首件检验，过程按频次自检并记录尺寸外观，隔离标识不合格品，输出工艺执行与自检记录。",
+    "deliverable": "工艺参数记录、首件检验、过程自检表、不合格品处理记录。",
+    "metric": "自检频次达标率；首件合格率；过程不良率；不合格品隔离率。原始记录为工艺卡、量具测量与自检。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-4081.00",
+     "expect": [
+      "machine",
+      "inspect"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "doc",
+     "url": "https://www.iso.org/iso-9001-quality-management.html",
+     "expect": [
+      "quality",
+      "process"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-quality-inspect",
+   "name": "检验测试与判定",
+   "jdKeywords": [
+    "检验",
+    "测试",
+    "判定",
+    "质检",
+    "inspection",
+    "testing",
+    "QC"
+   ],
+   "roles": [
+    {
+     "roleId": "quality-engineer",
+     "direction": "检验/测试与判定",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "检验标准与抽样方案（AQL）、检测设备、检验记录、判定与不合格报告。",
+    "method": "按检验标准与AQL抽样方案做 incoming/process/final 检验，用检测设备测量，按接收质量限判定批合格与否，出不合格报告。适用于质量检验，工具为检测设备、AQL抽样表与检验标准。",
+    "judgment": "区分抽样不当、检测误差、判定错误（误收误废）、标准适用错；看检验是否准确公正。抽样符合方案、检测准确、判定符合AQL、标准适用正确，才算通过。",
+    "internTask": "按AQL抽样方案做检验，用检测设备测量记录，按标准判定批合格，出不合格报告，输出检验记录与判定。",
+    "deliverable": "检验记录、抽样方案、批判定、不合格报告。",
+    "metric": "检验批数；抽样合规率；误判率；检测准确率。原始记录为检验标准、抽样与检测数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-9061.00",
+     "expect": [
+      "inspect",
+      "test"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "doc",
+     "url": "https://www.iso.org/iso-9001-quality-management.html",
+     "expect": [
+      "quality",
+      "inspect"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-quality-system",
+   "name": "质量体系与审核",
+   "jdKeywords": [
+    "质量体系",
+    "审核",
+    "ISO",
+    "quality system",
+    "audit",
+    "ISO 9001"
+   ],
+   "roles": [
+    {
+     "roleId": "quality-engineer",
+     "direction": "质量体系与审核",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "质量管理体系文件、内审计划与检查表、不符合项、管理评审、体系审核报告。",
+    "method": "按ISO 9001建体系文件与流程，做内审与管理评审，开不符合项并跟踪纠正措施，应对外审与客户审核。适用于质量体系，工具为体系文件、审核检查表与CAPA。",
+    "judgment": "区分体系文件与执行脱节、不符合项未闭环、审核覆盖不足；看体系是否有效运行。文件与执行一致、不符合项闭环、审核覆盖关键过程、管理评审有效，才算通过。",
+    "internTask": "维护体系文件，按检查表做内审，开不符合项跟踪纠正措施闭环，协助管理评审与外审，输出体系审核报告。",
+    "deliverable": "体系文件、内审检查表与记录、不符合项与CAPA、体系审核报告。",
+    "metric": "审核过程数；不符合项闭环率；体系文件有效率；外审通过率。原始记录为体系文件、审核与CAPA。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-9061.00",
+     "expect": [
+      "quality",
+      "inspect"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "doc",
+     "url": "https://www.iso.org/iso-9001-quality-management.html",
+     "expect": [
+      "quality",
+      "management"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-failure-analysis",
+   "name": "故障与可靠性分析",
+   "jdKeywords": [
+    "故障",
+    "可靠性",
+    "失效分析",
+    "failure analysis",
+    "reliability",
+    "root cause"
+   ],
+   "roles": [
+    {
+     "roleId": "quality-engineer",
+     "direction": "故障/可靠性分析",
+     "priority": 1
+    },
+    {
+     "roleId": "mechanical-engineer",
+     "direction": "仿真/试验与故障分析",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "失效样品、故障树与鱼骨图、8D报告、可靠性试验数据、根因与纠正措施。",
+    "method": "用8D或DMAIC做失效分析，故障树与鱼骨图找根因，做可靠性试验（寿命、环境），验证纠正措施有效性。适用于故障分析，工具为8D模板、失效分析设备与可靠性试验。",
+    "judgment": "区分根因与表象、纠正措施无效、试验不足、问题复发；看根因是否准确、措施是否有效。根因定位准确、纠正措施验证有效、可靠性达标、问题不复发，才算通过。",
+    "internTask": "对失效样品做8D分析，用故障树鱼骨图找根因，做可靠性试验，验证纠正措施，输出8D与可靠性分析报告。",
+    "deliverable": "8D报告、故障树与根因分析、可靠性试验数据、纠正措施验证。",
+    "metric": "失效分析数；根因准确率；纠正措施有效率；问题复发数应为0。原始记录为失效样品、分析与试验。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-9061.00",
+     "expect": [
+      "inspect",
+      "analy"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "doc",
+     "url": "https://www.iso.org/iso-9001-quality-management.html",
+     "expect": [
+      "quality",
+      "corrective"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-mech-design",
+   "name": "机械结构与零部件设计",
+   "jdKeywords": [
+    "机械",
+    "结构",
+    "零部件",
+    "mechanical",
+    "component",
+    "design"
+   ],
+   "roles": [
+    {
+     "roleId": "mechanical-engineer",
+     "direction": "机械结构/零部件设计",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "机械结构方案、零部件3D模型与工程图、公差配合、材料选型、设计评审。",
+    "method": "做机械结构方案与零部件设计，3D建模出工程图，定公差配合与材料，做强度刚度校核，经设计评审。适用于机械设计，工具为CAD（SolidWorks/Creo）、公差标准与校核。",
+    "judgment": "区分强度不足、公差不当、材料错选、干涉；看设计是否可靠可制造。强度刚度达标、公差合理、材料匹配、无干涉，才算通过。",
+    "internTask": "做机械结构与零部件3D建模出工程图，定公差配合材料，做强度校核，参与设计评审，输出机械设计图纸与校核。",
+    "deliverable": "机械结构方案、零部件模型与工程图、公差与材料选型、强度校核与评审。",
+    "metric": "零部件数；强度校核通过率；公差合理率；干涉数应为0。原始记录为模型、图纸与校核。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2141.00",
+     "expect": [
+      "mechanical",
+      "design"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2141.00",
+     "expect": [
+      "engineer",
+      "draft"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-production-plan",
+   "name": "生产计划与物料控制",
+   "jdKeywords": [
+    "生产计划",
+    "物料",
+    "PMC",
+    "排产",
+    "production planning",
+    "MRP",
+    "scheduling"
+   ],
+   "roles": [
+    {
+     "roleId": "production-operations-manager",
+     "direction": "生产计划与物料控制",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "主生产计划MPS、物料需求计划MRP、产能负荷、排产表、齐套与交付记录。",
+    "method": "按订单与产能做主生产计划与排产，跑MRP算物料需求，监控齐套与产能负荷，协调瓶颈保交付。适用于生产计划，工具为ERP/MRP、排产表与产能模型。",
+    "judgment": "区分产能超载、物料缺料、排产冲突、交付延期；看计划是否可行齐套。产能负荷平衡、物料齐套、排产无冲突、交付按期，才算通过。",
+    "internTask": "按订单产能做主生产计划与排产，跑MRP算物料需求，监控齐套与产能负荷，协调瓶颈，输出生产计划与齐套报告。",
+    "deliverable": "主生产计划与排产、MRP物料需求、产能负荷分析、齐套与交付记录。",
+    "metric": "计划达成率；物料齐套率；产能利用率；交付准时率。原始记录为订单、MRP与排产。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-3051.00",
+     "expect": [
+      "production",
+      "plan"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-3051.00",
+     "expect": [
+      "schedul",
+      "material"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-lean-improve",
+   "name": "精益IE改善与产能规划",
+   "jdKeywords": [
+    "精益",
+    "IE",
+    "改善",
+    "产能",
+    "lean",
+    "industrial engineering",
+    "kaizen"
+   ],
+   "roles": [
+    {
+     "roleId": "industrial-lean-engineer",
+     "direction": "精益/IE 改善",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "价值流图、工时测量与标准工时、产线平衡、布局规划、改善提案与效果。",
+    "method": "用价值流图识别浪费，做工时测量与标准工时，产线平衡消除瓶颈，规划布局与物流，做精益改善（5S、SMED、看板）并测效果。适用于精益IE，工具为VSM、工时研究、布局仿真。",
+    "judgment": "区分浪费识别不准、标准工时失真、平衡不当、改善无效；看改善是否降本增效。浪费识别准确、标准工时合理、产线平衡、改善效果可量化，才算通过。",
+    "internTask": "绘价值流图识别浪费，做工时测量定标准工时，产线平衡消除瓶颈，规划布局，做精益改善并测效果，输出改善报告。",
+    "deliverable": "价值流图、标准工时与产线平衡、布局规划、精益改善与效果报告。",
+    "metric": "改善项数；产线平衡率；标准工时准确率；效率提升率。原始记录为VSM、工时测量与改善数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2112.00",
+     "expect": [
+      "industrial",
+      "engineer"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2112.00",
+     "expect": [
+      "process",
+      "improve"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-cad-cnc",
+   "name": "CAD制图与CNC编程操机",
+   "jdKeywords": [
+    "CAD",
+    "CNC",
+    "数控",
+    "编程",
+    "CAD",
+    "CNC",
+    "G-code"
+   ],
+   "roles": [
+    {
+     "roleId": "cad-cnc-technician",
+     "direction": "CAD 制图/建模",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "零件图纸与3D模型、CNC刀路程序（G代码）、刀具与夹具、对刀、首件与自检。",
+    "method": "按图纸CAD建模，编CNC刀路程序选刀具切削参数，装夹对刀，首件试切检验，批量加工自检尺寸公差。适用于数控加工，工具为CAD/CAM、CNC机床与量具。",
+    "judgment": "区分刀路错误（撞刀过切）、参数不当、对刀误差、尺寸超差；看加工是否安全合格。刀路安全、参数合理、对刀准确、尺寸公差达标，才算通过。",
+    "internTask": "按图纸CAD建模编CNC刀路，选刀具参数装夹对刀，首件试切检验，批量加工自检尺寸，输出CNC程序与加工记录。",
+    "deliverable": "CAD模型与CNC程序、刀具夹具与对刀记录、首件检验、加工自检记录。",
+    "metric": "加工件数；尺寸合格率；撞刀过切数应为0；首件通过率。原始记录为图纸、程序与测量。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-4012.00",
+     "expect": [
+      "machine",
+      "CNC"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-4012.00",
+     "expect": [
+      "program",
+      "tool"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-materials-rd",
+   "name": "材料配方研发与化学分析",
+   "jdKeywords": [
+    "材料",
+    "配方",
+    "化学分析",
+    "materials",
+    "formulation",
+    "chemical analysis"
+   ],
+   "roles": [
+    {
+     "roleId": "materials-chemical-environment-engineer",
+     "direction": "材料/配方研发",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "材料配方、实验设计DOE、化学分析（成分、性能）、测试数据、研发报告。",
+    "method": "用DOE设计配方实验，做化学分析与性能测试（成分、力学、热学），分析构效关系迭代配方，评估工艺可行性。适用于材料研发，工具为实验设备、分析仪器与DOE。",
+    "judgment": "区分实验误差、配方不稳定、性能不达标、分析失真；看配方是否可重复达标。实验可重复、配方稳定、性能达标、分析准确，才算通过。",
+    "internTask": "用DOE设计配方实验，做化学分析与性能测试，分析构效关系迭代配方，评估工艺可行性，输出材料研发报告。",
+    "deliverable": "配方与DOE实验、化学分析与性能测试数据、构效分析、研发报告。",
+    "metric": "实验组数；性能达标率；配方重复性；分析准确率。原始记录为实验、分析仪器与测试数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2131.00",
+     "expect": [
+      "material",
+      "chemical"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2131.00",
+     "expect": [
+      "research",
+      "test"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-process-scaleup",
+   "name": "工艺放大与环保安全合规",
+   "jdKeywords": [
+    "工艺放大",
+    "环保",
+    "安全",
+    "scale-up",
+    "environmental",
+    "compliance"
+   ],
+   "roles": [
+    {
+     "roleId": "materials-chemical-environment-engineer",
+     "direction": "工艺放大与环保合规",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "中试与量产工艺、三废处理、安全处置规程、环保合规核查、放大验证报告。",
+    "method": "做小试到中试到量产工艺放大，验证工艺稳定性，设计三废处理与安全处置，核查环保安全合规（排放、危化品）。适用于工艺放大，工具为中试设备、环保设施与合规标准。",
+    "judgment": "区分放大效应（传热传质变化）、三废超标、安全隐患、合规缺口；看放大是否稳定合规。工艺放大稳定、三废达标、安全处置到位、环保合规，才算通过。",
+    "internTask": "做工艺中试放大验证稳定性，设计三废处理与安全处置，核查环保安全合规，输出工艺放大与合规报告。",
+    "deliverable": "工艺放大验证、三废处理方案、安全处置规程、环保合规核查报告。",
+    "metric": "放大批次；工艺稳定率；三废达标率；合规缺口数应为0。原始记录为中试、环保监测与合规。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2131.00",
+     "expect": [
+      "chemical",
+      "process"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2131.00",
+     "expect": [
+      "safety",
+      "environment"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-packaging",
+   "name": "包装结构设计与验收",
+   "jdKeywords": [
+    "包装",
+    "结构",
+    "打样",
+    "packaging",
+    "structure",
+    "testing"
+   ],
+   "roles": [
+    {
+     "roleId": "packaging-engineer",
+     "direction": "包装结构设计与打样",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "包装结构图、材质选型、打样、包装测试（跌落、振动、堆码）、成本核算与验收。",
+    "method": "按产品防护需求设计包装结构，选材质，打样做运输测试（跌落、振动、堆码），核算成本，验收合规。适用于包装设计，工具为CAD、包装测试设备与成本模型。",
+    "judgment": "区分防护不足、材质不当、测试失败、成本超标；看包装是否防护且经济。防护测试通过、材质匹配、成本受控、验收合规，才算通过。",
+    "internTask": "设计包装结构选材质打样，做跌落振动堆码测试，核算成本，验收合规，输出包装设计与测试报告。",
+    "deliverable": "包装结构图与材质、打样、运输测试报告、成本核算与验收。",
+    "metric": "包装方案数；运输测试通过率；成本达标率；验收通过率。原始记录为结构图、测试与成本。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2112.03",
+     "expect": [
+      "design",
+      "engineer"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2112.03",
+     "expect": [
+      "test",
+      "material"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-auto-engineer",
+   "name": "车辆传动系统工程",
+   "jdKeywords": [
+    "汽车",
+    "传动",
+    "变速箱",
+    "automotive",
+    "powertrain",
+    "transmission"
+   ],
+   "roles": [
+    {
+     "roleId": "automotive-engineer",
+     "direction": "车辆传动系统工程",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "传动系统方案、零部件设计、台架与整车试验、性能标定、工程验证报告。",
+    "method": "做传动系统方案与零部件设计，台架试验验证性能耐久，整车标定与测试，做工程验证与问题闭环。适用于汽车传动工程，工具为CAD、台架试验与标定工具。",
+    "judgment": "区分性能不达标、耐久失效、标定不当、验证不足；看系统是否可靠达标。性能达标、耐久通过、标定合理、验证完整，才算通过。",
+    "internTask": "做传动系统零部件设计，台架试验验证性能耐久，协助整车标定测试，跟踪问题闭环，输出工程验证报告。",
+    "deliverable": "传动系统设计与零部件、台架与整车试验、性能标定、工程验证报告。",
+    "metric": "试验项数；性能达标率；耐久通过率；问题闭环率。原始记录为设计、试验与标定。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2141.02",
+     "expect": [
+      "automotive",
+      "engineer"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2141.02",
+     "expect": [
+      "test",
+      "mechanical"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-aerospace",
+   "name": "航空船舶结构强度与可靠性",
+   "jdKeywords": [
+    "航空",
+    "船舶",
+    "结构",
+    "强度",
+    "aerospace",
+    "marine",
+    "structural"
+   ],
+   "roles": [
+    {
+     "roleId": "aerospace-marine-rail-engineer",
+     "direction": "结构设计与强度校核",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "结构设计方案、有限元强度校核、维修保养规程、可靠性分析、制造工艺合规。",
+    "method": "做结构设计与有限元强度校核（静力、疲劳），制定维修保养规程，做可靠性与失效分析，核对制造工艺合规。适用于航空船舶工程，工具为CAD/CAE、可靠性分析与工艺规范。",
+    "judgment": "区分强度不足、疲劳寿命不够、维修规程缺漏、工艺不合规；看结构是否安全可靠。强度疲劳达标、维修规程完整、可靠性达标、工艺合规，才算通过。",
+    "internTask": "做结构设计有限元强度疲劳校核，制定维修保养规程，做可靠性分析，核对工艺合规，输出结构强度与可靠性报告。",
+    "deliverable": "结构设计与有限元校核、维修保养规程、可靠性分析、工艺合规核对。",
+    "metric": "校核工况数；强度疲劳达标率；可靠性指标；工艺合规率。原始记录为设计、CAE与可靠性分析。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2011.00",
+     "expect": [
+      "aerospace",
+      "engineer"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2011.00",
+     "expect": [
+      "structural",
+      "test"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-textile-process",
+   "name": "纺织工艺与生产质量",
+   "jdKeywords": [
+    "纺织",
+    "工艺",
+    "面辅料",
+    "textile",
+    "fabric",
+    "production"
+   ],
+   "roles": [
+    {
+     "roleId": "textile-apparel-engineer",
+     "direction": "版型/工艺开发",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "纺织工艺单、面辅料检测、打样、生产跟进、质量检验与工艺改进。",
+    "method": "开发纺织工艺与版型，检测面辅料性能，打样确认，跟进生产解决工艺问题，质量检验与工艺改进。适用于纺织工程，工具为工艺单、检测设备与生产跟进。",
+    "judgment": "区分工艺不当、面辅料不合格、打样偏差、生产质量问题；看工艺是否稳定质量达标。工艺稳定、面辅料合格、打样确认、质量达标，才算通过。",
+    "internTask": "开发纺织工艺与版型，检测面辅料，打样确认，跟进生产解决工艺问题，质量检验，输出工艺与质量报告。",
+    "deliverable": "纺织工艺单、面辅料检测、打样记录、生产跟进与质量检验。",
+    "metric": "工艺单数；面辅料合格率；打样通过率；生产不良率。原始记录为工艺单、检测与生产。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-6092.00",
+     "expect": [
+      "textile",
+      "fabric"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-6092.00",
+     "expect": [
+      "process",
+      "quality"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-production-floor",
+   "name": "现场运营与交付复盘",
+   "jdKeywords": [
+    "现场",
+    "运营",
+    "人员",
+    "交付",
+    "floor operations",
+    "delivery",
+    "coordination"
+   ],
+   "roles": [
+    {
+     "roleId": "production-operations-manager",
+     "direction": "现场运营与人员协调",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "现场生产看板、人员排班、质量成本交付指标、异常协调、运营复盘报告。",
+    "method": "管理现场生产与人员排班，监控质量成本交付（QCD）指标，协调异常与瓶颈，做运营复盘改进。适用于生产现场管理，工具为生产看板、排班与QCD指标。",
+    "judgment": "区分人员配置不当、QCD指标恶化、异常处理滞后；看现场是否高效受控。人员配置合理、QCD达标、异常及时协调、复盘有改进，才算通过。",
+    "internTask": "管理现场生产与人员排班，监控QCD指标，协调异常瓶颈，做运营复盘改进，输出现场运营报告。",
+    "deliverable": "现场生产看板、人员排班、QCD指标监控、运营复盘报告。",
+    "metric": "产量达成率；质量不良率；成本偏差；交付准时率。原始记录为生产看板、排班与QCD。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-3051.00",
+     "expect": [
+      "production",
+      "supervis"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-3051.00",
+     "expect": [
+      "coordinat",
+      "operat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-5s-material",
+   "name": "物料搬运与现场5S",
+   "jdKeywords": [
+    "物料",
+    "搬运",
+    "5S",
+    "现场",
+    "material handling",
+    "5S",
+    "housekeeping"
+   ],
+   "roles": [
+    {
+     "roleId": "machine-operator",
+     "direction": "物料搬运与现场5S",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "物料流转、搬运设备、5S检查表、现场定置管理、安全搬运规程。",
+    "method": "按规程搬运物料使用叉车等设备，做现场5S（整理整顿清扫清洁素养）与定置管理，保证物料标识与先进先出。适用于现场物料管理，工具为搬运设备、5S检查表与定置图。",
+    "judgment": "区分搬运损伤、5S不达标、物料混放、安全事故；看现场是否整洁安全有序。搬运无损伤、5S达标、物料标识清晰、安全无事故，才算通过。",
+    "internTask": "按规程搬运物料，做现场5S与定置管理，保证物料标识先进先出，执行5S检查，输出物料与5S记录。",
+    "deliverable": "物料搬运记录、5S检查表、定置管理图、安全搬运记录。",
+    "metric": "搬运量；5S检查得分；物料标识准确率；搬运事故数应为0。原始记录为搬运、5S检查与定置。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-4081.00",
+     "expect": [
+      "material",
+      "machine"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/51-4081.00",
+     "expect": [
+      "safety",
+      "operat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "family": "construction",
+ "extend": [
+  {"id": "cap-cost-allocation", "roles": [{"roleId": "quantity-surveyor", "direction": "成本复核与结算", "priority": 2}]}
+ ],
+ "capabilities": [
+  {
+   "id": "cap-structural-design",
+   "name": "结构土木设计与分析",
+   "jdKeywords": ["结构", "土木", "设计", "structural", "civil", "analysis"],
+   "roles": [{"roleId": "structural-civil-engineer", "direction": "结构/土木设计与分析", "priority": 1}],
+   "fields": {
+    "object": "结构方案、计算模型与荷载、施工图、规范核对、结构计算书。",
+    "method": "按荷载规范做结构方案与计算模型（有限元），分析内力配筋，出施工图，核对结构规范（抗震、承载力）。适用于结构设计，工具为结构计算软件、CAD与规范。",
+    "judgment": "区分荷载遗漏、计算模型错误、配筋不足、规范违反；看结构是否安全合规。荷载完整、模型正确、配筋达标、规范合规，才算通过。",
+    "internTask": "做结构方案与计算模型，分析内力配筋，出施工图，核对结构规范，输出结构计算书与图纸。",
+    "deliverable": "结构方案与计算模型、结构计算书、施工图、规范核对记录。",
+    "metric": "计算工况数；承载力达标率；规范合规率；图纸错漏数。原始记录为计算模型、计算书与图纸。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["civil", "structural"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "safety"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-mep-design",
+   "name": "机电给排水暖通设计",
+   "jdKeywords": ["机电", "给排水", "暖通", "MEP", "HVAC", "plumbing"],
+   "roles": [{"roleId": "mep-building-services-engineer", "direction": "机电/给排水/暖通系统设计", "priority": 1}],
+   "fields": {
+    "object": "机电系统方案、给排水暖通图纸、负荷计算、设备选型、系统合规核对。",
+    "method": "做机电给排水暖通系统设计与负荷计算，设备选型，出系统图与平面图，核对机电规范与节能要求。适用于机电设计，工具为CAD/BIM、负荷计算与设备库。",
+    "judgment": "区分负荷计算错、设备选型不当、管线冲突、规范违反；看系统是否可行合规。负荷准确、设备匹配、管线无冲突、规范合规，才算通过。",
+    "internTask": "做机电系统设计与负荷计算，设备选型出图纸，核对管线冲突与规范，输出机电设计与计算书。",
+    "deliverable": "机电系统方案与图纸、负荷计算书、设备选型、规范核对记录。",
+    "metric": "系统数；负荷计算准确率；管线冲突数；规范合规率。原始记录为设计、计算与图纸。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["mechanical", "engineer"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "system"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-mep-fire",
+   "name": "消防与系统调试合规",
+   "jdKeywords": ["消防", "调试", "合规", "fire protection", "commissioning", "compliance"],
+   "roles": [{"roleId": "mep-building-services-engineer", "direction": "消防与系统调试合规", "priority": 1}],
+   "fields": {
+    "object": "消防系统图、调试方案、联动测试记录、消防验收、合规核查报告。",
+    "method": "设计消防系统（喷淋、报警、防排烟），做系统调试与联动测试，核对消防规范，组织消防验收。适用于消防工程，工具为消防设计、调试设备与验收标准。",
+    "judgment": "区分消防设计缺陷、联动失败、调试不足、验收不合规；看消防是否可靠合规。设计合规、联动测试通过、调试完整、验收通过，才算通过。",
+    "internTask": "设计消防系统，做调试与联动测试记录，核对消防规范，协助消防验收，输出消防调试与验收报告。",
+    "deliverable": "消防系统图、调试与联动测试记录、消防验收、合规核查报告。",
+    "metric": "消防系统数；联动测试通过率；调试覆盖率；验收通过率。原始记录为设计、调试与验收。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["mechanical", "safety"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "fire"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-construction-mgmt",
+   "name": "施工组织与进度管理",
+   "jdKeywords": ["施工", "组织", "进度", "construction", "scheduling", "site management"],
+   "roles": [{"roleId": "construction-project-manager", "direction": "施工组织与进度管理", "priority": 1}],
+   "fields": {
+    "object": "施工组织设计、进度计划（网络图）、资源调配、现场协调、进度偏差分析。",
+    "method": "编施工组织设计与进度计划，调配人材机资源，协调分包与现场，监控进度偏差并纠偏。适用于施工管理，工具为进度计划软件、施工组织设计与资源计划。",
+    "judgment": "区分进度延期、资源冲突、工序逻辑错、协调不力；看施工是否有序按期。进度受控、资源协调、工序合理、按期交付，才算通过。",
+    "internTask": "编施工组织设计与进度计划，调配资源协调分包现场，监控进度偏差纠偏，输出施工组织与进度报告。",
+    "deliverable": "施工组织设计、进度计划、资源调配记录、进度偏差与纠偏报告。",
+    "metric": "进度按期率；资源冲突数；关键路径偏差；工序逻辑错误数。原始记录为施工组织、进度与资源。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["construction", "manag"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "plan"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-construction-quality",
+   "name": "工程质量验收与资料",
+   "jdKeywords": ["质量", "验收", "资料", "quality", "acceptance", "documentation"],
+   "roles": [{"roleId": "construction-project-manager", "direction": "质量/验收/资料管理", "priority": 1}],
+   "fields": {
+    "object": "检验批与隐蔽验收、质量验收记录、施工资料、整改通知、竣工验收。",
+    "method": "按验收规范做检验批与隐蔽工程验收，整理施工资料，开整改通知跟踪闭环，组织竣工验收。适用于工程质量，工具为验收规范、资料模板与整改台账。",
+    "judgment": "区分验收遗漏、资料缺失、整改不闭环、质量缺陷；看验收是否合规完整。验收覆盖、资料完整、整改闭环、质量达标，才算通过。",
+    "internTask": "做检验批与隐蔽验收记录，整理施工资料，开整改通知跟踪闭环，协助竣工验收，输出质量验收与资料。",
+    "deliverable": "检验批与隐蔽验收记录、施工资料、整改台账、竣工验收记录。",
+    "metric": "验收批数；验收合格率；资料完整率；整改闭环率。原始记录为验收、资料与整改。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["construction", "inspect"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "quality"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-quantity",
+   "name": "工程量清单与造价",
+   "jdKeywords": ["工程量", "造价", "清单", "quantity", "cost", "BOQ"],
+   "roles": [{"roleId": "quantity-surveyor", "direction": "工程量清单与造价", "priority": 1}],
+   "fields": {
+    "object": "施工图纸、工程量计算、清单计价（BOQ）、定额与市场价、造价文件。",
+    "method": "按图纸算工程量，编工程量清单，套定额与市场价计价，做造价分析与控制价。适用于工程造价，工具为算量软件、计价软件与定额库。",
+    "judgment": "区分算量错误、清单漏项、定额套用错、价格偏离；看造价是否准确完整。算量准确、清单完整、定额正确、价格合理，才算通过。",
+    "internTask": "按图纸算工程量编清单，套定额市场价计价，做造价分析，输出工程量清单与造价文件。",
+    "deliverable": "工程量计算书、工程量清单、计价与造价文件、造价分析。",
+    "metric": "算量项数；算量准确率；清单漏项数；造价偏差率。原始记录为图纸、算量与计价。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["cost", "estimat"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "cost"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-tender-contract",
+   "name": "招投标与合同管理",
+   "jdKeywords": ["招投标", "合同", "tender", "contract", "bidding"],
+   "roles": [{"roleId": "quantity-surveyor", "direction": "招投标与合同管理", "priority": 1}],
+   "fields": {
+    "object": "招标文件、投标报价、合同条款、变更签证、合同台账与结算依据。",
+    "method": "编招标文件与评标，做投标报价策略，审合同条款风险，管理变更签证与合同台账。适用于招投标合同，工具为招标文件、合同模板与台账。",
+    "judgment": "区分报价失误、合同风险条款、变更签证不规范、台账缺失；看合同是否受控合规。报价合理、合同风险可控、变更签证规范、台账完整，才算通过。",
+    "internTask": "协助编招标文件与投标报价，审合同条款风险，管理变更签证与合同台账，输出招投标与合同管理记录。",
+    "deliverable": "招标文件与投标报价、合同条款审查、变更签证、合同台账。",
+    "metric": "招投标项目数；报价偏差；合同风险项数；变更签证规范率。原始记录为招标、合同与签证。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["cost", "contract"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "contract"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-safety-system",
+   "name": "施工安全体系与检查",
+   "jdKeywords": ["施工安全", "检查", "隐患", "construction safety", "inspection", "hazard"],
+   "roles": [{"roleId": "construction-safety-officer", "direction": "施工安全体系与检查", "priority": 1}],
+   "fields": {
+    "object": "安全管理制度、安全检查表、隐患排查台账、整改通知、安全培训记录。",
+    "method": "建施工安全体系与制度，按检查表做日常与专项安全检查，排查隐患开整改通知跟踪闭环，做安全培训与交底。适用于施工安全，工具为安全检查表、隐患台账与培训。",
+    "judgment": "区分隐患遗漏、整改不闭环、培训不足、制度执行偏差；看安全是否受控。检查覆盖、隐患闭环、培训到位、制度执行，才算通过。",
+    "internTask": "按检查表做安全检查排查隐患，开整改通知跟踪闭环，做安全培训交底，维护安全台账，输出安全检查报告。",
+    "deliverable": "安全检查表与记录、隐患排查台账、整改通知、安全培训记录。",
+    "metric": "检查次数；隐患整改闭环率；培训覆盖率；安全事故数应为0。原始记录为检查、隐患台账与培训。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["safety", "health"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "safety"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-bim",
+   "name": "BIM建模协同与碰撞检测",
+   "jdKeywords": ["BIM", "建模", "碰撞", "协同", "BIM", "clash detection", "coordination"],
+   "roles": [{"roleId": "bim-engineer", "direction": "BIM 建模与协同", "priority": 1}],
+   "fields": {
+    "object": "BIM模型（建筑结构机电）、碰撞检测报告、协同平台、数字化交付、进度联动。",
+    "method": "建多专业BIM模型，做碰撞检测（clash）协调管线，用协同平台共享模型，关联进度（4D）与成本（5D），数字化交付。适用于BIM工程，工具为Revit/Navisworks、协同平台。",
+    "judgment": "区分模型精度不足、碰撞遗漏、协同版本混乱、交付不完整；看模型是否准确协同。模型精度达标、碰撞清零、协同版本受控、交付完整，才算通过。",
+    "internTask": "建多专业BIM模型，做碰撞检测协调管线，维护协同平台版本，关联进度成本，数字化交付，输出BIM模型与碰撞报告。",
+    "deliverable": "BIM模型、碰撞检测报告、协同记录、数字化交付与进度联动。",
+    "metric": "模型构件数；碰撞清零率；协同版本一致率；交付完整率。原始记录为模型、碰撞与协同。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["draft", "design"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "design"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-real-estate",
+   "name": "地产开发报建与投资拓展",
+   "jdKeywords": ["地产", "报建", "投资", "real estate", "development", "investment"],
+   "roles": [{"roleId": "real-estate-development", "direction": "开发报建与投资拓展", "priority": 1}],
+   "fields": {
+    "object": "投资拓展可研、报建流程与证照、策划营销招商、资产评估、开发进度。",
+    "method": "做投资拓展可行性研究，办理开发报建证照，策划营销招商，做资产评估与资产管理，跟踪开发进度。适用于地产开发，工具为可研模板、报建流程与评估模型。",
+    "judgment": "区分可研失真、报建延误、定位偏差、评估不当；看开发是否合规可行。可研有据、报建合规按期、定位匹配市场、评估合理，才算通过。",
+    "internTask": "做投资拓展可研，办理报建证照跟踪进度，协助策划营销招商，做资产评估，输出开发报建与可研报告。",
+    "deliverable": "投资可研、报建证照与进度、策划营销招商方案、资产评估报告。",
+    "metric": "拓展项目数；报建按期率；可研准确率；评估偏差。原始记录为可研、报建与评估。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["property", "real estate"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "development"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-property",
+   "name": "物业设施维护与经营",
+   "jdKeywords": ["物业", "设施", "维护", "property", "facilities", "maintenance"],
+   "roles": [{"roleId": "property-facilities-manager", "direction": "物业工程与设施维护", "priority": 1}],
+   "fields": {
+    "object": "设施设备台账、维护保养计划、品质环境安全管理、租赁经营、物业运营指标。",
+    "method": "建设施设备台账与维护保养计划，做物业品质环境安全管理，管理租赁与经营，监控物业运营指标。适用于物业管理，工具为设施台账、维保计划与运营看板。",
+    "judgment": "区分维保缺失、设备故障、品质不达标、经营亏损；看设施是否完好运营达标。维保按期、设备完好、品质达标、经营受控，才算通过。",
+    "internTask": "维护设施设备台账与维保计划，做品质环境安全检查，管理租赁经营，监控运营指标，输出物业运营报告。",
+    "deliverable": "设施设备台账、维保计划与记录、品质安全检查、物业运营报告。",
+    "metric": "设备完好率；维保按期率；品质达标率；收缴率。原始记录为台账、维保与运营。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["property", "facilities"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "maintenance"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-trades",
+   "name": "按图施工与工艺自检",
+   "jdKeywords": ["施工", "工艺", "钢筋", "trades", "craft", "rebar"],
+   "roles": [{"roleId": "construction-trades", "direction": "按图施工与工艺", "priority": 1}],
+   "fields": {
+    "object": "施工图纸、施工工艺、操作规范、质量自检、安全合规记录。",
+    "method": "按图纸与工艺规范施工（钢筋、模板、砌筑等），执行安全操作规程，做质量自检与隐蔽验收配合。适用于施工技工，工具为图纸、工艺规范与量具。",
+    "judgment": "区分不按图施工、工艺违规、质量缺陷、安全隐患；看施工是否合规合格。按图施工、工艺合规、质量自检达标、安全无事故，才算通过。",
+    "internTask": "按图纸工艺规范施工，执行安全操作规程，做质量自检配合隐蔽验收，输出施工与自检记录。",
+    "deliverable": "施工记录、工艺执行、质量自检、安全合规记录。",
+    "metric": "施工量；自检合格率；工艺违规数应为0；安全事故数应为0。原始记录为图纸、施工与自检。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["construction", "craft"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "safety"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-survey",
+   "name": "工程测量与勘察复核",
+   "jdKeywords": ["测量", "勘察", "放线", "surveying", "geotechnical", "setting out"],
+   "roles": [
+    {"roleId": "surveying-engineering", "direction": "现场测量/设计计算", "priority": 1},
+    {"roleId": "structural-civil-engineer", "direction": "勘察与测量复核", "priority": 1}
+   ],
+   "fields": {
+    "object": "测量控制网、放线数据、勘察报告、测量复核、图纸与测量报告。",
+    "method": "布设测量控制网，用全站仪/GPS做放线与变形监测，复核勘察数据，做测量平差与精度评估，出测量报告。适用于工程测量，工具为全站仪、GPS与平差软件。",
+    "judgment": "区分控制点错误、放线偏差、勘察失真、精度超限；看测量是否准确可靠。控制网正确、放线精度达标、勘察核实、平差合理，才算通过。",
+    "internTask": "布设控制网做放线与变形监测，复核勘察数据，做测量平差精度评估，出测量报告与图纸。",
+    "deliverable": "测量控制网与放线数据、勘察复核、测量平差、测量报告与图纸。",
+    "metric": "测量点数；放线精度；勘察复核率；平差合格率。原始记录为测量数据、勘察与平差。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["survey", "map"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "site"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-geo-energy",
+   "name": "地质能源环境工程",
+   "jdKeywords": ["地质", "能源", "环境", "geological", "energy", "environmental"],
+   "roles": [{"roleId": "energy-environment-engineer", "direction": "地质能源环境工程", "priority": 1}],
+   "fields": {
+    "object": "地质勘察数据、能源资源评估、环境影响评价、治理方案、合规报告。",
+    "method": "做地质勘察与资源评估，环境影响评价，设计治理或开发方案，核对环保能源合规。适用于地质能源环境工程，工具为勘察设备、评估模型与环评标准。",
+    "judgment": "区分勘察不足、评估失真、环评遗漏、合规缺口；看工程是否科学合规。勘察充分、评估有据、环评完整、合规无缺口，才算通过。",
+    "internTask": "做地质勘察与资源评估，环境影响评价，设计治理开发方案，核对合规，输出地质能源环境工程报告。",
+    "deliverable": "地质勘察与资源评估、环境影响评价、治理开发方案、合规报告。",
+    "metric": "勘察点数；评估准确率；环评覆盖率；合规缺口数应为0。原始记录为勘察、评估与环评。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["geoscien", "environment"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "environment"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-mep-electrical",
+   "name": "电气弱电智能化设计",
+   "jdKeywords": ["电气", "弱电", "智能化", "electrical", "low voltage", "smart building"],
+   "roles": [{"roleId": "mep-building-services-engineer", "direction": "电气/弱电/智能化与照明", "priority": 1}],
+   "fields": {
+    "object": "电气系统图、弱电智能化方案、照明设计、负荷与短路计算、电气合规。",
+    "method": "做电气配电与照明设计，弱电智能化系统（安防、网络、楼控），负荷与短路计算，核对电气规范。适用于电气设计，工具为CAD、电气计算与规范。",
+    "judgment": "区分负荷计算错、短路保护不当、弱电线缆冲突、规范违反；看电气是否安全合规。负荷准确、保护合理、管线协调、规范合规，才算通过。",
+    "internTask": "做电气配电照明与弱电智能化设计，负荷短路计算，核对管线冲突与规范，输出电气设计与计算书。",
+    "deliverable": "电气系统图与弱电方案、照明设计、负荷短路计算、电气合规核对。",
+    "metric": "电气回路数；负荷计算准确率；保护达标率；规范合规率。原始记录为设计、计算与图纸。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["electrical", "engineer"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "electrical"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-safety-risk",
+   "name": "安全风险识别与应急",
+   "jdKeywords": ["风险", "应急", "整改", "risk", "emergency", "rectification"],
+   "roles": [{"roleId": "construction-safety-officer", "direction": "风险识别与整改", "priority": 1}],
+   "fields": {
+    "object": "风险辨识清单（JHA）、应急预案、演练记录、整改台账、安全培训。",
+    "method": "用JHA做风险辨识与分级，制定应急预案与演练，跟踪风险整改闭环，做安全培训与合规。适用于安全风险，工具为JHA、应急预案与演练。",
+    "judgment": "区分风险遗漏、预案不可行、演练不足、整改滞后；看风险是否受控。风险辨识全面、预案可行、演练有效、整改闭环，才算通过。",
+    "internTask": "用JHA做风险辨识分级，制定应急预案并组织演练，跟踪风险整改闭环，做安全培训，输出安全风险与应急报告。",
+    "deliverable": "风险辨识清单、应急预案与演练记录、整改台账、安全培训记录。",
+    "metric": "风险辨识数；整改闭环率；演练次数；培训覆盖率。原始记录为JHA、预案与整改。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["safety", "health"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["construction", "hazard"], "supports": ["method", "judgment"]}
+   ]
+  }
+ ]
+}

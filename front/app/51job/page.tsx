@@ -12,6 +12,7 @@ import PageHeader from '@/app/components/PageHeader'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import AnalysisContent from '@/app/51job/analysis/AnalysisContent'
 import { API_BASE } from '@/lib/api'
+import { useDeliveryStatus, DeliveryStatusNotice } from '@/app/components/DeliveryTaskStatus'
 
 interface Job51Config {
   id?: number
@@ -30,6 +31,13 @@ export default function Job51Page() {
   const API = process.env.API_BASE_URL || `${API_BASE}`
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [isDelivering, setIsDelivering] = useState(false)
+  const liveTask = useDeliveryStatus('51job')
+  useEffect(() => {
+    if (!liveTask.status) return
+    setIsDelivering(Boolean(liveTask.status.isRunning))
+    if (typeof liveTask.status.isLoggedIn === 'boolean') setIsLoggedIn(liveTask.status.isLoggedIn)
+    setCheckingLogin(false)
+  }, [liveTask.status])
   const [checkingLogin, setCheckingLogin] = useState(true)
   const [showLogoutDialog, setShowLogoutDialog] = useState(false)
   const [showSaveDialog, setShowSaveDialog] = useState(false)
@@ -279,11 +287,11 @@ export default function Job51Page() {
       const data = await response.json()
       if (!data.success) {
         console.warn('[51job] 启动失败：', data.message)
-        setIsDelivering(false)
+        void liveTask.refresh()
       }
     } catch (error) {
       console.error('[51job] 启动投递失败：', error)
-      setIsDelivering(false)
+      void liveTask.refresh()
     }
   }
 
@@ -293,7 +301,7 @@ export default function Job51Page() {
       if (!response.ok) {
         // 后端返回错误状态码，恢复按钮
         console.warn('[51job] 停止投递请求失败，状态码:', response.status)
-        setIsDelivering(false)
+        void liveTask.refresh()
         return
       }
       
@@ -303,16 +311,16 @@ export default function Job51Page() {
       // 根据后端返回结果切换按钮状态
       if (data.success) {
         // 停止成功，恢复按钮
-        setIsDelivering(false)
+        void liveTask.refresh()
       } else {
         // 停止失败（可能任务未运行），也恢复按钮
         console.warn('[51job] 停止投递失败:', data.message)
-        setIsDelivering(false)
+        void liveTask.refresh()
       }
     } catch (error) {
       // 网络异常或后端未启动，恢复按钮状态
       console.error('[51job] 停止投递请求异常:', error)
-      setIsDelivering(false)
+      void liveTask.refresh()
     }
   }
 
@@ -433,15 +441,16 @@ export default function Job51Page() {
         }
       />
 
+      <DeliveryStatusNotice status={liveTask.status} error={liveTask.error} />
       <Tabs defaultValue="config" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="config">平台配置</TabsTrigger>
-          <TabsTrigger value="analytics">投递分析</TabsTrigger>
+          <TabsTrigger value="config">平台工具</TabsTrigger>
+          <TabsTrigger value="analytics">记录与统计</TabsTrigger>
         </TabsList>
 
         <TabsContent value="config" className="space-y-6 mt-6">
           {/* 平台说明 */}
-          <Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
+          <details className="flow-tool-section"><summary>连接帮助</summary><Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BiBriefcase className="text-primary" />
@@ -455,10 +464,10 @@ export default function Job51Page() {
                 <p className="text-sm text-muted-foreground">点击“保存配置”按钮可手动保存当前登录相关信息到数据库。</p>
               </div>
             </CardContent>
-          </Card>
+          </Card></details>
 
           {/* 配置表单 */}
-          <Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
+          <details className="flow-tool-section" open><summary>搜索条件</summary><Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BiBriefcase className="text-primary" />
@@ -588,7 +597,7 @@ export default function Job51Page() {
                 </div>
               )}
             </CardContent>
-          </Card>
+          </Card></details>
         </TabsContent>
 
         <TabsContent value="analytics" className="space-y-6 mt-6">

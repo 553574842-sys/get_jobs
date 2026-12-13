@@ -1,10 +1,11 @@
 "use client";
 
-import type { Metadata } from "next";
 import "./globals.css";
-import Sidebar from "./components/Sidebar";
-import ContentArea from "./components/ContentArea";
+import WorkspaceShell from "./components/WorkspaceShell";
+import "./workspace.css";
+import "./flow.css";
 import { ThemeProvider } from "next-themes";
+import { publicPath } from "@/lib/api";
 
 export default function RootLayout({
   children,
@@ -14,26 +15,17 @@ export default function RootLayout({
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
-        <title>Get Jobs - 配置管理中心</title>
-        <meta name="description" content="配置管理中心，管理application.yaml和环境变量配置" />
-        <link
-          rel="icon"
-          href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍀</text></svg>"
-          type="image/svg+xml"
-        />
+        <title>Get Jobs · 求职工作台</title>
+        <meta name="description" content="整理经历、制作岗位简历、编辑 PDF 与管理招聘平台投递" />
+        <link rel="icon" href={publicPath('/app-icon.svg')} type="image/svg+xml" />
       </head>
-      <body suppressHydrationWarning className="dark:bg-blacksection">
+      <body suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
           enableSystem={false}
         >
-          <div className="flex min-h-screen">
-            <Sidebar />
-            <ContentArea>
-              {children}
-            </ContentArea>
-          </div>
+          <WorkspaceShell>{children}</WorkspaceShell>
         </ThemeProvider>
       </body>
     </html>

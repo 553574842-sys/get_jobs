@@ -8,9 +8,12 @@ import com.getjobs.worker.utils.Job;
 import com.getjobs.worker.utils.JobUtils;
 import com.getjobs.worker.utils.PlaywrightUtil;
 import com.microsoft.playwright.Frame;
+import com.microsoft.playwright.JSHandle;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.PlaywrightException;
 import com.microsoft.playwright.Response;
+import com.microsoft.playwright.TimeoutError;
 import com.microsoft.playwright.options.WaitForSelectorState;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
@@ -44,6 +47,9 @@ import static com.getjobs.worker.boss.Locators.*;
 @Scope("prototype")
 @RequiredArgsConstructor
 public class Boss {
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    private com.getjobs.worker.service.DeliveryAttemptStore attempts;
+    @Setter private com.getjobs.worker.service.JobSearchCriteria unifiedCriteria;
 
     @Setter
     private Page page;
@@ -57,12 +63,18 @@ public class Boss {
     private Set<String> blackJobs;
     // 记录 encryptId -> encryptUserId 的映射，用于后续更新投递状态
     private final ConcurrentMap<String, String> encryptIdToUserId = new ConcurrentHashMap<>();
+    private final Map<String,JSONObject> listJobs=new HashMap<>();
     @Setter
     private ProgressCallback progressCallback;
     @Setter
     private Supplier<Boolean> shouldStopCallback;
+    @Setter
+    private Runnable successfulContactCallback;
 
     private final List<Job> resultList = new ArrayList<>();
+    private String stopReason;
+    private boolean currentSendAttempted;
+    public String getStopReason() { return stopReason; }
 
     /** Boss 首页，UI 搜索的入口 */
     private static final String BOSS_HOME_URL = "https://www.zhipin.com";
@@ -91,6 +103,7 @@ public class Boss {
     // 通过 Lombok @RequiredArgsConstructor 使用构造器注入 bossService 与 aiService
 
     public void prepare() {
+        stopReason = null;
         // 调整 boss_data 表结构：将 encrypt_id、encrypt_user_id 前置
         try { bossService.ensureBossDataColumnOrder(); } catch (Throwable ignore) {}
         // 从数据库加载黑名单
@@ -109,7 +122,12 @@ public class Boss {
      * 执行投递
      */
     public int execute() {
+        java.util.function.Consumer<Response> listListener=this::readNativeJobList;
+        page.onResponse(listListener);
+        try{
         for (String cityCode : config.getCityCode()) {
+            if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())break;
+            if (stopReason != null) break;
             if (shouldStopCallback != null && Boolean.TRUE.equals(shouldStopCallback.get())) {
                 progressCallback.accept("用户取消投递", 0, 0);
                 break;
@@ -121,6 +139,23 @@ public class Boss {
             }
         }
         return resultList.size();
+        }finally{page.offResponse(listListener);}
+    }
+
+    private void readNativeJobList(Response response){
+        try{
+            String path=java.net.URI.create(response.url()).getPath();
+            if(!path.startsWith("/wapi/zpgeek/")||!path.contains("job")||path.contains("/detail"))return;
+            var data=new JSONObject(response.text()).optJSONObject("zpData");var rows=data==null?null:data.optJSONArray("jobList");if(rows==null)return;
+            for(int i=0;i<rows.length();i++){var row=rows.optJSONObject(i);if(row!=null&&!row.optString("encryptJobId").isBlank())listJobs.put(row.optString("encryptJobId"),row);}
+        }catch(RuntimeException ignored){}
+    }
+    String listedExclusion(String href){
+        var item=listJobs.get(extractEncryptId(href));if(item==null||unifiedCriteria==null)return null;
+        String title=item.optString("jobName"),city=item.optString("cityName"),salary=item.optString("salaryDesc");
+        if(title.isBlank()||city.isBlank()||salary.isBlank())return null;
+        String excluded=unifiedCriteria.exclusion(title,city,salary);
+        return excluded!=null?excluded:attempts==null?null:attempts.graduationExclusion("boss",title);
     }
 
     /**
@@ -227,6 +262,7 @@ public class Boss {
     private void postJobByCity(String cityCode) {
         String searchUrl = getSearchUrl(cityCode);
         for (String keyword : config.getKeywords()) {
+            if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())return;
             // 检查是否需要停止
             if (shouldStopCallback.get()) {
                 progressCallback.accept("用户取消投递", 0, 0);
@@ -243,98 +279,33 @@ public class Boss {
             // 进列表页 + 等列表渲染，整段带重试
             openJobListWithRetry(keyword, url, cityCode);
 
-            // 1. 基于 footer 出现滚动到底，确保加载全部岗位
-            int lastCount = -1;
-            int stableTries = 0;
-            int staleHits = 0;
-            // 上限 300 轮：原来写的是 5000，而且 stableTries 只触发强制触底、从不退出循环，
-            // 一旦 footer 选择器匹配不到就会空转几千轮，每轮一次 evaluate + count，
-            // 能把 playwright 线程占死几十分钟 —— 整个应用跟着卡住、投递任务也永远结束不了。
-            boolean loadedAll = false;
-            for (int i = 0; i < 300; i++) {
-                // 停止检查：滚动加载过程中也要及时响应
-                if (shouldStopCallback != null && Boolean.TRUE.equals(shouldStopCallback.get())) {
-                    progressCallback.accept("用户取消投递", 0, 0);
-                    return;
-                }
-                // 滚动加载期间 Boss 会频繁增删 frame，Playwright 派发这些事件时可能
-                // 引用到已销毁的 frame（Object doesn't exist: frame@...），异常会顺着
-                // 当时在飞的那个调用抛出来。这类异常和调用本身无关，跳过这一轮继续滚就行。
-                try {
-                    // footer 可见不能立刻就当作"加载完了"：窗口最大化时首屏很短，
-                    // 第一轮 footer 就是可见的，会导致只拿到首屏 15 个岗位就退出
-                    // （实测同样的搜索条件，正常滚完是 300 个）。
-                    // 必须先滚一段、并且连着几轮没有新增岗位，footer 才算数。
-                    boolean footerVisible = false;
-                    Locator footer = page.locator("div#footer, #footer");
-                    if (footer.count() > 0 && footer.first().isVisible()) {
-                        footerVisible = true;
-                    }
-                    if (footerVisible && stableTries >= 2) {
-                        log.info("【{}】已滚动到底部且连续 {} 轮无新增，判定加载完毕", keyword, stableTries);
-                        loadedAll = true;
-                        break;
-                    }
-                    // 按视口高度的90%渐进滚动，触发懒加载
-                    page.evaluate("() => window.scrollBy(0, Math.floor(window.innerHeight * 1.5))");
-
-                    // 获取卡片数量变化，判断是否需要强制触底
-                    Locator cardsProbe = page.locator("//ul[contains(@class, 'rec-job-list')]//li[contains(@class, 'job-card-box')]");
-                    int currentCount = cardsProbe.count();
-                    if (currentCount == lastCount) {
-                        stableTries++;
-                    } else {
-                        stableTries = 0;
-                    }
-                    lastCount = currentCount;
-
-                    if (stableTries >= 3) { // 连续多次无新增，则强制触底一次
-                        page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)");
-                        // 触底不再等待，继续检测 footer 出现
-                    }
-                    // 强制触底之后仍然连着好几轮没有新岗位，就认定加载完了。
-                    // 不能只靠 footer —— Boss 有些版式根本没有 #footer，只等它就是死循环。
-                    if (stableTries >= 8) {
-                        log.info("【{}】连续 {} 轮没有新增岗位，判定已加载完毕", keyword, stableTries);
-                        loadedAll = true;
-                        break;
-                    }
-                } catch (Exception e) {
-                    if (!isStaleObjectError(e)) {
-                        throw e;
-                    }
-                    staleHits++;
-                    if (staleHits > 20) {
-                        log.warn("【{}】滚动期间反复出现失效对象异常({}次)，停止继续加载", keyword, staleHits);
-                        break;
-                    }
-                    PlaywrightUtil.sleep(1);
-                }
-            }
-            if (!loadedAll) {
-                log.warn("【{}】滚动到达 300 轮上限仍未确认加载完毕，按当前已加载的岗位继续", keyword);
-            }
-            // 统计最终岗位数量
-            int loadedCount = countJobCards();
-            log.info("【{}】岗位已全部加载，总数:{}", keyword, loadedCount);
-            progressCallback.accept("岗位加载完成：" + keyword, 0, loadedCount);
-
-            // 2. 回到页面顶部
-            page.evaluate("window.scrollTo(0, 0);");
-            PlaywrightUtil.sleep(1);
-
-            // 3. 逐个遍历所有岗位
-            Locator cards = page.locator("//ul[contains(@class, 'rec-job-list')]//li[contains(@class, 'job-card-box')]");
-            int count = cards.count();
-            for (int i = 0; i < count; i++) {
+            // 先处理首批岗位；耗尽当前批次后再加载，避免先滚完数百岗位才开始投递。
+            int count = countJobCards();
+            log.info("【{}】首批岗位读取完成，共{}个，开始处理", keyword, count);
+            progressCallback.accept("首批岗位已就绪：" + keyword, 0, count);
+            Locator cards;
+            for (int i = 0; ; i++) {
+                if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())return;
+                if(JobUtils.reachedDeliveryLimit(resultList.size()))return;
+                if (stopReason != null) return;
                 // 检查是否需要停止
                 if (shouldStopCallback != null && Boolean.TRUE.equals(shouldStopCallback.get())) {
                     progressCallback.accept("用户取消投递", i, count);
                     return;
                 }
 
+                if (i >= count) {
+                    int nextCount = loadNextJobBatch(keyword, count);
+                    if (nextCount <= count) break;
+                    count = nextCount;
+                    log.info("【{}】继续加载岗位，当前共{}个", keyword, count);
+                    progressCallback.accept("已加载更多岗位：" + keyword, i, count);
+                }
+
                 // 重新获取卡片，避免元素过期
-                cards = page.locator("//ul[contains(@class, 'rec-job-list')]//li[contains(@class, 'job-card-box')]");
+                cards = page.locator(JOB_LIST_SELECTOR);
+                Locator listLink=cards.nth(i).locator("a.job-name[href*='/job_detail/']");
+                if(listLink.count()==1){String href=listLink.getAttribute("href");if(attempts!=null&&attempts.seen("boss",extractEncryptId(href)))continue;String excluded=listedExclusion(href);if(excluded!=null){log.debug("列表预检跳过：{}",excluded);continue;}}
                 // 在点击卡片时同步等待岗位详情接口返回，随后解析并入库
                 Response detailResp = null;
                 try {
@@ -475,6 +446,7 @@ public class Boss {
             }
             log.info("【{}】岗位已投递完毕！已投递岗位数量:{}", keyword, postCount);
             } catch (Exception e) {
+                stopReason = "BOSS 搜索或岗位处理异常：" + e.getMessage();
                 log.error("【{}】处理失败，跳过该关键词继续下一个：{}", keyword, e.getMessage(), e);
                 if (progressCallback != null) {
                     progressCallback.accept("关键词[" + keyword + "]失败已跳过：" + e.getMessage(), 0, 0);
@@ -905,7 +877,7 @@ public class Boss {
     private int countJobCards() {
         for (int attempt = 1; attempt <= 3; attempt++) {
             try {
-                return page.locator(JOB_LIST_SELECTOR).count();
+                return readJobBatch(0, false);
             } catch (Exception e) {
                 if (!isStaleObjectError(e) || attempt == 3) {
                     if (isStaleObjectError(e)) {
@@ -918,6 +890,41 @@ public class Boss {
             }
         }
         return 0;
+    }
+
+    private int loadNextJobBatch(String keyword, int knownCount) {
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            if (shouldStopCallback != null && Boolean.TRUE.equals(shouldStopCallback.get())) return knownCount;
+            progressCallback.accept("正在加载更多岗位：" + keyword + "（" + attempt + "/3）", knownCount, knownCount);
+            try {
+                return readJobBatch(knownCount, true);
+            } catch (TimeoutError e) {
+                log.info("【{}】本次等待未发现新增岗位（{}/3）", keyword, attempt);
+            } catch (RuntimeException e) {
+                if (!isStaleObjectError(e) || attempt == 3) throw e;
+            }
+        }
+        log.info("【{}】连续三次未加载到新岗位，结束本轮", keyword);
+        return knownCount;
+    }
+
+    private int readJobBatch(int knownCount, boolean loadMore) {
+        // Locator.count/evaluate 没有调用超时；在有超时的轮询内读取与触发懒加载。
+        JSHandle snapshot = page.waitForFunction("""
+                ({selector, knownCount, loadMore}) => {
+                  const cards = document.querySelectorAll(selector);
+                  if (!loadMore || cards.length > knownCount) return {count: cards.length};
+                  if (cards.length) cards[cards.length - 1].scrollIntoView({block: 'end'});
+                  window.scrollBy(0, Math.floor(window.innerHeight * 1.5));
+                  return false;
+                }
+                """, Map.of("selector", JOB_LIST_SELECTOR, "knownCount", knownCount, "loadMore", loadMore),
+                new Page.WaitForFunctionOptions().setPollingInterval(250).setTimeout(4_000));
+        try {
+            return ((Number) ((Map<?, ?>) snapshot.jsonValue()).get("count")).intValue();
+        } finally {
+            snapshot.dispose();
+        }
     }
 
     /**
@@ -1012,6 +1019,15 @@ public class Boss {
             log.info("调试模式：仅遍历岗位，不投递 | 公司：{} | 岗位：{}", job.getCompanyName(), job.getJobName());
             return false;
         }
+        if (unifiedCriteria != null) {
+            String excluded = unifiedCriteria.exclusion(job.getJobName(), job.getJobArea(), job.getSalary());
+            if (excluded != null) { log.info("统一条件跳过 | {} | {}", job.getJobName(), excluded); return false; }
+        }
+        if (unifiedCriteria == null && isSalaryNotExpected(job.getSalary())) {
+            log.info("被过滤：薪资与期望范围不符 | 公司：{} | 岗位：{} | 薪资：{}", job.getCompanyName(), job.getJobName(), job.getSalary());
+            return false;
+        }
+        if(attempts!=null){String excluded=attempts.graduationExclusion("boss",job.getJobName());if(excluded!=null){log.info("毕业届别跳过 | {} | {}",job.getJobName(),excluded);return false;}}
 
         // 1. 查找"查看更多信息"按钮（必须存在且新开页）
         Locator moreInfoBtn = page.locator("a.more-job-btn");
@@ -1026,8 +1042,30 @@ public class Boss {
             return false;
         }
         String detailUrl = "https://www.zhipin.com" + href;
+        currentSendAttempted = false;
         // 2. 在新窗口打开详情页
-        Page detailPage = page.context().newPage();
+        try (Page detailPage = page.context().newPage()) {
+            return submitInDetailPage(keyword, job, detailUrl, detailPage);
+        } catch (PlaywrightException e) {
+            if (page.isClosed()) throw e;
+            if (currentSendAttempted) stopReason = "BOSS 当前岗位操作异常，需核对发送结果：" + job.getJobName();
+            log.warn("当前岗位投递失败，继续下一岗位 | 公司：{} | 岗位：{} | 错误类型：{}",
+                    job.getCompanyName(), job.getJobName(), e.getClass().getSimpleName());
+            if (progressCallback != null) {
+                progressCallback.accept("当前岗位投递失败，已跳过：" + job.getJobName(), null, null);
+            }
+            return false;
+        }
+    }
+
+    static void registerJobGuideHandler(Page detailPage) {
+        detailPage.addLocatorHandler(detailPage.locator(".popup-guide-dialog"),
+                guide -> guide.locator(".dialog-title .close").click(new Locator.ClickOptions().setTimeout(2000)),
+                new Page.AddLocatorHandlerOptions().setTimes(3));
+    }
+
+    private boolean submitInDetailPage(String keyword, Job job, String detailUrl, Page detailPage) {
+        registerJobGuideHandler(detailPage);
         detailPage.navigate(detailUrl);
         PlaywrightUtil.sleep(1);
 
@@ -1039,7 +1077,6 @@ public class Boss {
         for (int i = 0; i < 5; i++) {
             if (shouldStopCallback != null && Boolean.TRUE.equals(shouldStopCallback.get())) {
                 log.info("停止指令已触发，结束查找聊天按钮 | 公司：{} | 岗位：{}", job.getCompanyName(), job.getJobName());
-                try { detailPage.close(); } catch (Exception ignore) {}
                 return false;
             }
             if (chatBtn.count() > 0) {
@@ -1047,7 +1084,6 @@ public class Boss {
                 if (buttonText != null && buttonText.contains("继续沟通")
                         && !Boolean.TRUE.equals(config.getAllowRepeatChat())) {
                     log.info("已关闭重复沟通，跳过已沟通Boss | 公司：{} | 岗位：{}", job.getCompanyName(), job.getJobName());
-                    try { detailPage.close(); } catch (Exception ignore) {}
                     return false;
                 }
                 if (buttonText != null && (buttonText.contains("立即沟通")
@@ -1061,21 +1097,17 @@ public class Boss {
         }
         if (!foundChatBtn) {
             log.warn("未找到可用的沟通按钮，跳过岗位: {}", job.getJobName());
-            // 关闭详情页
-            try {
-                detailPage.close();
-            } catch (Exception ignore) {
-            }
             return false;
         }
         if (repeatChat) {
             repeatMessage = config.randomRepeatChatMessage();
             if (repeatMessage == null) {
                 log.info("重复沟通消息列表为空，跳过岗位：{}", job.getJobName());
-                try { detailPage.close(); } catch (Exception ignore) {}
                 return false;
             }
         }
+        if(attempts!=null&&!attempts.begin("boss",extractEncryptId(detailUrl),job.getJobName(),job.getCompanyName(),detailUrl))return false;
+        currentSendAttempted=true;
         chatBtn.first().click();
         PlaywrightUtil.sleep(1);
 
@@ -1085,7 +1117,6 @@ public class Boss {
         for (int i = 0; i < 10; i++) {
             if (shouldStopCallback != null && Boolean.TRUE.equals(shouldStopCallback.get())) {
                 log.info("停止指令已触发，结束等待聊天输入框 | 公司：{} | 岗位：{}", job.getCompanyName(), job.getJobName());
-                try { detailPage.close(); } catch (Exception ignore) {}
                 return false;
             }
             if (inputLocator.count() > 0 && inputLocator.first().isVisible()) {
@@ -1096,11 +1127,11 @@ public class Boss {
         }
         if (!inputReady) {
             log.warn("聊天输入框未出现，跳过: {}", job.getJobName());
-            // 关闭详情页
-            try {
-                detailPage.close();
-            } catch (Exception ignore) {
-            }
+            if(attempts!=null)attempts.uncertain("boss",extractEncryptId(detailUrl),"建立沟通后输入框未就绪，未重复发送");
+            return false;
+        }
+        if(!ensureTextReceiptRoot(detailPage)){
+            if(attempts!=null)attempts.uncertain("boss",extractEncryptId(detailUrl),"完整聊天记录未就绪，招呼语未点击发送");
             return false;
         }
 
@@ -1111,12 +1142,12 @@ public class Boss {
             if (jd != null && !jd.isEmpty()) {
                 AiMessageDecision decision = generateAiMessage(keyword, job.getJobName(), jd);
                 if (decision.skipCurrentJob()) {
+                    if(attempts!=null)attempts.uncertain("boss",extractEncryptId(detailUrl),"已建立沟通；AI判断不匹配，未点击发送招呼语");
                     log.info("AI返回false，跳过当前岗位投递 | 公司：{} | 岗位：{}",
                             job.getCompanyName(), job.getJobName());
                     if (progressCallback != null) {
                         progressCallback.accept("AI判断不匹配，跳过当前岗位：" + job.getJobName(), 0, 0);
                     }
-                    try { detailPage.close(); } catch (Exception ignore) {}
                     return false;
                 }
                 aiMessage = decision.message();
@@ -1127,22 +1158,37 @@ public class Boss {
         // 6. 输入打招呼语
         Locator input = inputLocator.first();
         input.click();
-        Object tagObj = input.evaluate("el => el.tagName.toLowerCase()");
-        if (tagObj instanceof String && ((String) tagObj).equals("textarea")) {
-            input.fill(message);
-        } else {
-            // 对 contenteditable 节点写入文本并派发 input 事件
-            input.evaluate("(el, msg) => { el.innerText = msg; el.dispatchEvent(new Event('input')); }", message);
-        }
+        // fill 同时支持 textarea/contenteditable，并派发可冒泡的输入事件，让页面状态同步。
+        input.fill(message);
 
         // 7. 点击发送按钮（div.send-message 或 button.btn-send）
         Locator sendText = detailPage.locator("div.send-message, button[type='send'].btn-send, button.btn-send");
         boolean sendSuccess = false;
         if (sendText.count() > 0) {
+            if (shouldStopCallback != null && Boolean.TRUE.equals(shouldStopCallback.get())) return false;
+            JSONObject before = readOwnTextMessageState(detailPage, message);
+            if (!before.optBoolean("rootFound", false)) {
+                if(attempts!=null)attempts.uncertain("boss",extractEncryptId(detailUrl),"发送前聊天记录已变化，未点击发送招呼语");
+                log.warn("无法读取本人聊天记录，未发送招呼语 | 公司：{} | 岗位：{}", job.getCompanyName(), job.getJobName());
+                return false;
+            }
+            currentSendAttempted = true;
             sendText.first().click();
-            PlaywrightUtil.sleep(1);
-            sendSuccess = true;
+            sendSuccess = waitForTextMessageSent(detailPage, message, before.optInt("count", 0));
+            if (!sendSuccess) {
+                if(attempts!=null)attempts.uncertain("boss",extractEncryptId(detailUrl),"聊天发送后未取得本人消息回读");
+                String encryptId = extractEncryptId(detailUrl);
+                String encryptUserId = encryptId != null ? encryptIdToUserId.get(encryptId) : null;
+                if (encryptId != null && encryptUserId != null) {
+                    bossService.updateDeliveryStatus(encryptId, encryptUserId, "结果待确认");
+                }
+                stopReason = "BOSS 当前招呼语发送结果待确认，请先核对聊天记录";
+                return false;
+            }
+            if(sendSuccess&&attempts!=null)attempts.confirmed("boss",extractEncryptId(detailUrl),"本人招呼语新增且发送完成");
+            if (sendSuccess && successfulContactCallback != null) successfulContactCallback.run();
         } else {
+            if(attempts!=null)attempts.uncertain("boss",extractEncryptId(detailUrl),"发送按钮未就绪，未点击发送招呼语");
             log.warn("未找到发送按钮，自动跳过！岗位：{}", job.getJobName());
         }
 
@@ -1154,14 +1200,7 @@ public class Boss {
 
         log.info("投递完成 | 公司：{} | 岗位：{} | 薪资：{} | 招呼语：{} | 图片简历：{}", job.getCompanyName(), job.getJobName(), job.getSalary(), message, imgResume ? "已发送" : "未发送");
 
-        // 9. 关闭新打开的详情页
-        try {
-            detailPage.close();
-        } catch (Exception ignore) {
-        }
-        PlaywrightUtil.sleep(1);
-
-        // 10. 更新数据库投递状态 & 成功投递加入结果
+        // 9. 更新数据库投递状态 & 成功投递加入结果，详情页由调用方统一关闭
         if (sendSuccess) {
             // 从详情链接提取 encrypt_id，并映射到 encrypt_user_id
             String encryptId = extractEncryptId(detailUrl);
@@ -1440,9 +1479,84 @@ public class Boss {
         }
     }
 
-    /**
-     * 等待图片真正进入本人消息列表，而不是仅确认文件已选择。
-     */
+    boolean ensureTextReceiptRoot(Page target){
+        if(readOwnTextMessageState(target,"").optBoolean("rootFound",false))return true;
+        // First contact can open an editor-only panel. Re-enter the same conversation before sending.
+        closeLightweightChatPanel(target);
+        Locator button=findVisibleChatButton(target);
+        if(button==null)return false;
+        button.click(new Locator.ClickOptions().setTimeout(10000));
+        for(int i=0;i<10;i++){
+            if(target.isClosed()||shouldStopCallback!=null&&Boolean.TRUE.equals(shouldStopCallback.get()))return false;
+            if(readOwnTextMessageState(target,"").optBoolean("rootFound",false))return true;
+            PlaywrightUtil.sleep(1);
+        }
+        return false;
+    }
+
+    /** 只统计与招呼语完全匹配的本人消息，发送前后比较数量，避免把旧消息当作回执。 */
+    private JSONObject readOwnTextMessageState(Page page, String message) {
+        String script = """
+                target => {
+                  const root = document.querySelector('.chat-message .im-list') || document.querySelector('.chat-record');
+                  if (!root) return {rootFound: false};
+                  const normalize = value => (value || '').replace(/\\s+/g, ' ').trim();
+                  const own = Array.from(root.querySelectorAll('li.message-item.item-myself'));
+                  // 实际页面把“送达”也放在 message-content 内，正文需取 text-content 子节点。
+                  const textOf = item => normalize((item.querySelector('.message-content .text-content')
+                    || item.querySelector('.message-content'))?.textContent);
+                  const matches = own.filter(item => {
+                    return textOf(item) === normalize(target);
+                  });
+                  const last = matches[matches.length - 1];
+                  const status = (last?.querySelector('.message-status')?.textContent || '').trim();
+                  const classes = last ? [last, ...last.querySelectorAll('*')].map(el => el.className || '').join(' ') : '';
+                  return {rootFound: true, count: matches.length, status, ownCount: own.length,
+                    recentOwn: own.slice(-2).map(item => ({text: textOf(item).slice(0, 300),
+                      markers: Array.from(item.querySelectorAll('span')).slice(-5).map(el => ({className: el.className, text: normalize(el.textContent).slice(-50)}))})),
+                    failed: /发送失败|重试/.test(last?.textContent || '') || /send-fail|failed|error/.test(classes)};
+                }
+                """;
+        for (Frame frame : page.frames()) {
+            if (frame.isDetached()) continue;
+            try {
+                JSHandle snapshot = frame.waitForFunction(script, message,
+                        new Frame.WaitForFunctionOptions().setTimeout(2_000));
+                try {
+                    JSONObject state = new JSONObject((Map<?, ?>) snapshot.jsonValue());
+                    if (state.optBoolean("rootFound", false)) return state;
+                } finally { snapshot.dispose(); }
+            } catch (PlaywrightException e) {
+                log.debug("读取文字发送回执时聊天 frame 不可用：{}", e.getClass().getSimpleName());
+            }
+        }
+        return new JSONObject().put("rootFound", false);
+    }
+
+    private boolean waitForTextMessageSent(Page page, String message, int countBefore) {
+        JSONObject lastState = null;
+        for (int second = 0; second < 20; second++) {
+            if (page.isClosed()) return false;
+            JSONObject state = readOwnTextMessageState(page, message);
+            lastState = state;
+            if (state.optInt("count", 0) > countBefore) {
+                if (state.optBoolean("failed", false)) {
+                    log.warn("招呼语出现发送失败状态，未计入成功");
+                    return false;
+                }
+                String status = state.optString("status", "");
+                if (Set.of("送达", "已送达", "未读", "已读", "已发送", "发送成功").contains(status)) {
+                    log.info("文字招呼语已出现在本人聊天记录中，确认发送完成，状态：{}", status);
+                    return true;
+                }
+            }
+            PlaywrightUtil.sleep(1);
+        }
+        log.warn("招呼语已点击发送，但未取得新消息的送达回执，结果待核验，未计入成功，发送前数量：{}，最后回读：{}", countBefore, lastState);
+        return false;
+    }
+
+    /** 等待图片真正进入本人消息列表，并且上传已经结束。 */
     private boolean waitForImageMessageSent(Page page, int imageMessageCountBefore, String filename) {
         JSONObject lastState = null;
         int stableSeconds = 0;
@@ -1819,26 +1933,9 @@ public class Boss {
     }
 
     private void waitForSliderVerify(Page page) {
-        // 最多等待5分钟（防呆，防止死循环）
-        long start = System.currentTimeMillis();
-        while (true) {
-            String url = page.url();
-            if (isSecurityVerifyUrl(url)) {
-                progressCallback.accept("请手动完成Boss直聘滑块验证，通过后在控制台回车继续...", 0, 0);
-                System.out.println("\n【滑块验证】请手动完成Boss直聘滑块验证，通过后在控制台回车继续…");
-                try {
-                    System.in.read();
-                } catch (Exception e) {
-                    log.error("等待滑块验证输入异常: {}", e.getMessage());
-                }
-                PlaywrightUtil.sleep(1);
-                // 验证通过后页面url会变，循环再检测一次
-                continue;
-            }
-            if ((System.currentTimeMillis() - start) > 5 * 60 * 1000) {
-                throw new RuntimeException("滑块验证超时！");
-            }
-            break;
+        if (isSecurityVerifyUrl(page.url())) {
+            stopReason = "BOSS 要求安全验证，请在现有招聘窗口完成验证后继续";
+            if (progressCallback != null) progressCallback.accept(stopReason, 0, 0);
         }
     }
 

@@ -1,0 +1,375 @@
+{
+ "snapshot": "2026-11-01",
+ "total_rows": 5711779,
+ "kept_active_in_bands": 3091656,
+ "per_band": {
+  "micro": 1686224,
+  "small": 1293004,
+  "full_group": 112428
+ },
+ "skipped_non_active": {
+  "active - proposal to strike off": 417325,
+  "liquidation": 107871,
+  "in administration": 3707,
+  "live but receiver manager on at least one charge": 2169,
+  "voluntary arrangement": 583,
+  "in administration/administrative receiver": 396,
+  "receivership": 182,
+  "administration order": 121,
+  "administrative receiver": 105,
+  "in administration/receiver manager": 52,
+  "receiver manager / administrative receiver": 10,
+  "voluntary arrangement / administrative receiver": 1,
+  "voluntary arrangement / receiver manager": 1
+ },
+ "skipped_active_other_categories": {
+  "NO ACCOUNTS FILED": 1342126,
+  "DORMANT": 557408,
+  "UNAUDITED ABRIDGED": 148847,
+  "AUDIT EXEMPTION SUBSIDIARY": 34872,
+  "TOTAL EXEMPTION SMALL": 1475,
+  "ACCOUNTS TYPE NOT AVAILABLE": 1252,
+  "AUDITED ABRIDGED": 1087,
+  "FILING EXEMPTION SUBSIDIARY": 527,
+  "PARTIAL EXEMPTION": 6
+ },
+ "distinct_cities": 28332,
+ "cities_with_own_file": 102,
+ "city_file_threshold": 5000,
+ "missing_business_label_codes": {
+  "23910": 40,
+  "2852": 29,
+  "4533": 28,
+  "23640": 26,
+  "3663": 20,
+  "24340": 19,
+  "24430": 18,
+  "23650": 14,
+  "2924": 9,
+  "4544": 9,
+  "4542": 9,
+  "2874": 7,
+  "2710": 7,
+  "2922": 6,
+  "4532": 6,
+  "2051": 6,
+  "3410": 5,
+  "3162": 5,
+  "4522": 5,
+  "3420": 5,
+  "4534": 5,
+  "2625": 4,
+  "7420": 4,
+  "3130": 4,
+  "2751": 4,
+  "3210": 4,
+  "7470": 4,
+  "4545": 4,
+  "1712": 4,
+  "2954": 4,
+  "2030": 4,
+  "1771": 3,
+  "7450": 3,
+  "1730": 3,
+  "3511": 3,
+  "2744": 3,
+  "1717": 3,
+  "5244": 3,
+  "1751": 3,
+  "2513": 3,
+  "1010": 3,
+  "7414": 3,
+  "24460": 3,
+  "5132": 3,
+  "3612": 3,
+  "2010": 3,
+  "2861": 3,
+  "2413": 2,
+  "2742": 2,
+  "2123": 2,
+  "1520": 2,
+  "3613": 2,
+  "5540": 2,
+  "5522": 2,
+  "1584": 2,
+  "2862": 2,
+  "2661": 2,
+  "5212": 2,
+  "7134": 2,
+  "2125": 2,
+  "3320": 2,
+  "5248": 2,
+  "1513": 2,
+  "1533": 2,
+  "5131": 2,
+  "2121": 2,
+  "9500": 2,
+  "2522": 2,
+  "2523": 2,
+  "2611": 2,
+  "4541": 2,
+  "0130": 1,
+  "2753": 1,
+  "2754": 1,
+  "2722": 1,
+  "2666": 1,
+  "5274": 1,
+  "3530": 1,
+  "1740": 1,
+  "5170": 1,
+  "5263": 1,
+  "2651": 1,
+  "1711": 1,
+  "5242": 1,
+  "2640": 1,
+  "2452": 1,
+  "9301": 1,
+  "2943": 1,
+  "6321": 1,
+  "5141": 1,
+  "7440": 1,
+  "2733": 1,
+  "7220": 1,
+  "7310": 1,
+  "3720": 1,
+  "1721": 1,
+  "2971": 1,
+  "5510": 1,
+  "2752": 1,
+  "5113": 1,
+  "2223": 1,
+  "2224": 1,
+  "5530": 1,
+  "9112": 1,
+  "5157": 1,
+  "3002": 1,
+  "5121": 1,
+  "5245": 1,
+  "5144": 1,
+  "0201": 1,
+  "2112": 1,
+  "5115": 1,
+  "5222": 1,
+  "2940": 1,
+  "5232": 1,
+  "7110": 1,
+  "5221": 1,
+  "2952": 1,
+  "6022": 1,
+  "6023": 1,
+  "7481": 1,
+  "2521": 1,
+  "2745": 1,
+  "1551": 1,
+  "2670": 1,
+  "6512": 1,
+  "6522": 1,
+  "9262": 1,
+  "0123": 1,
+  "5040": 1,
+  "2414": 1,
+  "9133": 1,
+  "5165": 1,
+  "5181": 1,
+  "4543": 1,
+  "1120": 1,
+  "5153": 1,
+  "9261": 1,
+  "2821": 1,
+  "2124": 1
+ },
+ "top30_cities": [
+  {
+   "city": "LONDON",
+   "zh": "伦敦",
+   "total": 579767
+  },
+  {
+   "city": "MANCHESTER",
+   "zh": "曼彻斯特",
+   "total": 52243
+  },
+  {
+   "city": "BIRMINGHAM",
+   "zh": "伯明翰",
+   "total": 46646
+  },
+  {
+   "city": "GLASGOW",
+   "zh": "格拉斯哥",
+   "total": 36426
+  },
+  {
+   "city": "BRISTOL",
+   "zh": "布里斯托",
+   "total": 35362
+  },
+  {
+   "city": "LEEDS",
+   "zh": "利兹",
+   "total": 29987
+  },
+  {
+   "city": "LEICESTER",
+   "zh": "莱斯特",
+   "total": 26331
+  },
+  {
+   "city": "NOTTINGHAM",
+   "zh": "诺丁汉",
+   "total": 25623
+  },
+  {
+   "city": "LIVERPOOL",
+   "zh": "利物浦",
+   "total": 23737
+  },
+  {
+   "city": "EDINBURGH",
+   "zh": "爱丁堡",
+   "total": 21129
+  },
+  {
+   "city": "SHEFFIELD",
+   "zh": "谢菲尔德",
+   "total": 20977
+  },
+  {
+   "city": "HARROW",
+   "zh": "哈罗",
+   "total": 18849
+  },
+  {
+   "city": "CARDIFF",
+   "zh": "卡迪夫",
+   "total": 15649
+  },
+  {
+   "city": "COVENTRY",
+   "zh": "考文垂",
+   "total": 15631
+  },
+  {
+   "city": "MILTON KEYNES",
+   "zh": "米尔顿凯恩斯",
+   "total": 15444
+  },
+  {
+   "city": "READING",
+   "zh": "雷丁",
+   "total": 15092
+  },
+  {
+   "city": "NORWICH",
+   "zh": "诺里奇",
+   "total": 14862
+  },
+  {
+   "city": "ILFORD",
+   "zh": "伊尔福德",
+   "total": 14722
+  },
+  {
+   "city": "SOUTHAMPTON",
+   "zh": "南安普顿",
+   "total": 14695
+  },
+  {
+   "city": "BOLTON",
+   "zh": "博尔顿",
+   "total": 14522
+  },
+  {
+   "city": "NORTHAMPTON",
+   "zh": "北安普顿",
+   "total": 13102
+  },
+  {
+   "city": "BELFAST",
+   "zh": "贝尔法斯特",
+   "total": 12990
+  },
+  {
+   "city": "CAMBRIDGE",
+   "zh": "剑桥",
+   "total": 12672
+  },
+  {
+   "city": "NEWCASTLE UPON TYNE",
+   "zh": "纽卡斯尔",
+   "total": 12442
+  },
+  {
+   "city": "DERBY",
+   "zh": "德比",
+   "total": 12227
+  },
+  {
+   "city": "STOCKPORT",
+   "zh": "斯托克波特",
+   "total": 12225
+  },
+  {
+   "city": "PRESTON",
+   "zh": "普雷斯顿",
+   "total": 12206
+  },
+  {
+   "city": "WARRINGTON",
+   "zh": "沃灵顿",
+   "total": 12186
+  },
+  {
+   "city": "CROYDON",
+   "zh": "克罗伊登",
+   "total": 12131
+  },
+  {
+   "city": "BRADFORD",
+   "zh": "布拉德福德",
+   "total": 12031
+  }
+ ],
+ "cleanup_2026_11_22": {
+  "dropped_total": 71279,
+  "dropped_breakdown": {
+   "未申报行业": 42250,
+   "休眠公司": 16010,
+   "非经营公司": 12673,
+   "英文回退": 346
+  },
+  "kept_active_in_bands": 3020377,
+  "per_band": {
+   "micro": 1663018,
+   "small": 1257544,
+   "full_group": 99815
+  },
+  "ambiguous_extracted_for_review": 972738,
+  "ambiguous_note": "含其他/未分类字样的公司单独导出 uk_ambiguous_business.csv 供审查，主名单暂保留",
+  "cities_with_own_file": 96
+ },
+ "drop_vague_2026_11_22": {
+  "dropped_unclassified_suffix": 660289,
+  "kept_active_in_bands": 2360088,
+  "per_band": {
+   "micro": 1327217,
+   "small": 970791,
+   "full_group": 62080
+  },
+  "cities_with_own_file": 65,
+  "note": "删除业务标签带(未分类)后缀的公司；带其他字样但方向明确的保留"
+ },
+ "recover_no_accounts_2026_11_23": {
+  "kept": 928801,
+  "dropped": {
+   "未分类": 233738,
+   "未申报行业": 168195,
+   "休眠公司": 9735,
+   "非经营公司": 1558,
+   "英文回退": 99
+  },
+  "total_dataset": 3288889,
+  "cities_with_own_file": 113,
+  "note": "找回未报账Active公司作为第四档no_accounts，沿用清洗规则；城市文件与统计已含未报账列"
+ }
+}

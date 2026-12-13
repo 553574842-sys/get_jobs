@@ -1,0 +1,782 @@
+{
+ "family": "hr",
+ "capabilities": [
+  {
+   "id": "cap-recruitment",
+   "name": "招聘与人才配置",
+   "jdKeywords": [
+    "招聘",
+    "人才",
+    "配置",
+    "recruitment",
+    "talent",
+    "staffing"
+   ],
+   "roles": [
+    {
+     "roleId": "human-resources",
+     "direction": "招聘与人才配置",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "岗位需求与JD、招聘渠道、简历筛选、面试评估、录用与入职。",
+    "method": "按岗位需求写JD选渠道，筛选简历做结构化面试评估，人才匹配录用，办理入职配置。适用于招聘，工具为ATS、结构化面试与评估表。",
+    "judgment": "区分需求不清、渠道低效、面试偏见、人岗不匹配；看招聘是否精准高效。需求清晰、渠道有效、面试公正、人岗匹配，才算通过。",
+    "internTask": "按需求写JD选渠道，筛选简历安排结构化面试评估，跟进录用入职，输出招聘与配置报告。",
+    "deliverable": "岗位JD与渠道、简历筛选与面试评估、录用入职记录、招聘报告。",
+    "metric": "招聘到岗数；招聘周期；面试通过率；试用期留存率。原始记录为JD、ATS与面试。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1071.00",
+     "expect": [
+      "human resources",
+      "recruit"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "doc",
+     "url": "https://www.shrm.org/topics-tools",
+     "expect": [
+      "recruit",
+      "talent"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-performance-comp",
+   "name": "绩效与薪酬管理",
+   "jdKeywords": [
+    "绩效",
+    "薪酬",
+    "考核",
+    "performance",
+    "compensation",
+    "appraisal"
+   ],
+   "roles": [
+    {
+     "roleId": "human-resources",
+     "direction": "绩效与薪酬管理",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "绩效指标（KPI/OKR）、考核流程、薪酬结构、调薪与激励、绩效面谈。",
+    "method": "设绩效指标与考核流程，做绩效评估与面谈，设计薪酬结构与调薪激励，确保内部公平外部竞争。适用于绩效薪酬，工具为绩效系统、薪酬模型与面谈。",
+    "judgment": "区分指标不合理、考核偏见、薪酬失衡、激励无效；看绩效薪酬是否公平有效。指标合理、考核公正、薪酬公平、激励有效，才算通过。",
+    "internTask": "设绩效指标考核流程，做绩效评估面谈，协助薪酬结构调薪激励，输出绩效与薪酬报告。",
+    "deliverable": "绩效指标与考核、绩效面谈、薪酬结构与调薪、绩效薪酬报告。",
+    "metric": "考核覆盖率；绩效区分度；薪酬竞争力；员工满意度。原始记录为绩效、薪酬与面谈。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1071.00",
+     "expect": [
+      "human resources",
+      "compensation"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "doc",
+     "url": "https://www.shrm.org/topics-tools",
+     "expect": [
+      "performance",
+      "compensation"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-admin",
+   "name": "行政事务与日程协调",
+   "jdKeywords": [
+    "行政",
+    "日程",
+    "协调",
+    "administration",
+    "scheduling",
+    "coordination"
+   ],
+   "roles": [
+    {
+     "roleId": "administration",
+     "direction": "行政事务与日程协调",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "行政事务、日程会议安排、接待后勤、差旅、行政流程。",
+    "method": "管理日程会议与差旅，做接待后勤保障，优化行政流程，协调跨部门事务。适用于行政管理，工具为日程系统、行政流程与后勤。",
+    "judgment": "区分日程冲突、接待不周、后勤缺失、流程低效；看行政是否高效有序。日程协调、接待规范、后勤到位、流程高效，才算通过。",
+    "internTask": "管理日程会议差旅，做接待后勤保障，优化行政流程协调事务，输出行政事务记录。",
+    "deliverable": "日程会议安排、接待后勤记录、差旅管理、行政流程优化。",
+    "metric": "事务处理数；日程冲突数应为0；接待满意度；流程效率。原始记录为日程、接待与流程。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/43-6011.00",
+     "expect": [
+      "administrative",
+      "secretar"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/43-6011.00",
+     "expect": [
+      "schedul",
+      "coordinat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-doc-archive",
+   "name": "文书档案与信息管理",
+   "jdKeywords": [
+    "文书",
+    "档案",
+    "信息",
+    "documentation",
+    "archive",
+    "records"
+   ],
+   "roles": [
+    {
+     "roleId": "administration",
+     "direction": "文书档案与信息管理",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "公文文书、档案分类归档、信息保密、检索系统、档案合规。",
+    "method": "起草审核公文文书，按规范分类归档档案，管理信息保密与检索，确保档案合规完整。适用于文书档案，工具为公文模板、档案系统与保密制度。",
+    "judgment": "区分公文格式错、归档混乱、泄密、检索低效；看文书档案是否规范安全。公文规范、归档有序、保密到位、检索高效，才算通过。",
+    "internTask": "起草审核公文文书，分类归档档案，管理信息保密检索，确保档案合规，输出文书档案记录。",
+    "deliverable": "公文文书、档案分类归档、信息保密管理、档案合规记录。",
+    "metric": "文书数；归档完整率；保密合规率；检索效率。原始记录为公文、档案与保密。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/43-6011.00",
+     "expect": [
+      "administrative",
+      "record"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/43-6011.00",
+     "expect": [
+      "information",
+      "document"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-project-mgmt",
+   "name": "项目计划与交付治理",
+   "jdKeywords": [
+    "项目",
+    "计划",
+    "里程碑",
+    "交付",
+    "project management",
+    "milestone",
+    "delivery"
+   ],
+   "roles": [
+    {
+     "roleId": "project-manager",
+     "direction": "项目计划与里程碑管理",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "项目章程、WBS与进度计划、里程碑、资源与干系人、交付治理。",
+    "method": "编项目章程与WBS，定进度计划与里程碑，管理资源与干系人，治理交付与验收。适用于项目管理，工具为项目计划软件、WBS与治理流程。",
+    "judgment": "区分范围蔓延、进度延期、资源冲突、交付不达标；看项目是否受控交付。范围受控、进度按期、资源协调、交付验收，才算通过。",
+    "internTask": "编项目章程WBS进度计划，定里程碑管理资源干系人，治理交付验收，输出项目管理报告。",
+    "deliverable": "项目章程与WBS、进度计划与里程碑、资源干系人管理、交付治理报告。",
+    "metric": "里程碑按期率；范围变更数；资源利用率；交付验收通过率。原始记录为章程、计划与交付。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1082.00",
+     "expect": [
+      "project",
+      "manag"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1082.00",
+     "expect": [
+      "plan",
+      "coordinat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-project-risk",
+   "name": "项目风险与变更控制",
+   "jdKeywords": [
+    "风险",
+    "变更",
+    "控制",
+    "risk",
+    "change control",
+    "issue"
+   ],
+   "roles": [
+    {
+     "roleId": "project-manager",
+     "direction": "风险与变更控制",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "风险登记册、风险应对、变更请求与审批、问题台账、风险复盘。",
+    "method": "建风险登记册评估概率影响定应对，管理变更请求审批与影响分析，跟踪问题台账闭环。适用于项目风险变更，工具为风险登记册、变更流程与问题台账。",
+    "judgment": "区分风险遗漏、应对无效、变更失控、问题不闭环；看风险变更是否受控。风险识别全面、应对有效、变更受控、问题闭环，才算通过。",
+    "internTask": "建风险登记册评估定应对，管理变更请求审批影响分析，跟踪问题台账闭环，输出风险变更报告。",
+    "deliverable": "风险登记册与应对、变更请求与审批、问题台账、风险复盘。",
+    "metric": "风险识别数；应对有效率；变更受控率；问题闭环率。原始记录为风险、变更与问题。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1082.00",
+     "expect": [
+      "project",
+      "manag"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1082.00",
+     "expect": [
+      "risk",
+      "plan"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-consulting",
+   "name": "管理咨询诊断与方案",
+   "jdKeywords": [
+    "咨询",
+    "诊断",
+    "方案",
+    "consulting",
+    "diagnosis",
+    "strategy"
+   ],
+   "roles": [
+    {
+     "roleId": "management-consultant",
+     "direction": "管理咨询诊断",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "客户问题诊断、调研访谈、分析框架、解决方案、实施路线图。",
+    "method": "用分析框架（MECE、假设驱动）诊断客户问题，调研访谈收集证据，设计方案与实施路线图。适用于管理咨询，工具为分析框架、调研与方案模板。",
+    "judgment": "区分诊断偏题、证据不足、方案空泛、落地不可行；看方案是否对症可落地。诊断准确、证据充分、方案具体、落地可行，才算通过。",
+    "internTask": "用分析框架诊断客户问题，调研访谈收集证据，设计方案与实施路线图，输出咨询诊断与方案报告。",
+    "deliverable": "问题诊断与调研、分析框架、解决方案、实施路线图。",
+    "metric": "诊断项目数；证据覆盖率；方案采纳率；落地可行性。原始记录为调研、分析与方案。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1111.00",
+     "expect": [
+      "management",
+      "analy"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "doc",
+     "url": "https://www.cipd.org/uk/knowledge/factsheets/",
+     "expect": [
+      "consult",
+      "business"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-legal-contract",
+   "name": "合同与法律事务审核",
+   "jdKeywords": [
+    "合同",
+    "法律",
+    "审核",
+    "contract",
+    "legal",
+    "review"
+   ],
+   "roles": [
+    {
+     "roleId": "legal-counsel",
+     "direction": "合同法律事务",
+     "priority": 1
+    },
+    {
+     "roleId": "legal-compliance",
+     "direction": "合同与法律事务审核",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "合同文本、法律条款审查、法律意见、风险条款、合同台账。",
+    "method": "审查合同条款合法性与风险，出具法律意见，谈判修订风险条款，管理合同台账与履约。适用于法务合同，工具为合同模板、法规库与审查清单。",
+    "judgment": "区分条款违法、风险遗漏、意见失准、履约失控；看合同是否合法风险可控。条款合法、风险识别、意见准确、履约受控，才算通过。",
+    "internTask": "审查合同条款合法性风险，出具法律意见，谈判修订风险条款，管理合同台账，输出合同审查与法律意见。",
+    "deliverable": "合同审查记录、法律意见、风险条款修订、合同台账。",
+    "metric": "审查合同数；风险识别率；法律意见准确率；履约合规率。原始记录为合同、法规与意见。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/23-1011.00",
+     "expect": [
+      "legal",
+      "lawyer"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/23-1011.00",
+     "expect": [
+      "contract",
+      "review"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-legal-compliance",
+   "name": "合规监控与利益冲突",
+   "jdKeywords": [
+    "合规",
+    "利益冲突",
+    "保密",
+    "compliance",
+    "conflict",
+    "confidentiality"
+   ],
+   "roles": [
+    {
+     "roleId": "legal-compliance",
+     "direction": "合规监控与利益冲突管理",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "合规制度、利益冲突申报、客户保密、合规监控、合规培训。",
+    "method": "建合规制度，管理利益冲突申报与审查，客户保密与服务合规，合规监控与培训。适用于合规管理，工具为合规制度、冲突申报与监控。",
+    "judgment": "区分冲突未申报、保密泄露、合规盲区、培训不足；看合规是否到位。冲突申报审查、保密到位、合规覆盖、培训有效，才算通过。",
+    "internTask": "建合规制度管理利益冲突申报审查，客户保密服务合规，合规监控培训，输出合规管理报告。",
+    "deliverable": "合规制度、利益冲突申报审查、保密管理、合规监控与培训。",
+    "metric": "冲突申报审查率；保密合规率；合规覆盖率；培训覆盖率。原始记录为制度、申报与监控。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1041.00",
+     "expect": [
+      "compliance",
+      "regulat"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1041.00",
+     "expect": [
+      "legal",
+      "conflict"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-employee-relations",
+   "name": "员工关系与组织发展",
+   "jdKeywords": [
+    "员工关系",
+    "组织发展",
+    "文化",
+    "employee relations",
+    "OD",
+    "culture"
+   ],
+   "roles": [
+    {
+     "roleId": "human-resources",
+     "direction": "员工关系与组织发展",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "员工关系事件、劳动合规、组织诊断、文化建设、员工关怀。",
+    "method": "处理员工关系事件与劳动合规，做组织诊断与发展，文化建设与员工关怀，提升组织效能。适用于员工关系OD，工具为劳动法规、组织诊断与文化。",
+    "judgment": "区分劳动违法、事件处理不当、组织诊断偏、文化形式化；看关系是否和谐合规。劳动合规、事件妥善处理、诊断准确、文化落地，才算通过。",
+    "internTask": "处理员工关系事件确保劳动合规，做组织诊断发展，文化建设员工关怀，输出员工关系与OD报告。",
+    "deliverable": "员工关系事件处理、劳动合规、组织诊断、文化建设记录。",
+    "metric": "事件处理合规率；劳动纠纷数；员工满意度；组织效能。原始记录为事件、法规与诊断。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1071.00",
+     "expect": [
+      "human resources",
+      "labor"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "doc",
+     "url": "https://www.shrm.org/topics-tools",
+     "expect": [
+      "employee",
+      "relation"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-exec-strategy",
+   "name": "战略决策与资源配置",
+   "jdKeywords": [
+    "战略",
+    "决策",
+    "资源",
+    "经营",
+    "strategy",
+    "decision",
+    "resource"
+   ],
+   "roles": [
+    {
+     "roleId": "executive-management",
+     "direction": "战略决策与资源配置",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "战略规划、经营目标、资源配置、组织治理、绩效复盘。",
+    "method": "定战略与经营目标，资源配置与组织治理，跨部门领导，经营绩效复盘决策。适用于高级管理，工具为战略规划、经营看板与治理。",
+    "judgment": "区分战略脱离实际、资源错配、治理失效、目标不达；看经营是否健康。战略可行、资源优化、治理有效、目标达成，才算通过。",
+    "internTask": "协助战略规划与经营目标分解，资源配置分析，组织治理与绩效复盘，输出经营分析报告。",
+    "deliverable": "战略规划与经营目标、资源配置、组织治理、经营绩效复盘。",
+    "metric": "经营目标达成率；资源效率；治理合规；战略落地率。原始记录为战略、经营与治理。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-1021.00",
+     "expect": [
+      "management",
+      "executive"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-1021.00",
+     "expect": [
+      "strateg",
+      "decision"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-talent-agent",
+   "name": "经纪与人才经营管理",
+   "jdKeywords": [
+    "经纪",
+    "人才",
+    "经营",
+    "talent agent",
+    "management",
+    "career"
+   ],
+   "roles": [
+    {
+     "roleId": "talent-management",
+     "direction": "经纪人才管理",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "人才发展规划、商务对接、合同与权益、形象管理、人才经营。",
+    "method": "规划人才职业发展，商务对接与资源匹配，管理合同权益与形象，经营人才价值。适用于经纪管理，工具为发展规划、商务合同与形象管理。",
+    "judgment": "区分规划短视、商务失误、权益受损、形象风险；看人才是否增值合规。规划长远、商务合规、权益保障、形象正面，才算通过。",
+    "internTask": "规划人才职业发展，商务对接资源匹配，管理合同权益形象，经营人才价值，输出经纪管理记录。",
+    "deliverable": "人才发展规划、商务对接、合同权益管理、形象与经营记录。",
+    "metric": "人才增值；商务成交；权益合规率；形象正面度。原始记录为规划、商务与合同。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1071.00",
+     "expect": [
+      "human resources",
+      "agent"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1071.00",
+     "expect": [
+      "negotiat",
+      "career"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-trainee",
+   "name": "轮岗学习与项目协助",
+   "jdKeywords": [
+    "管培",
+    "轮岗",
+    "学习",
+    "management trainee",
+    "rotation",
+    "development"
+   ],
+   "roles": [
+    {
+     "roleId": "management-trainee",
+     "direction": "轮岗学习与业务理解",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "轮岗计划、业务学习、项目协助、汇报、能力培养。",
+    "method": "按轮岗计划学习多部门业务，协助项目交付，做汇报总结，培养管理能力。适用于管培生，工具为轮岗计划、业务文档与项目。",
+    "judgment": "区分学习浮于表面、业务理解浅、项目协助不到位、汇报空泛；看是否真正理解业务。业务理解深入、项目协助有效、汇报有据、能力提升，才算通过。",
+    "internTask": "按轮岗计划学习业务，协助项目交付，做汇报总结，培养管理能力，输出轮岗学习与项目报告。",
+    "deliverable": "轮岗学习记录、业务理解、项目协助、汇报总结。",
+    "metric": "轮岗部门数；业务考核通过率；项目贡献；汇报质量。原始记录为轮岗、业务与项目。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-1021.00",
+     "expect": [
+      "management",
+      "train"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-1021.00",
+     "expect": [
+      "learn",
+      "business"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-legal-dispute",
+   "name": "法律纠纷与保密服务",
+   "jdKeywords": [
+    "纠纷",
+    "诉讼",
+    "保密",
+    "dispute",
+    "litigation",
+    "confidential"
+   ],
+   "roles": [
+    {
+     "roleId": "legal-counsel",
+     "direction": "法律纠纷与保密",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "纠纷案件、证据材料、诉讼仲裁、法律策略、保密管理。",
+    "method": "处理法律纠纷，收集整理证据，制定诉讼仲裁策略，管理客户保密与法律文件。适用于法律纠纷，工具为案件管理、证据规则与保密。",
+    "judgment": "区分证据不足、策略失误、保密泄露、程序违规；看纠纷是否妥善合法。证据充分、策略合理、保密到位、程序合规，才算通过。",
+    "internTask": "处理法律纠纷收集整理证据，制定诉讼仲裁策略，管理保密法律文件，输出纠纷处理与法律文件。",
+    "deliverable": "纠纷案件与证据、诉讼仲裁策略、保密管理、法律文件。",
+    "metric": "案件处理数；证据完整率；保密合规率；程序合规率。原始记录为案件、证据与文件。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/23-1011.00",
+     "expect": [
+      "legal",
+      "lawyer"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/23-1011.00",
+     "expect": [
+      "litigat",
+      "evidence"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  }
+ ]
+}

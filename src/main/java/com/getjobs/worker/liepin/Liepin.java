@@ -33,6 +33,7 @@ import static com.getjobs.worker.liepin.Locators.*;
 @Component
 @Scope("prototype")
 public class Liepin {
+    @Setter private com.getjobs.worker.service.JobSearchCriteria unifiedCriteria;
     static {
         // 在类加载时就设置日志文件名，确保Logger初始化时能获取到正确的属性
         System.setProperty("log.name", "liepin");
@@ -42,6 +43,8 @@ public class Liepin {
     private final List<String> resultList = new ArrayList<>();
     private final List<LiepinEntity> lastApiEntities = new ArrayList<>();
     private boolean monitoringRegistered = false;
+    @Getter private String stopReason;
+    @Setter private Runnable confirmedDeliveryCallback;
     @Setter
     private LiepinConfig config;
     @Getter
@@ -63,6 +66,7 @@ public class Liepin {
     public void prepare() {
         this.startDate = new Date();
         this.resultList.clear();
+        this.stopReason = null;
 
         // 监控猎聘接口请求与返回，输出被拦截的URL（精确匹配PC搜索相关接口）
         if (page != null && !monitoringRegistered) {
@@ -119,11 +123,11 @@ public class Liepin {
         }
 
         for (String keyword : keywords) {
-            if (shouldStop()) {
-                info("收到停止指令，提前结束关键词循环");
+            if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())break;
+            if (shouldStop() || requiresSmsVerification() || !submit(keyword)) {
+                if (!shouldStop() && stopReason == null) stopReason = "猎聘本轮未能核实申请结果，请检查当前窗口与投递记录";
                 break;
             }
-            submit(keyword);
         }
         return resultList.size();
     }
@@ -139,6 +143,8 @@ public class Liepin {
                 cardList = root.path("data").path("jobCardList");
             }
             if (!cardList.isArray()) {
+                log.warn("猎聘搜索响应未包含职位列表，code={}，message={}",
+                        root.path("code").asText(""), root.path("msg").asText(root.path("message").asText("")));
                 return;
             }
             lastApiEntities.clear();
@@ -215,7 +221,7 @@ public class Liepin {
     }
 
     private boolean shouldStop() {
-        return shouldStopCallback != null && Boolean.TRUE.equals(shouldStopCallback.get());
+        return com.getjobs.worker.utils.JobUtils.reachedDeliveryLimit(resultList.size()) || (shouldStopCallback != null && Boolean.TRUE.equals(shouldStopCallback.get()));
     }
 
     private void info(String msg) {
@@ -226,22 +232,40 @@ public class Liepin {
         }
     }
 
-    private void submit(String keyword) {
+    private boolean requiresSmsVerification() {
+        if (!page.locator("#smsCode:visible").first().isVisible()) {
+            return false;
+        }
+        stopReason = "猎聘要求短信验证，请在现有窗口完成验证后继续";
+        info(stopReason);
+        return true;
+    }
+
+    private boolean submit(String keyword) {
         // 清洗关键词：去掉前后引号与多余空白
         String cleanKeyword = keyword == null ? "" : keyword.replace("\"", "").trim();
         lastApiEntities.clear();
-        page.navigate(getSearchUrl() + "&key=" + cleanKeyword);
+        page.navigate(getSearchUrl() + "&key=" + java.net.URLEncoder.encode(cleanKeyword, java.nio.charset.StandardCharsets.UTF_8),
+                new Page.NavigateOptions().setWaitUntil(com.microsoft.playwright.options.WaitUntilState.DOMCONTENTLOADED).setTimeout(20000));
         
-        // 等待分页元素加载
-        page.waitForSelector(PAGINATION_BOX, new Page.WaitForSelectorOptions().setTimeout(10000));
+        // 有些结果页只有一页或延迟挂载分页；先等待实际职位，分页不存在时仍处理当前页。
+        try {
+            page.waitForSelector(JOB_CARDS, new Page.WaitForSelectorOptions()
+                    .setState(WaitForSelectorState.ATTACHED).setTimeout(20000));
+        } catch (Exception e) {
+            com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "liepin-list");
+            info("猎聘未加载出可核对的职位列表，已停止本轮；保留当前登录页面供检查。");
+            return false;
+        }
         Locator paginationBox = page.locator(PAGINATION_BOX);
         Locator lis = paginationBox.locator("li");
         setMaxPage(lis);
         
         for (int i = 0; i < maxPage; i++) {
-            if (shouldStop()) {
+            if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())break;
+            if (shouldStop() || requiresSmsVerification()) {
                 info("收到停止指令，结束分页循环");
-                return;
+                return false;
             }
             try {
                 // 尝试关闭订阅弹窗
@@ -272,8 +296,13 @@ public class Liepin {
                 } catch (Exception ignored) {}
             }
             info(String.format("正在投递【%s】第【%d】页...", cleanKeyword, i + 1));
-            submitJob();
-            info(String.format("已投递第【%d】页所有的岗位...", i + 1));
+            int before = resultList.size();
+            if (!submitJob() || shouldStop()) {
+                return false;
+            }
+            if (resultList.size() == before) {
+                com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "liepin-list");
+            }
             
             // 查找下一页按钮（AntD v5 结构）
             paginationBox = page.locator(PAGINATION_BOX);
@@ -297,6 +326,7 @@ public class Liepin {
             }
         }
         info(String.format("【%s】关键词投递完成！", cleanKeyword));
+        return true;
     }
 
     private String getSearchUrl() {
@@ -328,15 +358,24 @@ public class Liepin {
         }
     }
 
-    private void submitJob() {
+    private boolean submitJob() {
+        // The initial server HTML still uses legacy cards; React replaces it with the split view.
+        try {
+            page.locator("#lp-search-job-list .search-job-card").first()
+                    .waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.ATTACHED).setTimeout(4000));
+        } catch (com.microsoft.playwright.TimeoutError ignored) { /* legacy view */ }
+        if (page.locator("#lp-search-job-list .search-job-card").count() > 0) {
+            info("已识别猎聘分栏职位列表，按职位ID核对后发起沟通。");
+            return submitSplitJobs();
+        }
         // 获取hr数量
         Locator jobCards = page.locator(JOB_CARDS);
         int count = jobCards.count();
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < count; i++) {
-            if (shouldStop()) {
-                info("收到停止指令，结束卡片遍历");
-                return;
+            if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())return true;
+            if (shouldStop() || requiresSmsVerification()) {
+                return false;
             }
             // 获取当前岗位卡片（用于后续操作与缺省展示）
             Locator currentJobCard = page.locator(JOB_CARDS).nth(i);
@@ -344,18 +383,37 @@ public class Liepin {
             String jobName = null;
             String companyName = null;
             String salary = null;
+            String location = null;
             String recruiterName = null;
             if (i < lastApiEntities.size()) {
                 LiepinEntity apiEntity = lastApiEntities.get(i);
                 jobName = safeText(apiEntity.getJobTitle());
                 companyName = safeText(apiEntity.getCompName());
                 salary = safeText(apiEntity.getJobSalaryText());
+                location = safeText(apiEntity.getJobArea());
                 recruiterName = safeText(apiEntity.getHrName());
             }
             if (recruiterName == null) recruiterName = "HR";
             if (jobName == null) jobName = "岗位";
             if (companyName == null) companyName = "公司";
             if (salary == null) salary = "";
+            if ("岗位".equals(jobName) || "公司".equals(companyName)) {
+                com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "liepin-list");
+                info("猎聘未能核对岗位和公司信息，已停止本轮。");
+                return false;
+            }
+            if (unifiedCriteria != null) {
+                String excluded = unifiedCriteria.exclusion(jobName, location, salary);
+                if (excluded != null) { log.info("统一条件跳过 | {} | {}", jobName, excluded); continue; }
+                Long cardId = extractJobIdFromCard(currentJobCard);
+                if (cardId == null || i >= lastApiEntities.size() || !cardId.equals(lastApiEntities.get(i).getJobId())) {
+                    stopReason = "猎聘岗位卡片与筛选数据未能按编号核对，已停止本轮。";
+                    info(stopReason);
+                    return false;
+                }
+            }
+            String verifiedTitle = jobName;
+            if (config.getKeywords().stream().noneMatch(keyword -> com.getjobs.worker.utils.JobUtils.matchesRequestedTitle(verifiedTitle, keyword))) continue;
             
             try {
                 // 使用JavaScript滚动到卡片位置，更稳定
@@ -543,39 +601,47 @@ public class Liepin {
                         log.warn("鼠标微调失败，直接点击按钮: {}", moveError.getMessage());
                     }
                     
-                    button.click();
-                    // PlaywrightUtil.sleep(1); // 等待点击响应
+                    button.click(new Locator.ClickOptions().setTimeout(5000));
                     
                     // 猎聘会自动发送打招呼语，所以我们只需要关闭聊天窗口
                     try {
                         // 等待聊天界面加载
-                        page.waitForSelector(CHAT_HEADER, new Page.WaitForSelectorOptions().setTimeout(3000));
-                        
-                        // 直接关闭聊天窗口
-                        Locator close = page.locator(CHAT_CLOSE);
-                        if (close.count() > 0) {
-                            PlaywrightUtil.sleep(1);
-                            close.click();
+                        page.locator(CHAT_HEADER + ":visible, #smsCode:visible").first()
+                                .waitFor(new Locator.WaitForOptions().setTimeout(5000));
+                        if (requiresSmsVerification()) {
+                            return false;
                         }
-                        
-                        resultList.add(sb.append("【").append(companyName).append(" ").append(jobName).append(" ").append(salary).append(" ").append(recruiterName).append(" ").append("】").toString());
-                        sb.setLength(0);
-                        // 点击成功后标记为已投递
-                        if (jobIdForUpdate != null) {
-                            liepinService.markDelivered(jobIdForUpdate);
-                        }
-                        
                     } catch (Exception e) {
-                        log.warn("关闭聊天窗口失败，但投递可能已成功: {}", e.getMessage());
-                        // 即使关闭失败，也认为投递成功
-                        resultList.add(sb.append("【").append(companyName).append(" ").append(jobName).append(" ").append(salary).append(" ").append(recruiterName).append(" ").append("】").toString());
-                        sb.setLength(0);
-                        if (jobIdForUpdate != null) {
-                            liepinService.markDelivered(jobIdForUpdate);
-                        }
+                        info("未能确认猎聘已打开聊天，任务已停止。请检查站内沟通记录。");
+                        return false;
+                    }
+
+                    PlaywrightUtil.sleep(1);
+                    com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "liepin-chat");
+                    Locator receipt = page.getByText(java.util.regex.Pattern.compile("简历已发送|已发送简历|简历投递成功|招呼已发送|打招呼成功"))
+                            .and(page.locator(":visible")).first();
+                    if (!receipt.isVisible() && !hasConfirmedCurrentGreeting(jobName, companyName)) {
+                        stopReason = "猎聘已打开聊天，但发送结果待核实";
+                        info(stopReason);
+                        return false;
+                    }
+                    resultList.add(sb.append("【").append(companyName).append(" ").append(jobName).append(" ").append(salary).append(" ").append(recruiterName).append(" ").append("】").toString());
+                    sb.setLength(0);
+                    if (jobIdForUpdate != null) {
+                        liepinService.markDelivered(jobIdForUpdate);
+                    }
+                    if (confirmedDeliveryCallback != null) confirmedDeliveryCallback.run();
+
+                    if (!closeConfirmedChat()) {
+                        stopReason = "猎聘本条申请已确认，聊天窗口未关闭，请核对后继续";
+                        info(stopReason);
+                        return false;
                     }
                     
                 } catch (Exception e) {
+                    if (requiresSmsVerification()) {
+                        return false;
+                    }
                     log.error("点击按钮失败: {}", e.getMessage());
                 }
             } else {
@@ -590,6 +656,140 @@ public class Liepin {
                 }
             }
         }
+        return true;
+    }
+
+    /** New split view: identify each card by jobId, then verify the selected detail before contacting. */
+    private boolean submitSplitJobs() {
+        Locator cards = page.locator("#lp-search-job-list .search-job-card");
+        for (int i = 0; i < cards.count(); i++) {
+            if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())return true;
+            if (shouldStop() || requiresSmsVerification()) return false;
+            Locator card = cards.nth(i);
+            String title = card.locator(".search-job-card-name-text").innerText().trim();
+            String company = card.locator(".search-job-card-comp-name").innerText().trim();
+            if (config.getKeywords().stream().noneMatch(keyword -> com.getjobs.worker.utils.JobUtils.matchesRequestedTitle(title, keyword))) continue;
+            Long id = extractJobIdFromCard(card);
+            LiepinEntity verified = lastApiEntities.stream().filter(job -> job.getJobId().equals(id)).findFirst().orElse(null);
+            if (verified == null || !title.equals(verified.getJobTitle()) || !company.equals(verified.getCompName())) {
+                info("猎聘卡片与接口中的岗位信息不一致，已停止本轮。");
+                com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "liepin-list");
+                return false;
+            }
+            if (unifiedCriteria != null) {
+                String excluded = unifiedCriteria.exclusion(title, verified.getJobArea(), verified.getJobSalaryText());
+                if (excluded != null) { log.info("统一条件跳过 | {} | {}", title, excluded); continue; }
+            }
+            card.click(new Locator.ClickOptions().setTimeout(5000));
+            try {
+                Locator detail = page.locator(".search-job-detail-card");
+                page.waitForCondition(() -> {
+                    if (detail.count() == 1) {
+                        // Anonymous headhunter clients have no employer name in the right pane.
+                        // The site's detail component exposes the actual selected job ID instead.
+                        return String.valueOf(id).equals(detail.getAttribute("data-job-id"))
+                                && "ready".equals(detail.getAttribute("data-status"))
+                                && detail.getByRole(com.microsoft.playwright.options.AriaRole.HEADING,
+                                new Locator.GetByRoleOptions().setName(title).setExact(true)).isVisible();
+                    }
+                    if (!page.getByRole(com.microsoft.playwright.options.AriaRole.HEADING,
+                            new Page.GetByRoleOptions().setName(title).setExact(true)).first().isVisible()) return false;
+                    Locator companies = page.getByText(company, new Page.GetByTextOptions().setExact(true));
+                    for (int j = 0; j < companies.count(); j++) {
+                        Locator candidate = companies.nth(j);
+                        if (candidate.isVisible() && candidate.locator("xpath=ancestor::*[@id='lp-search-job-list']").count() == 0) return true;
+                    }
+                    return false;
+                }, new Page.WaitForConditionOptions().setTimeout(7000));
+                Locator chatButton = (detail.count() == 1 ? detail : page.locator("body"))
+                        .getByRole(com.microsoft.playwright.options.AriaRole.BUTTON,
+                        new Locator.GetByRoleOptions().setName(java.util.regex.Pattern.compile("^(聊一聊|继续聊|继续沟通)$")))
+                        .and(page.locator(":visible")).first();
+                chatButton.waitFor(new Locator.WaitForOptions().setTimeout(3000));
+                if (!chatButton.innerText().trim().equals("聊一聊")) continue;
+                chatButton.click(new Locator.ClickOptions().setTimeout(5000));
+                Locator chatReady = page.locator(CHAT_HEADER + ":visible, button.im-ui-basic-send-btn:visible, button.ant-im-drawer-close:visible, #smsCode:visible").first();
+                try {
+                    chatReady.waitFor(new Locator.WaitForOptions().setTimeout(7000));
+                } catch (com.microsoft.playwright.TimeoutError e) {
+                    // Opening an established conversation is safe to retry; do not resend a greeting.
+                    if (!chatButton.innerText().strip().equals("继续聊")) throw e;
+                    chatButton.click(new Locator.ClickOptions().setTimeout(4000));
+                    chatReady.waitFor(new Locator.WaitForOptions().setTimeout(10000));
+                }
+                if (requiresSmsVerification()) return false;
+                page.waitForTimeout(1000);
+                com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "liepin-chat");
+                // An open chat alone does not prove an application was sent.
+                Locator receipt = page.getByText(java.util.regex.Pattern.compile("简历已发送|已发送简历|简历投递成功|招呼已发送|打招呼成功"))
+                        .and(page.locator(":visible")).first();
+                try {
+                    page.waitForCondition(() -> receipt.isVisible() || hasConfirmedCurrentGreeting(title, company) || shouldStop(),
+                            new Page.WaitForConditionOptions().setTimeout(10000));
+                } catch (com.microsoft.playwright.TimeoutError ignored) {}
+                if (!receipt.isVisible() && !hasConfirmedCurrentGreeting(title, company)) {
+                    info("猎聘已打开对应岗位的聊天，尚未取得明确发送回执，已停止本轮并保留窗口供核对。");
+                    return false;
+                }
+                liepinService.markDelivered(id);
+                resultList.add(company + "｜" + title + "｜" + id);
+                if (confirmedDeliveryCallback != null) confirmedDeliveryCallback.run();
+                info("猎聘已确认发送｜" + company + "｜" + title + "｜jobId=" + id);
+                if (!closeConfirmedChat()) {
+                    stopReason = "猎聘本条申请已确认，聊天窗口未关闭，请核对后继续";
+                    info(stopReason);
+                    return false;
+                }
+            } catch (Exception e) {
+                com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "liepin-submit");
+                log.warn("猎聘所选岗位 {} 投递中断：{}", id, e.getMessage());
+                info("猎聘当前岗位未取得可核对的发送结果，已停止本轮。");
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Retry only the close control after a verified send; never repeat a greeting. */
+    private boolean closeConfirmedChat() {
+        Locator close = page.locator(CHAT_CLOSE).and(page.locator(":visible")).first();
+        if (!close.isVisible()) return true;
+        com.microsoft.playwright.ElementHandle currentClose = close.elementHandle();
+        try {
+            for (int attempt = 1; attempt <= 2; attempt++) {
+                if (currentClose.isHidden()) return true;
+                try {
+                    close.click(new Locator.ClickOptions().setTimeout(4000).setNoWaitAfter(true));
+                    page.waitForCondition(currentClose::isHidden, new Page.WaitForConditionOptions().setTimeout(3000));
+                    return true;
+                } catch (com.microsoft.playwright.PlaywrightException e) {
+                    if (currentClose.isHidden()) return true;
+                    log.warn("猎聘已确认聊天关闭未完成，第{}次：{}", attempt, e.getMessage());
+                }
+            }
+            return false;
+        } finally {
+            currentClose.dispose();
+        }
+    }
+
+    private boolean hasConfirmedCurrentGreeting(String title, String company) {
+        Locator send = page.locator("button.im-ui-basic-send-btn:visible").first();
+        if (!send.isVisible()) return false;
+        // Scope to the current conversation, excluding the background job list and old contacts.
+        return Boolean.TRUE.equals(send.evaluate("""
+                (send, expected) => {
+                  for (let node = send.parentElement; node && node !== document.body; node = node.parentElement) {
+                    const texts = Array.from(node.querySelectorAll('*')).filter(el => el.getBoundingClientRect().height > 0)
+                      .map(el => (el.textContent || '').trim());
+                    if (node.querySelector('#lp-search-job-list') || texts.includes('我的沟通')) return false;
+                    if (texts.includes(expected[0]) && texts.includes(expected[1])
+                        && texts.includes('希望能进一步了解该职位。')
+                        && (texts.includes('未读') || texts.includes('已读'))) return true;
+                  }
+                  return false;
+                }
+                """, List.of(title, company)));
     }
 
     // 从岗位卡片的 data 属性中提取 jobId（兼容 lastApiEntities 缺失场景）

@@ -1,0 +1,7 @@
+pass1 scanned 1,000,000
+pass1 scanned 2,000,000
+pass1 scanned 4,000,000
+pass1 scanned 5,000,000
+pass1 done: total=5,711,779 kept=3,091,656 cities=28,332
+pass2 done
+{"kept_active_in_bands": 3091656, "per_band": {"micro": 1686224, "small": 1293004, "full_group": 112428}, "distinct_cities": 28332, "cities_with_own_file": 102}

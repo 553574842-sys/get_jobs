@@ -1,0 +1,780 @@
+{
+ "family": "education",
+ "capabilities": [
+  {
+   "id": "cap-curriculum",
+   "name": "课程设计与学科教学法",
+   "jdKeywords": [
+    "课程",
+    "教学",
+    "教案",
+    "curriculum",
+    "teaching",
+    "lesson plan"
+   ],
+   "roles": [
+    {
+     "roleId": "school-teacher",
+     "direction": "课程设计与学科教学法",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "课程标准、教案与教学设计、学科教学法、教学资源、课堂实施。",
+    "method": "按课标做教学设计写教案，选学科教学法（探究、合作、差异化），准备教学资源，实施课堂。适用于教学设计，工具为课标、教案模板与教学法。",
+    "judgment": "区分目标偏离课标、教法不当、资源不足、课堂低效；看教学是否有效达标。目标对齐课标、教法适切、资源充分、课堂有效，才算通过。",
+    "internTask": "按课标做教学设计写教案，选教学法准备资源，实施课堂，输出教案与教学反思。",
+    "deliverable": "教学设计与教案、学科教学法、教学资源、课堂实施与反思。",
+    "metric": "教案数；目标达成率；课堂参与度；教学反思改进。原始记录为课标、教案与课堂。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2021.00",
+     "expect": [
+      "teach",
+      "educat"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2021.00",
+     "expect": [
+      "instruction",
+      "lesson"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-classroom-assess",
+   "name": "课堂评估与差异化教学",
+   "jdKeywords": [
+    "评估",
+    "差异化",
+    "学情",
+    "assessment",
+    "differentiation",
+    "learning"
+   ],
+   "roles": [
+    {
+     "roleId": "school-teacher",
+     "direction": "课堂评估与差异化教学",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "学情诊断、形成性与总结性评估、差异化分组、反馈、学习进度。",
+    "method": "做学情诊断，用形成性评估监控学习，按差异分组教学，给针对性反馈，跟踪学习进度。适用于课堂评估，工具为评估工具、学情分析与分组。",
+    "judgment": "区分评估失真、差异化不足、反馈无效、进度误判；看评估是否促进学习。评估准确、差异化适切、反馈有效、进度真实，才算通过。",
+    "internTask": "做学情诊断与形成性评估，按差异分组教学给反馈，跟踪学习进度，输出评估与差异化报告。",
+    "deliverable": "学情诊断与评估、差异化分组、学习反馈、进度报告。",
+    "metric": "评估覆盖率；学习进步率；差异化覆盖率；反馈及时性。原始记录为学情、评估与进度。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2021.00",
+     "expect": [
+      "teach",
+      "educat"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2021.00",
+     "expect": [
+      "assess",
+      "student"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-early-years",
+   "name": "早期发展观察与游戏化学习",
+   "jdKeywords": [
+    "早教",
+    "幼儿",
+    "游戏",
+    "发展",
+    "early years",
+    "play",
+    "development"
+   ],
+   "roles": [
+    {
+     "roleId": "early-years-teacher",
+     "direction": "早期发展观察与游戏化学习",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "幼儿发展观察、游戏化活动设计、发展评估、个别化支持、家园共育。",
+    "method": "观察幼儿发展里程碑，设计游戏化学习活动，做发展评估与个别化支持，家园共育。适用于早教，工具为发展量表、游戏活动与观察记录。",
+    "judgment": "区分发展误判、活动不适龄、支持不足、家园脱节；看是否促进发展。观察准确、活动适龄、支持个别化、家园协同，才算通过。",
+    "internTask": "观察幼儿发展设计游戏化活动，做发展评估个别化支持，家园共育，输出早期发展观察与活动记录。",
+    "deliverable": "幼儿发展观察、游戏化活动、发展评估、个别化支持与家园共育。",
+    "metric": "观察幼儿数；发展达标率；活动适龄性；家长满意度。原始记录为观察、活动与评估。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2011.00",
+     "expect": [
+      "preschool",
+      "child"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2011.00",
+     "expect": [
+      "develop",
+      "play"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-iep",
+   "name": "个别化教育计划与康复",
+   "jdKeywords": [
+    "特教",
+    "个别化",
+    "IEP",
+    "康复",
+    "special education",
+    "IEP",
+    "rehabilitation"
+   ],
+   "roles": [
+    {
+     "roleId": "special-needs-teacher",
+     "direction": "个别化教育计划与康复训练",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "特殊需求评估、个别化教育计划IEP、康复训练、行为支持、多专业协作。",
+    "method": "评估特殊需求制定IEP，做康复训练与行为支持，多专业协作与家庭指导，跟踪目标进展。适用于特教，工具为评估工具、IEP模板与康复方法。",
+    "judgment": "区分评估不准、IEP目标不当、训练无效、协作不足；看是否促进功能发展。评估准确、IEP适切、训练有效、协作到位，才算通过。",
+    "internTask": "评估特殊需求制定IEP，做康复训练行为支持，多专业协作家庭指导，跟踪目标，输出IEP与康复记录。",
+    "deliverable": "特殊需求评估、IEP、康复训练、行为支持与协作记录。",
+    "metric": "IEP目标达成率；康复进步；行为改善；家庭满意度。原始记录为评估、IEP与训练。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2059.01",
+     "expect": [
+      "special education",
+      "disabilit"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2059.01",
+     "expect": [
+      "individual",
+      "rehabilit"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-exam-prep",
+   "name": "考纲拆解与备考课程",
+   "jdKeywords": [
+    "考纲",
+    "备考",
+    "升学",
+    "exam prep",
+    "syllabus",
+    "test prep"
+   ],
+   "roles": [
+    {
+     "roleId": "exam-prep-teacher",
+     "direction": "考纲拆解与备考课程设计",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "考纲与真题、备考课程体系、知识点拆解、模考、提分方案。",
+    "method": "拆解考纲与真题考点，设计备考课程体系，针对性训练，模考诊断提分。适用于考试培训，工具为考纲、真题库与课程体系。",
+    "judgment": "区分考点遗漏、课程脱节、训练低效、提分虚假；看备考是否有效提分。考点覆盖、课程系统、训练有效、提分真实，才算通过。",
+    "internTask": "拆解考纲真题考点，设计备考课程体系，针对性训练模考诊断，输出备考课程与提分方案。",
+    "deliverable": "考纲考点拆解、备考课程体系、模考诊断、提分方案。",
+    "metric": "考点覆盖率；模考提分；课程完成率；学员通过率。原始记录为考纲、真题与模考。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-3021.00",
+     "expect": [
+      "teach",
+      "instruct"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-3021.00",
+     "expect": [
+      "test",
+      "curriculum"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-instructional-design",
+   "name": "课程目标大纲与教材开发",
+   "jdKeywords": [
+    "教研",
+    "课程开发",
+    "大纲",
+    "教材",
+    "instructional design",
+    "curriculum development"
+   ],
+   "roles": [
+    {
+     "roleId": "instructional-designer",
+     "direction": "课程目标与大纲设计",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "学习目标、课程大纲、教材与评估、教学策略、培训效果复盘。",
+    "method": "用ADDIE或SAM做课程开发：定学习目标、设计大纲教材、开发评估、试教迭代、复盘效果。适用于教研开发，工具为教学设计模型、教材开发与评估。",
+    "judgment": "区分目标不可测、大纲逻辑乱、教材不当、评估失效；看课程是否有效。目标可测、大纲系统、教材适切、评估有效，才算通过。",
+    "internTask": "用ADDIE定学习目标设计大纲教材，开发评估试教迭代，复盘培训效果，输出课程开发文档。",
+    "deliverable": "学习目标与大纲、教材与评估、教学策略、培训效果复盘。",
+    "metric": "课程数；目标可测率；学员满意度；培训效果达标。原始记录为目标、教材与评估。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-9031.00",
+     "expect": [
+      "instructional",
+      "design"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-9031.00",
+     "expect": [
+      "curriculum",
+      "develop"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-training-delivery",
+   "name": "课程交付与实操辅导",
+   "jdKeywords": [
+    "培训",
+    "交付",
+    "实操",
+    "答疑",
+    "training",
+    "delivery",
+    "coaching"
+   ],
+   "roles": [
+    {
+     "roleId": "training-instructor",
+     "direction": "课程交付与演示",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "培训课程、演示与实操、辅导答疑、学习评估、反馈改进。",
+    "method": "交付培训课程做演示与实操辅导，答疑解决学员问题，学习评估给反馈改进。适用于培训交付，工具为课程材料、实操环境与评估。",
+    "judgment": "区分演示不清、实操指导不足、答疑无效、评估失真；看学员是否掌握。演示清晰、实操到位、答疑有效、评估准确，才算通过。",
+    "internTask": "交付培训课程演示实操辅导，答疑解决学员问题，学习评估给反馈，输出培训交付与评估记录。",
+    "deliverable": "培训课程交付、演示实操、辅导答疑、学习评估与反馈。",
+    "metric": "培训场次；学员掌握率；满意度；实操通过率。原始记录为课程、实操与评估。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-3021.00",
+     "expect": [
+      "train",
+      "instruct"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-3021.00",
+     "expect": [
+      "teach",
+      "demonstrat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-edu-management",
+   "name": "教学运营与师资质量",
+   "jdKeywords": [
+    "教学运营",
+    "师资",
+    "质量",
+    "education management",
+    "faculty",
+    "quality"
+   ],
+   "roles": [
+    {
+     "roleId": "education-management",
+     "direction": "教学运营与排期",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "教学排期、师资管理、教学质量监控、招生就业、学员服务。",
+    "method": "管理教学排期与师资，监控教学质量，做招生就业与学员服务，运营复盘。适用于教育管理，工具为排期系统、师资管理与质量监控。",
+    "judgment": "区分排期冲突、师资不足、质量失控、服务缺失；看运营是否高效。排期协调、师资充足、质量达标、服务到位，才算通过。",
+    "internTask": "管理教学排期师资，监控教学质量，做招生就业学员服务，运营复盘，输出教学运营报告。",
+    "deliverable": "教学排期与师资、质量监控、招生就业、学员服务与运营报告。",
+    "metric": "排期完成率；师资达标率；教学质量；学员满意度。原始记录为排期、师资与质量。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-9032.00",
+     "expect": [
+      "education",
+      "administrat"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-9032.00",
+     "expect": [
+      "manag",
+      "quality"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-sports-coach",
+   "name": "运动训练与技术指导",
+   "jdKeywords": [
+    "教练",
+    "训练",
+    "运动",
+    "技术",
+    "coaching",
+    "training",
+    "technique"
+   ],
+   "roles": [
+    {
+     "roleId": "sports-coach",
+     "direction": "运动训练计划",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "训练计划、动作技术分析、安全指导、学员进度评估、训练记录。",
+    "method": "制定训练计划，分析纠正动作技术，安全指导防损伤，评估学员进度调整训练。适用于运动教练，工具为训练计划、动作分析与评估。",
+    "judgment": "区分训练不当、技术错误、安全隐患、进度误判；看训练是否科学安全。计划科学、技术正确、安全到位、进度真实，才算通过。",
+    "internTask": "制定训练计划分析纠正动作技术，安全指导防损伤，评估学员进度，输出训练计划与进度记录。",
+    "deliverable": "训练计划、动作技术分析、安全指导、学员进度评估。",
+    "metric": "训练课时；技术达标率；损伤事故数应为0；学员进步。原始记录为计划、动作与进度。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/39-9031.00",
+     "expect": [
+      "coach",
+      "fitness"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/39-9031.00",
+     "expect": [
+      "train",
+      "safety"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-counseling",
+   "name": "心理咨询评估与干预",
+   "jdKeywords": [
+    "心理",
+    "咨询",
+    "评估",
+    "干预",
+    "counseling",
+    "psychology",
+    "intervention"
+   ],
+   "roles": [
+    {
+     "roleId": "counseling-psychology",
+     "direction": "心理咨询评估干预",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "来访者评估、咨询方案、干预技术、咨询记录、伦理与保密。",
+    "method": "做心理评估建咨询方案，用干预技术（CBT等）咨询，记录进展，遵守伦理保密与转介。适用于心理咨询，工具为评估量表、咨询技术与记录。",
+    "judgment": "区分评估误判、干预不当、伦理违规、保密泄露；看咨询是否有效合规。评估准确、干预适切、伦理合规、保密到位，才算通过。",
+    "internTask": "做心理评估建咨询方案，用干预技术咨询记录进展，遵守伦理保密转介，输出咨询评估与记录。",
+    "deliverable": "心理评估与咨询方案、干预记录、伦理保密、咨询进展。",
+    "metric": "咨询个案数；评估准确率；改善率；伦理合规率。原始记录为评估、咨询与伦理。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/19-3033.00",
+     "expect": [
+      "counsel",
+      "psycholog"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/19-3033.00",
+     "expect": [
+      "therapy",
+      "assess"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-student-safety",
+   "name": "学生安全与家校沟通",
+   "jdKeywords": [
+    "学生安全",
+    "家校",
+    "沟通",
+    "student safety",
+    "parent",
+    "communication"
+   ],
+   "roles": [
+    {
+     "roleId": "school-teacher",
+     "direction": "学生安全与家校沟通",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "学生安全管理、家校沟通、心理关注、应急处理、沟通记录。",
+    "method": "管理学生在校安全，做家校沟通反馈，关注学生心理，应急处理与记录。适用于学生管理，工具为安全规程、家校平台与应急。",
+    "judgment": "区分安全疏忽、沟通不当、心理忽视、应急滞后；看学生是否安全家校协同。安全到位、沟通有效、心理关注、应急及时，才算通过。",
+    "internTask": "管理学生安全做家校沟通反馈，关注学生心理，应急处理记录，输出学生安全与家校记录。",
+    "deliverable": "学生安全管理、家校沟通、心理关注、应急处理记录。",
+    "metric": "安全事故数应为0；家校沟通覆盖率；心理关注及时率；家长满意度。原始记录为安全、沟通与应急。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2021.00",
+     "expect": [
+      "teach",
+      "student"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2021.00",
+     "expect": [
+      "safety",
+      "parent"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-childcare",
+   "name": "保育安全与家园共育",
+   "jdKeywords": [
+    "保育",
+    "照护",
+    "家园",
+    "childcare",
+    "care",
+    "safety"
+   ],
+   "roles": [
+    {
+     "roleId": "early-years-teacher",
+     "direction": "保育与安全照护",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "保育规程、安全照护、卫生保健、家园共育、个别化支持。",
+    "method": "按保育规程做幼儿生活照护，安全与卫生保健，家园共育个别化支持。适用于保育，工具为保育规程、卫生保健与家园平台。",
+    "judgment": "区分照护疏忽、安全隐患、卫生不达标、家园脱节；看保育是否安全细致。照护到位、安全卫生、家园协同、支持个别化，才算通过。",
+    "internTask": "按规程做幼儿生活照护安全卫生保健，家园共育个别化支持，输出保育与家园记录。",
+    "deliverable": "保育照护记录、安全卫生保健、家园共育、个别化支持。",
+    "metric": "照护幼儿数；安全事故数应为0；卫生合格率；家长满意度。原始记录为保育、卫生与家园。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2011.00",
+     "expect": [
+      "preschool",
+      "childcare"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2011.00",
+     "expect": [
+      "care",
+      "safety"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-exam-diagnose",
+   "name": "模考诊断与提分反馈",
+   "jdKeywords": [
+    "模考",
+    "诊断",
+    "提分",
+    "mock exam",
+    "diagnosis",
+    "feedback"
+   ],
+   "roles": [
+    {
+     "roleId": "exam-prep-teacher",
+     "direction": "模考诊断与提分反馈",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "模考数据、错题诊断、知识薄弱点、提分反馈、学习规划。",
+    "method": "分析模考数据诊断错题与薄弱点，给针对性提分反馈，调整学习规划衔接升学。适用于模考诊断，工具为模考分析、错题本与规划。",
+    "judgment": "区分诊断不准、反馈空泛、规划脱节、提分虚假；看诊断是否精准有效。诊断准确、反馈具体、规划合理、提分真实，才算通过。",
+    "internTask": "分析模考数据诊断错题薄弱点，给提分反馈调整学习规划，输出模考诊断与提分报告。",
+    "deliverable": "模考数据分析、错题诊断、提分反馈、学习规划。",
+    "metric": "诊断学员数；薄弱点定位准确率；提分幅度；规划合理性。原始记录为模考、错题与反馈。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-3021.00",
+     "expect": [
+      "teach",
+      "instruct"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-3021.00",
+     "expect": [
+      "assess",
+      "test"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-behavior-support",
+   "name": "行为支持与无障碍教学",
+   "jdKeywords": [
+    "行为支持",
+    "无障碍",
+    "多专业",
+    "behavior support",
+    "accessibility",
+    "collaboration"
+   ],
+   "roles": [
+    {
+     "roleId": "special-needs-teacher",
+     "direction": "行为支持与无障碍教学",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "行为功能分析、正向行为支持、无障碍教学调整、多专业协作、家庭指导。",
+    "method": "做行为功能分析定正向行为支持，无障碍教学调整，多专业协作与家庭指导。适用于行为支持，工具为行为分析、正向支持与无障碍。",
+    "judgment": "区分行为误判、支持不当、无障碍不足、协作缺失；看行为是否改善。功能分析准确、支持有效、无障碍到位、协作协同，才算通过。",
+    "internTask": "做行为功能分析定正向行为支持，无障碍教学调整，多专业协作家庭指导，输出行为支持记录。",
+    "deliverable": "行为功能分析、正向行为支持、无障碍教学、协作与家庭指导。",
+    "metric": "行为改善率；支持有效率；无障碍覆盖率；家庭满意度。原始记录为行为分析、支持与协作。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2059.01",
+     "expect": [
+      "special education",
+      "behavior"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/25-2059.01",
+     "expect": [
+      "support",
+      "accessib"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  }
+ ]
+}

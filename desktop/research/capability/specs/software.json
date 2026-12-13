@@ -1,0 +1,423 @@
+{
+ "family": "software",
+ "extend": [
+  {"id": "cap-model-offline-eval", "roles": [{"roleId": "test-development-engineer", "direction": "对照与盲测评估设计", "priority": 2}]}
+ ],
+ "capabilities": [
+  {
+   "id": "cap-code-module",
+   "name": "编码实现与模块设计",
+   "jdKeywords": ["编码", "模块", "开发", "代码", "coding", "module", "implementation"],
+   "roles": [
+    {"roleId": "software-developer", "direction": "编码实现与模块设计", "priority": 1},
+    {"roleId": "mobile-developer", "direction": "满足用户需求的软件改进", "priority": 2},
+    {"roleId": "game-developer", "direction": "编码实现", "priority": 2}
+   ],
+   "fields": {
+    "object": "需求规格、模块接口定义、源代码、单元测试、代码评审记录、版本提交历史。",
+    "method": "按需求做模块设计（接口、数据结构、依赖），用语言框架实现并写单元测试，遵循编码规范与版本控制，经代码评审合入；用静态检查与测试覆盖率保证质量。适用于功能开发，工具为IDE、Git、单元测试框架与CI。",
+    "judgment": "区分接口设计缺陷（耦合或职责不清）、逻辑错误、边界遗漏、规范违反；看单元测试是否覆盖正常与边界、评审是否通过。接口职责清晰、单测覆盖关键路径与边界、静态检查无严重问题、评审通过，才算通过。",
+    "internTask": "按需求规格实现功能模块与接口，编写单元测试覆盖正常与边界用例，跑静态检查，提交代码评审并修订，记录版本提交，输出模块与测试说明。",
+    "deliverable": "模块源代码与接口文档、单元测试用例、代码评审记录、静态检查报告。",
+    "metric": "实现模块数；单元测试覆盖率；静态检查严重问题数应为0；评审一次通过率。原始记录为代码、测试输出与评审记录。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["software", "design"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["code", "pipeline"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-code-test-debug",
+   "name": "测试调试与缺陷修复",
+   "jdKeywords": ["调试", "测试", "缺陷", "修复", "debugging", "testing", "bug fix"],
+   "roles": [
+    {"roleId": "software-developer", "direction": "测试调试与质量", "priority": 1},
+    {"roleId": "mobile-developer", "direction": "测试驱动安全代码", "priority": 1}
+   ],
+   "fields": {
+    "object": "缺陷报告、复现步骤、调试日志、断点与堆栈、修复补丁、回归测试用例。",
+    "method": "按复现步骤定位缺陷，用调试器断点、日志与堆栈分析根因，编写最小修复补丁并补回归测试防止复发；用测试驱动先写失败用例再修复。适用于缺陷修复，工具为调试器、日志分析与测试框架。",
+    "judgment": "区分根因与表象（治标不治本）、修复引入新缺陷、回归遗漏；看修复是否针对根因、回归测试是否覆盖原缺陷场景。根因定位准确、修复有回归测试、原缺陷场景通过且无新缺陷，才算通过。",
+    "internTask": "按缺陷报告复现问题，用调试器与日志定位根因，编写修复补丁与回归测试用例，验证原场景通过且无回归，输出缺陷修复记录。",
+    "deliverable": "缺陷根因分析、修复补丁、回归测试用例、缺陷修复与验证记录。",
+    "metric": "修复缺陷数；根因定位准确率；回归测试新增数；修复引入新缺陷数应为0。原始记录为缺陷报告、调试日志与测试输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["software", "test"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["resilien", "failure"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-frontend-a11y",
+   "name": "可访问前端实现",
+   "jdKeywords": ["前端", "可访问", "无障碍", "a11y", "frontend", "accessibility", "WCAG"],
+   "roles": [{"roleId": "frontend-developer", "direction": "可访问前端代码", "priority": 1}],
+   "fields": {
+    "object": "前端页面组件、语义化HTML、ARIA属性、键盘导航、可访问性检测规则（WCAG）、无障碍审计报告。",
+    "method": "用语义化HTML与ARIA属性实现可访问组件，保证键盘可达、焦点管理、对比度与屏幕阅读器兼容，按WCAG标准跑自动检测（axe）加人工键盘与读屏测试。适用于前端无障碍开发，工具为前端框架、axe检测与读屏软件。",
+    "judgment": "区分语义错误（div滥用）、键盘陷阱、对比度不足、读屏不可读；看WCAG各级是否达标。语义正确、键盘全程可达、对比度达标、读屏可理解、axe无严重违规，才算通过。",
+    "internTask": "实现语义化可访问前端组件，配置ARIA与键盘导航，跑axe自动检测并修复违规，做键盘与读屏人工测试，输出无障碍审计报告。",
+    "deliverable": "可访问前端组件、无障碍审计报告、键盘与读屏测试记录、WCAG合规清单。",
+    "metric": "组件数；axe严重违规数应为0；WCAG达标级；键盘可达覆盖率。原始记录为组件代码、axe输出与人工测试。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["web", "design"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["application", "user"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-frontend-reuse",
+   "name": "可复用组件与组件库",
+   "jdKeywords": ["组件", "复用", "组件库", "component", "reusable", "design system"],
+   "roles": [
+    {"roleId": "frontend-developer", "direction": "可复用开放代码", "priority": 1},
+    {"roleId": "mobile-developer", "direction": "可复用代码与组件", "priority": 1}
+   ],
+   "fields": {
+    "object": "可复用组件、组件API与props定义、组件文档与示例、组件单元测试、组件库版本。",
+    "method": "抽象通用组件定义清晰props接口与默认值，写组件文档与可运行示例，配单元测试与视觉回归，按语义化版本发布组件库供多项目复用。适用于组件库建设，工具为组件框架、文档工具与测试框架。",
+    "judgment": "区分接口过度耦合（难复用）、props歧义、文档与实现不一致、版本破坏性变更未标；看组件是否可独立复用、接口是否稳定。接口清晰稳定、文档与实现一致、测试覆盖、破坏性变更有版本标记，才算通过。",
+    "internTask": "抽象可复用组件并定义props接口，编写组件文档与示例，配单元测试与视觉回归，按语义化版本发布，输出组件库与使用文档。",
+    "deliverable": "可复用组件库、组件API文档与示例、组件测试用例、版本发布记录。",
+    "metric": "组件数；组件复用项目数；组件测试覆盖率；破坏性变更未标记数应为0。原始记录为组件代码、文档与测试输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["software", "design"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["code", "build"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-test-automation",
+   "name": "自动化测试套件与CI维护",
+   "jdKeywords": ["自动化测试", "CI", "测试套件", "回归", "automation", "CI/CD", "test suite"],
+   "roles": [
+    {"roleId": "test-development-engineer", "direction": "自动化测试套件与CI/CD维护", "priority": 1},
+    {"roleId": "test-manager", "direction": "测试管理", "priority": 1}
+   ],
+   "fields": {
+    "object": "自动化测试脚本（单元、接口、UI）、测试套件、CI流水线配置、测试报告、失败用例与flaky记录。",
+    "method": "按测试金字塔分层建自动化套件（单元为主、接口次之、UI少量），集成CI流水线每次提交触发，管理测试数据与环境，识别并隔离flaky用例；用通过率与覆盖率度量。适用于持续测试，工具为测试框架、CI平台与测试报告。",
+    "judgment": "区分真实缺陷与flaky（环境或时序导致偶发失败）、测试覆盖盲区、套件维护腐化；看失败是否可复现归因、覆盖是否达关键路径。失败用例可归因（缺陷或flaky）、关键路径覆盖、flaky隔离、套件稳定运行，才算通过。",
+    "internTask": "编写分层自动化测试脚本，集成CI流水线配置触发，管理测试数据，跑套件分析失败用例并归因，隔离flaky用例，输出测试报告与覆盖率。",
+    "deliverable": "自动化测试套件、CI流水线配置、测试报告、flaky用例台账与覆盖率分析。",
+    "metric": "自动化用例数；套件通过率；关键路径覆盖率；flaky用例占比。原始记录为测试脚本、CI运行日志与报告。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["test", "software"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["pipeline", "test"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-defect-triage",
+   "name": "缺陷复现与错误分类",
+   "jdKeywords": ["缺陷", "复现", "分类", "bug", "defect", "triage", "reproduce"],
+   "roles": [
+    {"roleId": "test-development-engineer", "direction": "缺陷复现与错误分类", "priority": 1},
+    {"roleId": "test-manager", "direction": "测试管理", "priority": 1}
+   ],
+   "fields": {
+    "object": "缺陷报告、复现步骤与环境、缺陷分级（致命、严重、一般、轻微）、缺陷分类台账、缺陷趋势分析。",
+    "method": "按标准模板记录缺陷（环境、步骤、预期、实际），稳定复现并最小化复现路径，按严重度与优先级分级，按模块与根因分类，做缺陷趋势与收敛分析。适用于缺陷管理，工具为缺陷跟踪平台与复现环境。",
+    "judgment": "区分偶发与必现、严重度误判、重复缺陷、根因分类错；看复现是否稳定、分级是否有依据。复现步骤稳定、分级有依据、重复缺陷合并、根因分类准确，才算通过。",
+    "internTask": "按模板记录缺陷并稳定复现，最小化复现路径，按严重度优先级分级，归类模块与根因，合并重复缺陷，做缺陷趋势分析，输出缺陷分类台账。",
+    "deliverable": "缺陷报告与复现步骤、缺陷分级分类台账、缺陷趋势分析报告。",
+    "metric": "缺陷数；稳定复现率；分级准确率；重复缺陷合并数；缺陷收敛趋势。原始记录为缺陷报告、复现环境与跟踪平台。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["test", "software"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["failure", "detect"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-cicd-release",
+   "name": "部署流水线与灰度发布",
+   "jdKeywords": ["部署", "流水线", "灰度", "发布", "deployment", "pipeline", "canary"],
+   "roles": [
+    {"roleId": "devops-engineer", "direction": "部署流水线与灰度发布", "priority": 1},
+    {"roleId": "cloud-engineer", "direction": "部署与发布", "priority": 2}
+   ],
+   "fields": {
+    "object": "CI/CD流水线配置、构建产物、部署脚本、灰度放量规则、回滚方案、发布记录与监控。",
+    "method": "建构建-测试-部署流水线，用灰度或金丝雀发布按比例放量并监控关键指标，设自动回滚阈值，蓝绿部署保证可回退；用发布成功率与回滚率度量。适用于持续交付，工具为CI/CD平台、容器编排与监控。",
+    "judgment": "区分构建失败、部署配置错、灰度指标恶化、回滚不及时；看灰度指标是否达放量阈值、回滚是否可执行。流水线稳定、灰度指标达标才放量、回滚验证可用、发布可追溯，才算通过。",
+    "internTask": "配置CI/CD流水线与部署脚本，设置灰度放量规则与监控指标，定义自动回滚阈值并演练回滚，记录发布过程，输出发布与回滚验证报告。",
+    "deliverable": "CI/CD流水线配置、灰度放量与回滚方案、发布记录、回滚演练报告。",
+    "metric": "发布次数；发布成功率；回滚率；灰度指标达标率；平均部署耗时。原始记录为流水线日志、部署记录与监控。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["software", "system"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["pipeline", "deploy"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-incident-review",
+   "name": "故障响应与无责复盘",
+   "jdKeywords": ["故障", "响应", "复盘", "on-call", "incident", "postmortem", "blameless"],
+   "roles": [
+    {"roleId": "devops-engineer", "direction": "故障响应与无责复盘", "priority": 1},
+    {"roleId": "systems-administrator", "direction": "生产服务支持管理", "priority": 1}
+   ],
+   "fields": {
+    "object": "告警事件、故障时间线、应急预案与runbook、故障复盘报告（无责）、改进项跟踪台账。",
+    "method": "按on-call流程响应告警，依runbook定位与止血，记录故障时间线，做无责复盘（blameless postmortem）找系统与流程根因而非追责个人，定改进项并跟踪闭环；用MTTR度量。适用于故障管理，工具为告警平台、runbook与复盘模板。",
+    "judgment": "区分根因与触发因素、止血与根治、改进项是否闭环；看复盘是否聚焦系统改进、MTTR是否下降。时间线完整、根因定位准确、改进项可执行且闭环、无责文化落实，才算通过。",
+    "internTask": "按runbook响应告警并止血，记录故障时间线，参与无责复盘梳理根因，制定改进项并跟踪闭环，统计MTTR，输出故障复盘报告。",
+    "deliverable": "故障时间线、无责复盘报告、改进项跟踪台账、runbook更新记录。",
+    "metric": "故障数；平均恢复时间MTTR；改进项闭环率；重复故障数。原始记录为告警、故障时间线与复盘报告。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["system", "support"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["resilien", "failure"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-observability",
+   "name": "服务可观测性与指标",
+   "jdKeywords": ["可观测", "监控", "指标", "日志", "observability", "monitoring", "metrics", "tracing"],
+   "roles": [
+    {"roleId": "devops-engineer", "direction": "服务可观测性与指标", "priority": 1},
+    {"roleId": "cloud-engineer", "direction": "可观测性", "priority": 1}
+   ],
+   "fields": {
+    "object": "服务指标（RED/USE）、日志、分布式链路追踪、告警规则、监控看板、SLO与错误预算。",
+    "method": "建可观测三支柱：指标（请求率、错误率、时延）、结构化日志、链路追踪；定义SLO与错误预算，配告警规则与看板，用黄金信号定位瓶颈。适用于服务监控，工具为监控平台、日志系统与追踪工具。",
+    "judgment": "区分告警噪声（阈值不当）、监控盲区（关键路径无指标）、SLO不合理；看告警是否可行动、关键路径是否覆盖。黄金信号覆盖、告警可行动且噪声低、SLO合理、链路可追溯，才算通过。",
+    "internTask": "配置服务黄金信号指标与结构化日志，接入链路追踪，定义SLO与告警规则，建监控看板，分析告警噪声并优化阈值，输出可观测性配置报告。",
+    "deliverable": "可观测性配置（指标、日志、追踪）、SLO与告警规则、监控看板、告警优化记录。",
+    "metric": "监控覆盖服务数；告警准确率；SLO达标率；告警噪声率；关键路径覆盖率。原始记录为指标、日志、追踪与告警配置。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["system", "software"], "supports": ["object", "internTask"]},
+    {"src": "doc2", "expect": ["monitor", "metric"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-infra-maintain",
+   "name": "基础设施维护与变更",
+   "jdKeywords": ["基础设施", "维护", "变更", "服务器", "infrastructure", "maintenance", "change"],
+   "roles": [
+    {"roleId": "systems-administrator", "direction": "核心基础设施维护", "priority": 1},
+    {"roleId": "cloud-engineer", "direction": "基础设施维护", "priority": 2}
+   ],
+   "fields": {
+    "object": "服务器与云资源、配置基线、变更申请与审批、补丁与备份记录、基础设施可靠性指标。",
+    "method": "按配置基线维护服务器与云资源，用变更管理流程（申请、审批、实施、验证、回退）控制变更，定期补丁与备份并验证恢复，用可用性指标度量可靠性。适用于基础设施运维，工具为配置管理、变更平台与备份工具。",
+    "judgment": "区分配置漂移（偏离基线）、变更未审批、备份不可恢复、补丁引入故障；看变更是否受控、备份是否可恢复。配置符合基线、变更经审批且可回退、备份恢复验证通过、可用性达标，才算通过。",
+    "internTask": "核对基础设施配置基线并纠偏，按流程提交与实施变更并验证，执行补丁与备份并演练恢复，监控可用性指标，输出基础设施维护与变更记录。",
+    "deliverable": "配置基线核对记录、变更审批与实施记录、备份恢复验证报告、可用性监控报告。",
+    "metric": "维护资源数；配置漂移项数；变更成功率；备份恢复成功率应为100%；可用性达标率。原始记录为配置基线、变更平台与备份日志。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["system", "network"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["resilien", "availability"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-network-design",
+   "name": "网络设计与云网络架构",
+   "jdKeywords": ["网络", "架构", "路由", "云网络", "network", "routing", "VPC", "topology"],
+   "roles": [
+    {"roleId": "network-engineer", "direction": "网络设计与规格", "priority": 1},
+    {"roleId": "cloud-engineer", "direction": "云网络架构", "priority": 1}
+   ],
+   "fields": {
+    "object": "网络拓扑图、IP与子网规划、路由与交换配置、云网络（VPC、子网、安全组）、网络规格文档。",
+    "method": "按需求设计网络拓扑与IP子网规划，配置路由交换与云网络（VPC peering、安全组、负载均衡），写网络规格与配置文档，用连通性与冗余测试验证。适用于网络架构设计，工具为网络仿真、云控制台与配置工具。",
+    "judgment": "区分子网冲突、路由环路、安全组过宽、单点故障；看连通性是否正确、冗余是否生效。IP规划无冲突、路由无环路、安全组最小权限、冗余切换验证通过，才算通过。",
+    "internTask": "设计网络拓扑与IP子网规划，配置路由交换与云网络安全组，写网络规格文档，跑连通性与冗余切换测试，输出网络设计与测试报告。",
+    "deliverable": "网络拓扑与IP规划、路由与云网络配置、网络规格文档、连通性与冗余测试报告。",
+    "metric": "网段数；连通性测试通过率；冗余切换成功率；安全组违规数应为0。原始记录为拓扑图、配置与测试输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["network", "design"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["network", "resilien"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-network-security",
+   "name": "网络可靠性与安全",
+   "jdKeywords": ["网络安全", "防火墙", "可靠性", "firewall", "network security", "reliability"],
+   "roles": [{"roleId": "network-engineer", "direction": "网络可靠性与安全", "priority": 1}],
+   "fields": {
+    "object": "防火墙与ACL策略、网络访问控制、流量监控、安全基线、网络可靠性与安全测试报告。",
+    "method": "按最小权限配置防火墙与ACL，做网络分段与访问控制，监控异常流量，按安全基线核查，用渗透与故障注入测试验证可靠性与安全。适用于网络安全运维，工具为防火墙、流量分析与安全扫描。",
+    "judgment": "区分策略过宽（暴露面大）、分段缺失、异常流量未告警、冗余不足；看访问控制是否最小权限、异常是否可检测。策略最小权限、分段合理、异常流量可告警、故障注入下冗余生效，才算通过。",
+    "internTask": "按最小权限配置防火墙与ACL，做网络分段，配置异常流量监控告警，按安全基线核查并整改，跑故障注入测试验证冗余，输出网络安全测试报告。",
+    "deliverable": "防火墙与ACL策略、网络分段方案、安全基线核查报告、故障注入与可靠性测试报告。",
+    "metric": "策略条目数；过宽策略数应为0；异常流量告警率；故障注入冗余成功率。原始记录为策略配置、流量监控与测试输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["network", "security"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["security", "resilien"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-embedded-firmware",
+   "name": "嵌入式固件开发与调试",
+   "jdKeywords": ["嵌入式", "固件", "单片机", "firmware", "embedded", "MCU", "RTOS"],
+   "roles": [{"roleId": "embedded-systems-engineer", "direction": "嵌入式固件开发", "priority": 1}],
+   "fields": {
+    "object": "嵌入式硬件平台、固件源码、外设驱动、RTOS任务、调试接口（JTAG/SWD）、固件测试记录。",
+    "method": "按硬件手册开发外设驱动与固件逻辑，用RTOS管理任务与中断，通过JTAG/SWD调试与逻辑分析仪验证时序，做功耗与稳定性测试。适用于嵌入式开发，工具为IDE、调试器、逻辑分析仪与RTOS。",
+    "judgment": "区分时序错误（中断或外设时序不符）、内存泄漏、死锁、功耗超标；看时序是否符合手册、长期运行是否稳定。时序符合硬件手册、无内存泄漏与死锁、功耗达标、长期稳定运行，才算通过。",
+    "internTask": "按硬件手册开发外设驱动与固件，配置RTOS任务与中断，用调试器与逻辑分析仪验证时序，做功耗与长时间稳定性测试，输出固件测试报告。",
+    "deliverable": "固件源码与驱动、时序验证记录、功耗与稳定性测试报告、调试记录。",
+    "metric": "驱动模块数；时序违规数应为0；功耗实测值；长时间运行故障数。原始记录为固件代码、逻辑分析仪输出与测试日志。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["software", "hardware"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["system", "failure"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-tech-support",
+   "name": "售后与现场技术支持",
+   "jdKeywords": ["技术支持", "售后", "工单", "现场", "technical support", "service desk", "ticket"],
+   "roles": [{"roleId": "technical-support-engineer", "direction": "售后现场技术支持", "priority": 1}],
+   "fields": {
+    "object": "客户工单、故障诊断记录、知识库解决方案、SLA响应时效、客户满意度与升级记录。",
+    "method": "按工单流程分级响应，用知识库与诊断脚本定位客户问题，远程或现场解决，超能力升级二线，记录解决方案沉淀知识库；用首解率与SLA达标率度量。适用于技术支持，工具为工单系统、知识库与远程工具。",
+    "judgment": "区分配置问题与产品缺陷、误操作与真实故障、升级时机；看诊断是否准确、SLA是否达标。诊断准确、解决方案可复现、SLA达标、升级及时、知识库沉淀，才算通过。",
+    "internTask": "按工单分级响应客户问题，用知识库与诊断脚本定位并解决，记录解决方案，超时及时升级，沉淀知识库，统计首解率与SLA，输出技术支持报告。",
+    "deliverable": "工单处理记录、故障诊断与解决方案、知识库条目、SLA与满意度报告。",
+    "metric": "工单数；首次解决率；SLA响应达标率；升级率；客户满意度。原始记录为工单系统、诊断记录与知识库。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["support", "customer"], "supports": ["object", "internTask"]},
+    {"src": "prospects", "expect": ["support", "technical"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-solution-arch",
+   "name": "解决方案与售前架构",
+   "jdKeywords": ["解决方案", "售前", "架构", "solution", "presales", "architecture"],
+   "roles": [
+    {"roleId": "solutions-architect", "direction": "解决方案售前架构", "priority": 1},
+    {"roleId": "erp-consultant", "direction": "解决方案架构", "priority": 2}
+   ],
+   "fields": {
+    "object": "客户需求、解决方案架构文档、技术选型对照、POC验证、方案报价与交付边界。",
+    "method": "拆解客户需求做技术选型与架构设计，权衡性能、成本、可扩展性，用POC验证关键技术风险，输出方案架构与交付边界，支撑售前报价。适用于解决方案设计，工具为架构建模、POC环境与选型矩阵。",
+    "judgment": "区分需求理解偏差、选型不当（过度或不足）、架构风险未验证、交付边界不清；看POC是否覆盖关键风险。需求对齐、选型有对照依据、关键风险POC验证、交付边界清晰，才算通过。",
+    "internTask": "梳理客户需求并做技术选型对照，设计方案架构，搭POC验证关键技术风险，明确交付边界，输出解决方案架构文档与POC报告。",
+    "deliverable": "解决方案架构文档、技术选型对照表、POC验证报告、交付边界说明。",
+    "metric": "方案数；选型对照项数；POC关键风险覆盖率；需求对齐确认率。原始记录为需求、选型矩阵与POC输出。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["design", "system"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["architecture", "resilien"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-it-service",
+   "name": "IT服务与团队管理",
+   "jdKeywords": ["IT管理", "服务管理", "ITIL", "IT service", "management", "SLA"],
+   "roles": [{"roleId": "it-management", "direction": "IT服务管理", "priority": 1}],
+   "fields": {
+    "object": "IT服务目录、SLA协议、服务请求与事件流程、团队绩效指标、服务改进计划。",
+    "method": "按ITIL建服务目录与事件、问题、变更流程，定义SLA并监控达成，管理团队绩效与容量，做服务回顾与持续改进；用服务可用性与满意度度量。适用于IT服务管理，工具为ITSM平台、SLA看板与绩效模板。",
+    "judgment": "区分事件与问题（治标与根治）、SLA不可达、流程执行偏差；看服务是否达标、改进是否闭环。SLA达标、事件问题流程受控、团队绩效可衡量、改进项闭环，才算通过。",
+    "internTask": "维护IT服务目录与SLA，监控事件与变更流程执行，统计服务可用性与团队绩效，组织服务回顾并跟踪改进项，输出IT服务管理报告。",
+    "deliverable": "IT服务目录与SLA、流程执行记录、团队绩效报告、服务改进计划与跟踪。",
+    "metric": "服务数；SLA达标率；事件平均解决时间；改进项闭环率；服务满意度。原始记录为ITSM平台、SLA监控与绩效数据。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["manage", "information"], "supports": ["object", "internTask"]},
+    {"src": "prospects", "expect": ["manage", "service"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-req-elicitation",
+   "name": "需求获取规格与验收判准",
+   "jdKeywords": ["需求", "规格", "验收", "建模", "requirements", "elicitation", "specification"],
+   "roles": [
+    {"roleId": "systems-analyst", "direction": "需求 elicitation 与规格编写", "priority": 1},
+    {"roleId": "requirements-engineer", "direction": "需求 elicitation 与建模", "priority": 1}
+   ],
+   "fields": {
+    "object": "干系人访谈记录、需求规格说明书（SRS）、流程模型（UML/BPMN）、验收标准、需求变更与追溯矩阵。",
+    "method": "用访谈、工作坊获取干系人需求，编写SRS明确功能与非功能需求，用UML/BPMN建流程模型，定义可测试验收标准，建需求追溯矩阵管理变更。适用于需求工程，工具为建模工具、需求管理平台与追溯矩阵。",
+    "judgment": "区分需求歧义（不可测试）、遗漏（边界场景）、冲突（干系人矛盾）、变更失控；看需求是否可验收、追溯是否完整。需求无歧义可测试、流程模型一致、验收标准可执行、变更可追溯，才算通过。",
+    "internTask": "访谈干系人获取需求并编写SRS，用UML/BPMN建流程模型，定义可测试验收标准，建需求追溯矩阵，分析变更影响，输出需求规格与验收文档。",
+    "deliverable": "需求规格说明书、流程模型、验收标准、需求追溯矩阵与变更影响分析。",
+    "metric": "需求条目数；可测试需求率；需求追溯覆盖率；歧义需求数应为0；变更影响分析数。原始记录为访谈、SRS与追溯矩阵。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["system", "analy"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["requirement", "design"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-erp-impl",
+   "name": "ERP实施与应用配置",
+   "jdKeywords": ["ERP", "实施", "配置", "业务流程", "ERP", "implementation", "configuration"],
+   "roles": [{"roleId": "erp-consultant", "direction": "ERP实施应用", "priority": 1}],
+   "fields": {
+    "object": "企业业务流程、ERP模块配置（财务、供应链、生产）、蓝图文档、主数据、上线切换与培训记录。",
+    "method": "调研业务流程做ERP蓝图设计，按蓝图配置模块与主数据，做单元测试与集成测试，组织用户培训与上线切换（并行或直切），用上线问题数度量。适用于ERP实施，工具为ERP系统、配置工具与蓝图模板。",
+    "judgment": "区分流程与系统不匹配、配置错误、主数据脏、切换风险；看蓝图是否覆盖业务、测试是否通过。蓝图对齐业务、配置经测试、主数据清洗、切换方案可回退、培训到位，才算通过。",
+    "internTask": "调研业务流程协助编写蓝图，按蓝图配置ERP模块与主数据，跑单元与集成测试，整理用户培训材料，记录上线问题，输出实施配置与测试报告。",
+    "deliverable": "ERP蓝图文档、模块配置记录、主数据清洗记录、集成测试与上线问题报告。",
+    "metric": "配置模块数；集成测试通过率；主数据清洗率；上线问题数；培训覆盖人数。原始记录为蓝图、配置、测试与上线日志。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["business", "analy"], "supports": ["object", "internTask"]},
+    {"src": "prospects", "expect": ["consult", "business"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-tech-doc",
+   "name": "技术文档写作",
+   "jdKeywords": ["技术文档", "写作", "API文档", "technical writing", "documentation", "API docs"],
+   "roles": [{"roleId": "technical-writer", "direction": "技术文档写作", "priority": 1}],
+   "fields": {
+    "object": "产品与技术资料、API文档、用户指南、教程与示例、文档评审与可用性测试记录。",
+    "method": "按受众（开发者或终端用户）组织文档结构，写准确的概念、任务与参考文档，配可运行示例，做文档评审与可用性测试（用户能否按文档完成任务），用文档工具发布。适用于技术写作，工具为文档平台、示例代码与可用性测试。",
+    "judgment": "区分技术错误（与实现不符）、结构混乱、示例不可运行、受众错配；看文档是否准确可操作。内容与实现一致、示例可运行、结构清晰、可用性测试任务完成，才算通过。",
+    "internTask": "调研产品与受众编写技术文档与API参考，配可运行示例，组织文档评审，做可用性测试验证用户可完成任务，修订并发布，输出文档与测试报告。",
+    "deliverable": "技术文档与API参考、可运行示例、文档评审记录、可用性测试报告。",
+    "metric": "文档页数；示例可运行率；可用性测试任务完成率；技术错误数应为0。原始记录为文档、示例代码与可用性测试。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["writ", "technical"], "supports": ["object", "internTask"]},
+    {"src": "prospects", "expect": ["writ", "technical"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-game-server",
+   "name": "游戏服务端联调与性能",
+   "jdKeywords": ["游戏", "服务端", "性能", "profiling", "game server", "performance"],
+   "roles": [{"roleId": "game-developer", "direction": "服务端联调与性能 profiling", "priority": 1}],
+   "fields": {
+    "object": "游戏服务端逻辑、网络协议、性能profiling数据、压测报告、联调缺陷与优化记录。",
+    "method": "实现游戏服务端逻辑与网络协议，用profiling工具定位CPU与内存热点，做并发压测验证承载，前后端联调修复协议与状态同步问题。适用于游戏服务端开发，工具为服务端框架、profiler与压测工具。",
+    "judgment": "区分性能瓶颈（CPU或IO）、状态同步错误、并发竞争、内存泄漏；看压测是否达承载目标、同步是否一致。性能热点优化达标、压测承载达标、状态同步一致、无并发竞争与泄漏，才算通过。",
+    "internTask": "实现服务端逻辑与协议，用profiler定位性能热点并优化，做并发压测，前后端联调修复同步问题，输出性能profiling与压测报告。",
+    "deliverable": "服务端逻辑与协议、性能profiling报告、并发压测报告、联调缺陷记录。",
+    "metric": "接口数；压测并发承载；帧率或时延达标率；性能热点优化数；同步缺陷数。原始记录为代码、profiler输出与压测日志。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["software", "design"], "supports": ["object", "internTask"]},
+    {"src": "doc2", "expect": ["monitor", "performance"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-cloud-cost",
+   "name": "算力调度与资源开销优化",
+   "jdKeywords": ["算力", "调度", "资源", "成本", "cloud", "cost", "resource", "scheduling"],
+   "roles": [{"roleId": "cloud-engineer", "direction": "算力调度与资源开销优化", "priority": 1}],
+   "fields": {
+    "object": "云资源清单、算力调度策略、资源利用率指标、成本账单、弹性伸缩配置、优化报告。",
+    "method": "盘点云资源与利用率，用弹性伸缩与调度策略匹配负载，识别闲置与超配资源，用预留实例或spot降成本，按标签分摊成本；用利用率与单位成本度量。适用于云成本优化，工具为云控制台、成本分析与调度平台。",
+    "judgment": "区分闲置资源、超配（利用率低）、调度不当（峰谷错配）、成本归属不清；看优化是否影响SLA。利用率提升、闲置清理、成本下降且SLA不降、成本可按标签归属，才算通过。",
+    "internTask": "盘点云资源利用率，识别闲置与超配，配置弹性伸缩与调度策略，分析成本账单并按标签分摊，验证优化不影响SLA，输出资源开销优化报告。",
+    "deliverable": "云资源与利用率清单、弹性伸缩与调度配置、成本分摊报告、资源优化报告。",
+    "metric": "资源数；平均利用率提升；闲置资源清理数；成本下降率；SLA达标率。原始记录为资源清单、利用率监控与成本账单。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["system", "network"], "supports": ["object", "internTask"]},
+    {"src": "doc2", "expect": ["monitor", "resource"], "supports": ["method", "judgment"]}
+   ]
+  }
+ ]
+}

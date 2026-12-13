@@ -1,0 +1,281 @@
+{
+ "family": "sales",
+ "extend": [
+  {"id": "cap-customer-service", "roles": [{"roleId": "sales-support", "direction": "售前咨询与工单流转", "priority": 2}]}
+ ],
+ "capabilities": [
+  {
+   "id": "cap-lead-qualify",
+   "name": "线索开发与资格判定",
+   "jdKeywords": ["线索", "开发", "资格", "销售", "lead", "prospecting", "qualification"],
+   "roles": [{"roleId": "sales-representative", "direction": "线索开发与资格判定", "priority": 1}],
+   "fields": {
+    "object": "线索来源、客户画像、资格判定标准（BANT/MEDDIC）、线索分级、转化漏斗。",
+    "method": "多渠道开发线索，按BANT或MEDDIC做资格判定（预算、决策权、需求、时间），分级线索 prioritise 跟进，追踪转化漏斗。适用于销售线索管理，工具为CRM、资格判定模板与漏斗。",
+    "judgment": "区分无效线索、资格误判、分级不当、跟进滞后；看线索是否高质量转化。资格判定准确、分级合理、跟进及时、转化率达标，才算通过。",
+    "internTask": "多渠道开发线索，按BANT做资格判定分级，录入CRM跟进，追踪转化漏斗，输出线索开发与转化报告。",
+    "deliverable": "线索库与分级、资格判定记录、CRM跟进、转化漏斗报告。",
+    "metric": "线索数；资格合格率；线索转化率；跟进及时率。原始记录为线索、CRM与漏斗。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "customer"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["prospect", "negotiat"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-demo-negotiate",
+   "name": "产品演示与报价谈判",
+   "jdKeywords": ["演示", "报价", "谈判", "方案", "demo", "proposal", "negotiation"],
+   "roles": [
+    {"roleId": "sales-representative", "direction": "产品演示与报价谈判", "priority": 1},
+    {"roleId": "consultative-sales", "direction": "需求诊断与方案匹配", "priority": 1}
+   ],
+   "fields": {
+    "object": "客户需求诊断、产品演示方案、报价单、谈判策略、成交条款。",
+    "method": "诊断客户需求匹配方案，做针对性产品演示，编报价单，用谈判策略（价值锚定、让步）达成成交条款。适用于销售演示谈判，工具为演示环境、报价模板与谈判策略。",
+    "judgment": "区分需求误判、演示脱节、报价失误、谈判让步过度；看方案是否匹配且盈利。需求诊断准确、演示匹配、报价合理、谈判守住底线，才算通过。",
+    "internTask": "诊断客户需求匹配方案做演示，编报价单，协助谈判达成条款，输出演示报价与谈判记录。",
+    "deliverable": "需求诊断与演示方案、报价单、谈判记录、成交条款。",
+    "metric": "演示数；报价准确率；成交率；毛利率。原始记录为需求、报价与谈判。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "customer"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["negotiat", "present"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-sales-target",
+   "name": "目标分解与销售预测",
+   "jdKeywords": ["目标", "预测", "pipeline", "sales target", "forecast", "quota"],
+   "roles": [{"roleId": "sales-management", "direction": "目标分解与_pipeline_预测", "priority": 1}],
+   "fields": {
+    "object": "销售目标、目标分解（区域、产品、人员）、pipeline、销售预测模型、达成分析。",
+    "method": "分解销售目标到区域产品人员，管理pipeline各阶段，用加权或历史模型做销售预测，分析达成偏差。适用于销售管理，工具为CRM pipeline、预测模型与目标看板。",
+    "judgment": "区分目标分解不合理、pipeline虚高、预测偏差、达成归因错；看预测是否可靠目标可达。分解合理、pipeline真实、预测准确、达成可归因，才算通过。",
+    "internTask": "分解销售目标管理pipeline，用模型做销售预测，分析达成偏差归因，输出目标分解与预测报告。",
+    "deliverable": "目标分解、pipeline管理、销售预测、达成偏差分析。",
+    "metric": "目标达成率；预测准确率；pipeline健康度；偏差归因覆盖率。原始记录为目标、pipeline与预测。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "manag"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["forecast", "analy"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-key-account",
+   "name": "大客户分层与账户计划",
+   "jdKeywords": ["大客户", "账户", "分层", "key account", "account plan", "strategic"],
+   "roles": [{"roleId": "key-account-sales", "direction": "客户分层与账户计划", "priority": 1}],
+   "fields": {
+    "object": "客户分层（战略、重点、普通）、账户计划、客户决策链、关系地图、账户增长。",
+    "method": "按价值与潜力分层客户，制定账户计划（目标、策略、行动），梳理决策链与关系地图，驱动账户增长。适用于大客户管理，工具为CRM、账户计划模板与关系地图。",
+    "judgment": "区分分层不当、账户计划空泛、决策链遗漏、关系薄弱；看账户是否深耕增长。分层合理、计划可执行、决策链清晰、关系稳固，才算通过。",
+    "internTask": "按价值潜力分层客户，制定账户计划梳理决策链关系地图，跟进行动驱动增长，输出大客户账户计划。",
+    "deliverable": "客户分层、账户计划、决策链与关系地图、账户增长记录。",
+    "metric": "大客户数；账户计划覆盖率；账户增长率；决策链覆盖率。原始记录为分层、账户计划与CRM。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "customer"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["relationship", "plan"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-renew-churn",
+   "name": "续约增购与流失预警",
+   "jdKeywords": ["续约", "增购", "流失", "renewal", "upsell", "churn"],
+   "roles": [{"roleId": "key-account-sales", "direction": "续约/增购与流失预警", "priority": 1}],
+   "fields": {
+    "object": "续约到期台账、增购机会、流失预警信号、客户健康度、挽留方案。",
+    "method": "监控续约到期与增购机会，建客户健康度与流失预警模型，定挽留与增购方案，跟踪续约率。适用于客户成功，工具为CRM、健康度模型与预警。",
+    "judgment": "区分流失误报、增购时机不当、挽留无效、健康度失真；看续约是否提升流失受控。预警准确、增购适时、挽留有效、续约率提升，才算通过。",
+    "internTask": "监控续约到期与增购机会，建客户健康度流失预警，定挽留增购方案，跟踪续约率，输出续约与流失报告。",
+    "deliverable": "续约台账、增购机会、流失预警与挽留方案、续约率报告。",
+    "metric": "续约率；增购率；流失预警准确率；挽留成功率。原始记录为续约、健康度与预警。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "customer"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["relationship", "analy"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-channel-partner",
+   "name": "渠道伙伴招募与赋能",
+   "jdKeywords": ["渠道", "伙伴", "招募", "channel", "partner", "enablement"],
+   "roles": [{"roleId": "channel-sales", "direction": "伙伴招募与分级管理", "priority": 1}],
+   "fields": {
+    "object": "渠道伙伴库、招募与分级、联合方案、伙伴赋能培训、渠道业绩。",
+    "method": "招募渠道伙伴并分级管理，做联合方案与报价支持，赋能培训伙伴，监控渠道业绩与冲突。适用于渠道管理，工具为伙伴库、分级标准与赋能体系。",
+    "judgment": "区分伙伴资质风险、分级不当、赋能不足、渠道冲突；看渠道是否健康增长。伙伴资质合格、分级合理、赋能到位、冲突受控，才算通过。",
+    "internTask": "招募渠道伙伴分级管理，做联合方案报价支持，赋能培训伙伴，监控渠道业绩冲突，输出渠道管理报告。",
+    "deliverable": "渠道伙伴库与分级、联合方案、伙伴赋能、渠道业绩与冲突记录。",
+    "metric": "伙伴数；伙伴活跃率；渠道业绩增长；冲突解决率。原始记录为伙伴库、分级与业绩。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "channel"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["relationship", "negotiat"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-sales-support",
+   "name": "销售支持与订单核对",
+   "jdKeywords": ["销售支持", "订单", "合同", "报表", "sales support", "order", "contract"],
+   "roles": [{"roleId": "sales-support", "direction": "订单/合同与数据录入核对", "priority": 1}],
+   "fields": {
+    "object": "订单与合同、数据录入核对、售前咨询工单、销售报表、口径维护。",
+    "method": "录入核对订单合同数据，流转售前咨询工单，维护销售报表与口径，支持销售团队。适用于销售支持，工具为CRM/ERP、工单系统与报表。",
+    "judgment": "区分录入错误、合同要素缺漏、工单超时、报表口径错；看支持是否准确及时。录入准确、合同完整、工单及时、报表口径一致，才算通过。",
+    "internTask": "录入核对订单合同数据，流转售前咨询工单，维护销售报表口径，支持销售团队，输出销售支持与核对记录。",
+    "deliverable": "订单合同核对、售前工单记录、销售报表、口径维护记录。",
+    "metric": "订单录入数；录入准确率；工单响应时效；报表口径一致率。原始记录为订单、工单与报表。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["customer", "sales"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["record", "order"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-pharma-sales",
+   "name": "医药学术推广与合规拜访",
+   "jdKeywords": ["医药", "学术推广", "合规", "拜访", "pharma", "academic", "compliance"],
+   "roles": [{"roleId": "pharma-medical-sales", "direction": "学术推广与合规拜访", "priority": 1}],
+   "fields": {
+    "object": "产品学术资料、合规拜访记录、渠道药店覆盖、器械招投标入院、推广效果。",
+    "method": "做学术推广与合规拜访（备案、留痕），覆盖渠道药店陈列，器械招投标与入院流程，遵守医药合规（反商业贿赂）。适用于医药销售，工具为学术资料、合规拜访系统与招投标。",
+    "judgment": "区分合规风险（带金销售）、拜访不实、覆盖不足、招投标失误；看推广是否合规有效。拜访合规留痕、学术真实、覆盖达标、招投标合规，才算通过。",
+    "internTask": "做学术推广合规拜访并留痕，覆盖渠道药店陈列，协助器械招投标入院，遵守医药合规，输出推广与合规记录。",
+    "deliverable": "学术推广资料、合规拜访记录、渠道覆盖、招投标入院记录。",
+    "metric": "拜访数；合规留痕率；渠道覆盖率；招投标合规率。原始记录为拜访、覆盖与招投标。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "technical"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["health", "compliance"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-property-sales",
+   "name": "房产销售与交易合规",
+   "jdKeywords": ["房产", "房源", "带看", "按揭", "property", "real estate sales", "mortgage"],
+   "roles": [{"roleId": "property-sales", "direction": "房源/客源匹配与带看", "priority": 1}],
+   "fields": {
+    "object": "房源客源库、匹配带看、估价、交易合规核对、按揭过户流程。",
+    "method": "匹配房源客源组织带看，做房产估价，核对交易合规（产权、限购），协同按揭过户流程。适用于房产销售，工具为房源系统、估价模型与交易流程。",
+    "judgment": "区分匹配不当、估价偏差、产权风险、合规缺口；看交易是否合规顺畅。匹配精准、估价合理、产权清晰、交易合规，才算通过。",
+    "internTask": "匹配房源客源组织带看，做房产估价，核对产权交易合规，协同按揭过户，输出房产销售与交易记录。",
+    "deliverable": "房源客源匹配与带看、估价、交易合规核对、按揭过户记录。",
+    "metric": "带看数；成交转化率；估价偏差；交易合规率。原始记录为房源、带看与交易。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["real estate", "sales"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["property", "customer"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-auto-sales",
+   "name": "汽车销售与金融方案",
+   "jdKeywords": ["汽车", "试驾", "金融", "保险", "auto sales", "test drive", "finance"],
+   "roles": [{"roleId": "auto-sales", "direction": "车型配置与试驾转化", "priority": 1}],
+   "fields": {
+    "object": "车型配置、试驾转化、金融保险方案报价、二手评估置换、成交记录。",
+    "method": "按需求推荐车型配置组织试驾转化，做金融保险方案报价，二手评估置换，达成成交。适用于汽车销售，工具为车型库、试驾管理、金融报价与评估。",
+    "judgment": "区分配置推荐不当、试驾转化低、金融方案误导、评估偏差；看销售是否合规满意。配置匹配、试驾转化、金融合规、评估合理，才算通过。",
+    "internTask": "按需求推荐车型组织试驾，做金融保险方案报价，二手评估置换，达成成交，输出汽车销售记录。",
+    "deliverable": "车型配置与试驾、金融保险报价、二手评估置换、成交记录。",
+    "metric": "试驾数；试驾转化率；金融渗透率；客户满意度。原始记录为试驾、报价与成交。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "retail"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["customer", "vehicle"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-sales-engineer",
+   "name": "技术方案销售与售前",
+   "jdKeywords": ["销售工程师", "技术方案", "售前", "sales engineer", "technical", "presales"],
+   "roles": [{"roleId": "sales-engineer", "direction": "技术方案销售", "priority": 1}],
+   "fields": {
+    "object": "客户技术需求、技术方案与选型、POC验证、技术报价、售前支持。",
+    "method": "诊断客户技术需求做方案选型，POC验证技术可行性，技术报价，配合销售做售前技术支持。适用于技术销售，工具为方案模板、POC环境与技术报价。",
+    "judgment": "区分需求理解偏差、选型不当、POC风险、报价失误；看方案是否可行匹配。需求准确、选型合理、POC验证、报价合理，才算通过。",
+    "internTask": "诊断客户技术需求做方案选型，POC验证可行性，技术报价配合售前，输出技术方案与售前记录。",
+    "deliverable": "技术需求与方案选型、POC验证、技术报价、售前支持记录。",
+    "metric": "方案数；POC通过率；技术成交率；选型匹配度。原始记录为需求、方案与POC。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "technical"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["engineer", "customer"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-auto-service",
+   "name": "4S店维修服务管理",
+   "jdKeywords": ["4S店", "维修", "服务", "售后", "automotive service", "repair", "workshop"],
+   "roles": [{"roleId": "automotive-service", "direction": "维修服务管理", "priority": 1}],
+   "fields": {
+    "object": "维修工单、车间调度、配件管理、服务质量、客户满意度与经营指标。",
+    "method": "管理维修工单与车间调度，配件库存管理，监控服务质量与时效，提升客户满意度与经营指标。适用于4S店服务，工具为DMS、工单调度与配件系统。",
+    "judgment": "区分维修质量差、调度低效、配件缺料、客户投诉；看服务是否高效满意。维修质量达标、调度高效、配件齐套、满意度高，才算通过。",
+    "internTask": "管理维修工单车间调度，配件库存管理，监控服务质量时效，处理客户投诉，输出维修服务与经营报告。",
+    "deliverable": "维修工单与调度、配件管理、服务质量监控、客户满意度与经营报告。",
+    "metric": "维修台次；一次修复率；配件齐套率；客户满意度。原始记录为工单、配件与满意度。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["automotive", "service"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["repair", "manag"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-sales-coach",
+   "name": "销售团队辅导与绩效",
+   "jdKeywords": ["团队", "辅导", "绩效", "coaching", "performance", "team"],
+   "roles": [{"roleId": "sales-management", "direction": "团队辅导与绩效复盘", "priority": 1}],
+   "fields": {
+    "object": "销售团队绩效、辅导记录、能力评估、绩效复盘、激励方案。",
+    "method": "评估销售团队能力与绩效，做针对性辅导（陪访、复盘），定激励方案，绩效复盘改进。适用于销售团队管理，工具为绩效看板、辅导模板与激励。",
+    "judgment": "区分绩效归因错、辅导无效、激励不当、复盘形式化；看团队是否提升。绩效归因准确、辅导有效、激励合理、复盘有改进，才算通过。",
+    "internTask": "评估团队能力绩效，做针对性辅导陪访复盘，定激励方案，绩效复盘改进，输出团队辅导与绩效报告。",
+    "deliverable": "团队绩效与能力评估、辅导记录、激励方案、绩效复盘报告。",
+    "metric": "团队人均产出；辅导覆盖率；绩效达标率；激励效果。原始记录为绩效、辅导与复盘。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "manag"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["train", "perform"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-consultative",
+   "name": "顾问式销售与关系经营",
+   "jdKeywords": ["顾问式", "需求诊断", "体验", "转介绍", "consultative", "diagnosis", "referral"],
+   "roles": [{"roleId": "consultative-sales", "direction": "需求诊断与方案匹配", "priority": 1}],
+   "fields": {
+    "object": "客户需求诊断、体验试听课、方案匹配、长期关系、转介绍。",
+    "method": "深度诊断客户需求匹配方案，用体验试听课转化，经营长期关系驱动转介绍与复购。适用于顾问式销售，工具为需求诊断、体验管理与CRM。",
+    "judgment": "区分诊断浅表、体验转化低、关系功利、转介绍不足；看是否真正解决需求。诊断深入、体验转化、关系长期、转介绍有效，才算通过。",
+    "internTask": "深度诊断客户需求匹配方案，组织体验试听课转化，经营长期关系驱动转介绍，输出顾问式销售记录。",
+    "deliverable": "需求诊断与方案、体验转化记录、长期关系经营、转介绍记录。",
+    "metric": "诊断数；体验转化率；复购率；转介绍率。原始记录为诊断、体验与CRM。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "service"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["customer", "relationship"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-close-collection",
+   "name": "成交跟进与回款协同",
+   "jdKeywords": ["成交", "回款", "跟进", "closing", "collection", "payment"],
+   "roles": [{"roleId": "sales-representative", "direction": "成交跟进与回款协同", "priority": 1}],
+   "fields": {
+    "object": "成交合同、交付跟进、应收账款、回款计划、逾期催收协同。",
+    "method": "跟进成交合同交付，管理应收账款与回款计划，协同财务催收逾期，确保回款闭环。适用于成交回款，工具为CRM、应收台账与回款计划。",
+    "judgment": "区分交付延期、回款逾期、合同争议、催收不力；看回款是否及时闭环。交付按期、回款及时、争议解决、催收有效，才算通过。",
+    "internTask": "跟进成交合同交付，管理应收账款回款计划，协同财务催收逾期，输出成交跟进与回款报告。",
+    "deliverable": "成交合同与交付跟进、应收账款台账、回款计划、催收协同记录。",
+    "metric": "成交数；回款率；逾期率；交付准时率。原始记录为合同、应收与回款。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["sales", "customer"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["payment", "record"], "supports": ["method", "judgment"]}
+   ]
+  }
+ ]
+}

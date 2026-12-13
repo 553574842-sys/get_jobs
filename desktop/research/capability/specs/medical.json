@@ -1,0 +1,333 @@
+{
+ "family": "medical",
+ "extend": [
+  {"id": "cap-data-quality", "roles": [{"roleId": "lab-science", "direction": "实验室质量控制", "priority": 2}]},
+  {"id": "cap-clinical-data-qc", "roles": [{"roleId": "clinical-operations", "direction": "进度/质量/合规管理", "priority": 2}]}
+ ],
+ "capabilities": [
+  {
+   "id": "cap-nursing",
+   "name": "基础护理与生命体征观察",
+   "jdKeywords": ["护理", "生命体征", "护士", "nursing", "vital signs", "patient care"],
+   "roles": [{"roleId": "nursing-care", "direction": "基础护理执行", "priority": 1}],
+   "fields": {
+    "object": "护理操作规程、生命体征监测、护理记录、医嘱执行、患者观察。",
+    "method": "按护理规程执行基础护理，监测记录生命体征，执行医嘱，观察患者病情变化及时上报。适用于临床护理，工具为护理规程、监护设备与护理记录。",
+    "judgment": "区分护理操作违规、体征异常忽视、记录不实、上报滞后；看护理是否安全规范。操作合规、体征监测准确、记录真实、上报及时，才算通过。",
+    "internTask": "按规程执行基础护理，监测记录生命体征执行医嘱，观察病情变化上报，输出护理记录。",
+    "deliverable": "护理操作记录、生命体征监测、医嘱执行、病情观察与上报。",
+    "metric": "护理操作数；操作合规率；体征记录准确率；不良事件数。原始记录为护理、监护与医嘱。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["nurs", "patient"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "care"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-clinical-diagnose",
+   "name": "诊断鉴别与治疗方案",
+   "jdKeywords": ["诊断", "鉴别", "治疗", "医嘱", "diagnosis", "treatment", "clinical"],
+   "roles": [{"roleId": "clinical-practitioner", "direction": "诊断与鉴别", "priority": 1}],
+   "fields": {
+    "object": "病史与查体、辅助检查、诊断鉴别、治疗方案与医嘱、临床指南。",
+    "method": "采集病史查体，结合辅助检查做诊断与鉴别诊断，按指南制定治疗方案与医嘱。适用于临床诊疗，工具为临床指南、检查与诊疗规范。",
+    "judgment": "区分诊断遗漏、鉴别不清、治疗不当、医嘱错误；看诊疗是否规范准确。诊断准确、鉴别充分、治疗规范、医嘱正确，才算通过。",
+    "internTask": "采集病史查体结合检查做诊断鉴别，按指南协助制定治疗方案医嘱，输出诊疗记录。",
+    "deliverable": "病史查体与检查、诊断鉴别、治疗方案与医嘱、诊疗记录。",
+    "metric": "诊疗病例数；诊断准确率；治疗规范率；医嘱差错数应为0。原始记录为病史、检查与医嘱。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["physician", "diagnos"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "treatment"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-lab-test",
+   "name": "样品制备检测与数据",
+   "jdKeywords": ["检验", "样品", "检测", "实验", "laboratory", "sample", "assay"],
+   "roles": [{"roleId": "lab-science", "direction": "样品制备与检测", "priority": 1}],
+   "fields": {
+    "object": "样品制备、检测方法与仪器、实验数据、结果分析、检测记录。",
+    "method": "按SOP制备样品，用仪器做检测（理化、微生物、分子），记录分析实验数据，保证检测准确可追溯。适用于实验室检测，工具为检测仪器、SOP与LIMS。",
+    "judgment": "区分样品污染、检测误差、数据失真、方法不当；看检测是否准确可靠。样品合格、检测准确、数据真实、方法合规，才算通过。",
+    "internTask": "按SOP制备样品用仪器检测，记录分析实验数据，保证可追溯，输出检测记录与数据报告。",
+    "deliverable": "样品制备与检测记录、实验数据、结果分析、检测报告。",
+    "metric": "检测样品数；检测准确率；数据完整率；方法合规率。原始记录为样品、仪器与数据。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["laboratory", "technologist"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "test"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-lab-qc",
+   "name": "实验室质量控制",
+   "jdKeywords": ["质量控制", "实验室", "质控", "QC", "quality control", "calibration"],
+   "roles": [{"roleId": "lab-science", "direction": "实验室质量控制", "priority": 1}],
+   "fields": {
+    "object": "质控品与质控图、仪器校准、室内质控与室间质评、失控处理、质量记录。",
+    "method": "用质控品做室内质控绘质控图（Westgard规则），仪器校准，参加室间质评，失控分析处理。适用于实验室质控，工具为质控品、质控图与校准。",
+    "judgment": "区分质控失控、校准失效、质评不合格、处理不当；看检测系统是否受控。质控在控、校准有效、质评合格、失控处理闭环，才算通过。",
+    "internTask": "用质控品做室内质控绘质控图，仪器校准，参加室间质评，失控分析处理，输出实验室质控报告。",
+    "deliverable": "质控图与记录、仪器校准、室间质评、失控处理与质量报告。",
+    "metric": "质控在控率；校准合格率；质评合格率；失控处理闭环率。原始记录为质控、校准与质评。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["laboratory", "quality"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "quality"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-drug-design",
+   "name": "候选化合物设计与筛选",
+   "jdKeywords": ["药物", "化合物", "筛选", "药效", "drug design", "compound", "screening"],
+   "roles": [{"roleId": "pharma-research", "direction": "候选化合物设计/筛选", "priority": 1}],
+   "fields": {
+    "object": "靶点与化合物库、计算机辅助设计、活性筛选、药效毒理评估、构效关系。",
+    "method": "用计算机辅助药物设计（对接、QSAR）设计化合物，活性筛选，药效毒理评估，构效关系优化。适用于药物研发，工具为CADD软件、筛选平台与药理模型。",
+    "judgment": "区分设计偏差、筛选假阳、药效不足、毒性风险；看候选是否有效安全。设计合理、筛选准确、药效达标、毒性可控，才算通过。",
+    "internTask": "用CADD设计化合物活性筛选，药效毒理评估，构效关系优化，输出候选化合物与评估报告。",
+    "deliverable": "化合物设计与筛选、药效毒理评估、构效关系、候选化合物报告。",
+    "metric": "化合物数；筛选命中率；药效达标率；毒性风险数。原始记录为设计、筛选与药理。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["medical", "scientist"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "research"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-gmp",
+   "name": "GMP生产合规与注册",
+   "jdKeywords": ["GMP", "生产", "注册", "合规", "GMP", "manufacturing", "regulatory"],
+   "roles": [{"roleId": "pharma-quality-reg", "direction": "GMP 生产合规", "priority": 1}],
+   "fields": {
+    "object": "GMP文件与批记录、生产合规、注册申报资料、验证、合规核查。",
+    "method": "按GMP管理生产与批记录，做工艺验证与清洁验证，编注册申报资料，合规核查与缺陷整改。适用于药品生产合规，工具为GMP文件、验证与注册模板。",
+    "judgment": "区分GMP违规、批记录不实、验证不足、注册缺陷；看生产注册是否合规。GMP合规、批记录真实、验证充分、注册完整，才算通过。",
+    "internTask": "按GMP管理生产批记录，做工艺清洁验证，编注册申报资料，合规核查整改，输出GMP与注册记录。",
+    "deliverable": "GMP文件与批记录、验证报告、注册申报资料、合规核查与整改。",
+    "metric": "批记录数；GMP合规率；验证完成率；注册缺陷数。原始记录为批记录、验证与注册。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["regulatory", "compliance"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "regulat"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-pharmacovigilance",
+   "name": "药物警戒与不良事件",
+   "jdKeywords": ["警戒", "不良事件", "药物安全", "pharmacovigilance", "adverse event", "safety"],
+   "roles": [{"roleId": "pharma-quality-reg", "direction": "警戒/不良事件监测", "priority": 1}],
+   "fields": {
+    "object": "不良事件报告、信号检测、因果关系评估、定期安全性报告、风险管理。",
+    "method": "收集不良事件报告，做信号检测与因果关系评估，编定期安全性更新报告（PSUR），风险管理。适用于药物警戒，工具为警戒数据库、信号检测与评估。",
+    "judgment": "区分漏报、信号误判、因果评估错、报告滞后；看警戒是否及时合规。报告完整、信号准确、因果合理、报告及时，才算通过。",
+    "internTask": "收集不良事件报告做信号检测因果评估，编PSUR，风险管理，输出药物警戒报告。",
+    "deliverable": "不良事件报告、信号检测与因果评估、PSUR、风险管理。",
+    "metric": "事件报告数；报告及时率；信号准确率；合规率。原始记录为事件、信号与报告。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["regulatory", "safety"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "safety"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-clinical-monitor",
+   "name": "临床试验监查与协调",
+   "jdKeywords": ["临床监查", "试验", "CRA", "clinical monitoring", "trial", "GCP"],
+   "roles": [{"roleId": "clinical-operations", "direction": "试验方案执行与监查", "priority": 1}],
+   "fields": {
+    "object": "试验方案、监查计划、中心访视、源数据核查SDV、GCP合规。",
+    "method": "按GCP做临床试验监查，中心访视源数据核查，协调中心文档，监控进度质量合规。适用于临床监查，工具为监查计划、EDC与GCP。",
+    "judgment": "区分方案违背、SDV差错、文档缺失、合规风险；看试验是否合规可靠。方案执行、SDV准确、文档完整、GCP合规，才算通过。",
+    "internTask": "按GCP做临床监查中心访视SDV，协调中心文档，监控进度质量合规，输出监查报告。",
+    "deliverable": "监查计划与访视、源数据核查、中心文档、进度质量合规报告。",
+    "metric": "监查访视数；SDV准确率；方案违背数；GCP合规率。原始记录为监查、EDC与文档。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["medical", "research"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "clinical"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-medical-affairs",
+   "name": "医学证据沟通与学术",
+   "jdKeywords": ["医学事务", "学术", "KOL", "患教", "medical affairs", "KOL", "evidence"],
+   "roles": [{"roleId": "medical-affairs", "direction": "医学证据沟通", "priority": 1}],
+   "fields": {
+    "object": "医学证据与文献、KOL学术互动、患教材料、合规信息传递、学术活动。",
+    "method": "整理医学证据文献，做KOL学术互动与患教，合规传递医学信息，组织学术活动。适用于医学事务，工具为文献库、学术材料与合规。",
+    "judgment": "区分证据失实、学术不端、合规风险、信息误导；看医学沟通是否科学合规。证据准确、学术规范、合规传递、信息科学，才算通过。",
+    "internTask": "整理医学证据文献，做KOL学术互动患教，合规传递信息组织学术活动，输出医学事务记录。",
+    "deliverable": "医学证据文献、KOL学术互动、患教材料、合规信息传递。",
+    "metric": "学术活动数；证据准确率；合规率；KOL覆盖。原始记录为文献、学术与合规。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["medical", "scientist"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "educat"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-hospital-mgmt",
+   "name": "医疗质量与科室运营",
+   "jdKeywords": ["医疗管理", "质量", "安全", "科室", "hospital management", "quality", "operations"],
+   "roles": [{"roleId": "hospital-management", "direction": "医疗质量与安全制度", "priority": 1}],
+   "fields": {
+    "object": "医疗质量安全制度、科室运营、医务行政、合规、质量指标。",
+    "method": "建医疗质量安全制度，协调科室运营，医务行政与合规管理，监控医疗质量指标。适用于医疗管理，工具为质量制度、运营看板与合规。",
+    "judgment": "区分制度执行偏差、质量失控、运营低效、合规风险；看医疗是否安全高效。制度落实、质量达标、运营高效、合规到位，才算通过。",
+    "internTask": "建医疗质量安全制度，协调科室运营医务行政，合规管理监控质量指标，输出医疗管理报告。",
+    "deliverable": "医疗质量安全制度、科室运营、医务行政、质量指标与合规。",
+    "metric": "质量指标达标率；医疗不良事件数；运营效率；合规率。原始记录为制度、运营与质量。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["health", "manag"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "quality"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-pharmacy",
+   "name": "处方审核调剂与用药咨询",
+   "jdKeywords": ["处方", "调剂", "用药", "药房", "prescription", "dispensing", "pharmacy"],
+   "roles": [{"roleId": "pharmacy-retail", "direction": "处方审核与调剂", "priority": 1}],
+   "fields": {
+    "object": "处方审核、调剂核对、用药咨询、药品储存效期、药学服务。",
+    "method": "审核处方合法性与适宜性，调剂四查十对，用药咨询指导，药品储存效期管理。适用于药房药学，工具为处方审核、调剂规程与药学知识。",
+    "judgment": "区分处方错误、调剂差错、用药不当、效期失控；看药学是否安全准确。处方审核严格、调剂准确、用药合理、效期受控，才算通过。",
+    "internTask": "审核处方调剂四查十对，用药咨询指导，药品储存效期管理，输出处方调剂与药学记录。",
+    "deliverable": "处方审核与调剂、用药咨询、药品储存效期、药学服务记录。",
+    "metric": "调剂处方数；调剂差错数应为0；用药咨询数；效期合格率。原始记录为处方、调剂与效期。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["pharmac", "dispens"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "medication"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-medical-device",
+   "name": "器械设计验证与维护",
+   "jdKeywords": ["器械", "设计验证", "装机", "注册", "medical device", "validation", "maintenance"],
+   "roles": [{"roleId": "medical-device", "direction": "器械设计验证", "priority": 1}],
+   "fields": {
+    "object": "器械设计验证、装机维护培训、注册售后合规、性能测试、器械文档。",
+    "method": "做器械设计验证（性能、安全），装机维护与培训，注册与售后合规，性能测试。适用于医疗器械，工具为验证测试、装机规程与注册。",
+    "judgment": "区分验证不足、装机不当、注册缺陷、维护缺失；看器械是否安全合规。验证充分、装机规范、注册完整、维护到位，才算通过。",
+    "internTask": "做器械设计验证性能测试，装机维护培训，注册售后合规，输出器械验证与维护记录。",
+    "deliverable": "器械设计验证、性能测试、装机维护培训、注册售后合规。",
+    "metric": "验证项数；性能达标率；装机合格率；注册合规率。原始记录为验证、测试与注册。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["validation", "engineer"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "device"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-allied-health",
+   "name": "康复检验方案执行",
+   "jdKeywords": ["康复", "检验", "治疗", "allied health", "rehabilitation", "therapy"],
+   "roles": [{"roleId": "allied-health", "direction": "康复/检验方案执行", "priority": 1}],
+   "fields": {
+    "object": "康复治疗方案、患者评估、治疗执行、器械样本安全、治疗记录。",
+    "method": "按康复治疗方案做患者评估与治疗执行，保证器械样本安全，记录治疗进展。适用于康复治疗，工具为康复方案、评估量表与治疗设备。",
+    "judgment": "区分方案不当、评估不准、操作风险、记录缺失；看治疗是否安全有效。方案适切、评估准确、操作安全、记录完整，才算通过。",
+    "internTask": "按康复方案做患者评估治疗执行，保证器械样本安全，记录治疗进展，输出康复治疗记录。",
+    "deliverable": "康复方案与评估、治疗执行、器械样本安全、治疗记录。",
+    "metric": "治疗人次；功能改善率；操作安全率；记录完整率。原始记录为方案、评估与治疗。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["therap", "rehabilit"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "therapy"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-aesthetic",
+   "name": "医美评估与无菌操作",
+   "jdKeywords": ["医美", "术式", "无菌", "知情", "aesthetic", "procedure", "sterile"],
+   "roles": [{"roleId": "aesthetic-practitioner", "direction": "术式评估与知情沟通", "priority": 1}],
+   "fields": {
+    "object": "术式评估、知情同意、无菌操作规范、术后随访、医疗合规。",
+    "method": "做术式评估与知情沟通，按无菌规范操作，术后随访记录，遵守医疗合规。适用于医美操作，工具为评估、无菌规程与随访。",
+    "judgment": "区分评估不当、知情不足、无菌违规、随访缺失；看操作是否安全合规。评估准确、知情充分、无菌合规、随访到位，才算通过。",
+    "internTask": "做术式评估知情沟通，按无菌规范操作，术后随访记录，遵守合规，输出医美操作与随访记录。",
+    "deliverable": "术式评估与知情同意、无菌操作、术后随访、合规记录。",
+    "metric": "操作例数；无菌合规率；知情完整率；并发症数。原始记录为评估、操作与随访。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["health", "patient"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "safety"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-medical-record",
+   "name": "病历管理与随访",
+   "jdKeywords": ["病历", "随访", "病案", "medical record", "follow-up", "documentation"],
+   "roles": [{"roleId": "clinical-practitioner", "direction": "病历与随访", "priority": 1}],
+   "fields": {
+    "object": "病历书写、病案管理、随访计划、随访记录、病历质控。",
+    "method": "规范书写病历，病案归档管理，制定随访计划执行随访，病历质控。适用于病历管理，工具为电子病历、病案规范与随访。",
+    "judgment": "区分病历缺漏、书写不规范、随访缺失、质控不足；看病历是否完整规范。病历完整、书写规范、随访到位、质控达标，才算通过。",
+    "internTask": "规范书写病历病案归档，制定执行随访计划，病历质控，输出病历与随访记录。",
+    "deliverable": "病历书写与病案、随访计划与记录、病历质控。",
+    "metric": "病历数；病历甲级率；随访完成率；质控达标率。原始记录为病历、病案与随访。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["physician", "record"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "record"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-nursing-plan",
+   "name": "护理计划与病情上报",
+   "jdKeywords": ["护理计划", "上报", "交接班", "nursing plan", "handover", "reporting"],
+   "roles": [{"roleId": "nursing-care", "direction": "护理计划配合与上报", "priority": 1}],
+   "fields": {
+    "object": "护理计划、护理评估、交接班、病情上报、护理质量。",
+    "method": "制定护理计划做护理评估，规范交接班，病情变化及时上报，护理质量改进。适用于护理计划，工具为护理计划、评估与交接班。",
+    "judgment": "区分计划不当、评估不准、交接遗漏、上报滞后；看护理是否连续安全。计划适切、评估准确、交接完整、上报及时，才算通过。",
+    "internTask": "制定护理计划做护理评估，规范交接班病情上报，护理质量改进，输出护理计划与交接记录。",
+    "deliverable": "护理计划与评估、交接班记录、病情上报、护理质量。",
+    "metric": "护理计划覆盖率；交接完整率；上报及时率；护理质量。原始记录为计划、交接与上报。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["nurs", "patient"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "care"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-pharma-process",
+   "name": "药物工艺与质量研究",
+   "jdKeywords": ["工艺", "质量研究", "制剂", "pharmaceutical process", "quality", "formulation"],
+   "roles": [{"roleId": "pharma-research", "direction": "工艺与质量研究", "priority": 1}],
+   "fields": {
+    "object": "制剂工艺、质量研究（稳定性、杂质）、工艺验证、质量标准、研究资料。",
+    "method": "开发制剂工艺，做质量研究（稳定性、杂质谱），工艺验证，定质量标准。适用于药物工艺质量，工具为工艺设备、分析仪器与验证。",
+    "judgment": "区分工艺不稳定、质量研究不足、验证缺陷、标准不当；看工艺质量是否可控。工艺稳定、质量研究充分、验证完整、标准合理，才算通过。",
+    "internTask": "开发制剂工艺做质量研究稳定性杂质，工艺验证定质量标准，输出工艺质量研究资料。",
+    "deliverable": "制剂工艺、质量研究、工艺验证、质量标准与研究资料。",
+    "metric": "工艺批次；稳定性合格率；杂质控制；验证完成率。原始记录为工艺、分析与验证。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["medical", "scientist"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "quality"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-patient-comm",
+   "name": "患者沟通与样本安全",
+   "jdKeywords": ["患者沟通", "样本", "器械", "patient communication", "sample", "safety"],
+   "roles": [{"roleId": "allied-health", "direction": "患者沟通与记录", "priority": 1}],
+   "fields": {
+    "object": "患者沟通、知情告知、样本采集安全、器械使用、沟通记录。",
+    "method": "做患者沟通与知情告知，安全采集样本使用器械，记录沟通与操作。适用于患者沟通，工具为沟通规范、样本采集与器械规程。",
+    "judgment": "区分沟通不当、知情不足、样本污染、器械风险；看沟通操作是否安全规范。沟通有效、知情充分、样本安全、器械合规，才算通过。",
+    "internTask": "做患者沟通知情告知，安全采集样本使用器械，记录沟通操作，输出患者沟通与样本记录。",
+    "deliverable": "患者沟通与知情、样本采集安全、器械使用、沟通记录。",
+    "metric": "沟通患者数；知情完整率；样本合格率；操作安全率。原始记录为沟通、样本与器械。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["therap", "patient"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["health", "communicat"], "supports": ["method", "judgment"]}
+   ]
+  }
+ ]
+}

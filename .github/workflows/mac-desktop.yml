@@ -1,0 +1,72 @@
+name: Build Mac Desktop
+
+on:
+  workflow_dispatch:
+    inputs:
+      distribution:
+        description: 'Create a signed, notarized distribution (requires Apple secrets)'
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.12.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify native runner
+        run: test "$(uname -m)" = arm64
+      - name: Install build dependencies
+        run: |
+          npm install --global pnpm@10.26.2 --registry=https://registry.npmjs.org
+          pnpm --dir front install --frozen-lockfile
+          npm --prefix desktop ci --ignore-scripts --no-audit --no-fund
+      - name: Build self-contained candidate
+        run: python3 desktop/build-mac.py
+      - name: Validate test build on macOS
+        if: ${{ !inputs.distribution }}
+        run: python3 desktop/release-mac.py --test
+      - name: Sign, validate and notarize distribution
+        if: ${{ inputs.distribution }}
+        env:
+          MAC_SIGN_IDENTITY: ${{ secrets.MAC_SIGN_IDENTITY }}
+          MAC_CERTIFICATE_BASE64: ${{ secrets.MAC_CERTIFICATE_BASE64 }}
+          MAC_CERTIFICATE_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+          APPLE_API_KEY_BASE64: ${{ secrets.APPLE_API_KEY_BASE64 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+        run: python3 desktop/release-mac.py
+      - name: Upload tested candidate
+        if: ${{ success() && !inputs.distribution }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: GetJobs-macOS-arm64-test
+          path: desktop/release/mac-arm64-tested/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload signed distribution
+        if: ${{ success() && inputs.distribution }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: GetJobs-macOS-arm64-distribution
+          path: desktop/release/mac-arm64-distribution/
+          if-no-files-found: error
+          retention-days: 7

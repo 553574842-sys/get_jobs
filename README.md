@@ -1,3 +1,23 @@
+# Get Jobs 求职工作台
+
+本仓库基于 [loks666/get_jobs](https://github.com/loks666/get_jobs) 扩展，保留原作者署名及 [PolyForm Noncommercial 1.0.0](LICENSE) 许可证。
+
+## 许可证（白话说明）
+
+本项目沿用原项目的 **PolyForm Noncommercial 1.0.0**：可以免费使用、修改和分发，但**禁止任何商业用途**。MIT 许可证允许商业使用，和“不能商用”相反，所以本项目不使用 MIT。商业授权请联系原作者。
+
+2026-12-10 发布快照提供简历导入与岗位适配、多种中文简历模板、参考简历分析、PDF 自由编辑、经历研究、招聘平台配置、投递管理及在线经历连续填写。
+
+- **Windows 便携版**：在 Releases 下载 ZIP，完整解压后运行 `GetJobs.exe`。包内含 Java、Node 和研究服务运行时；模型与招聘账号在本机配置。
+- **Web 源码运行**：安装 Java 21、Node.js、Python 3，分别安装 `front` 与 `desktop` 依赖；执行 `gradlew.bat bootJar installPatchrightDriver`，再执行 `node desktop/web.cjs --source`，默认打开 `http://127.0.0.1:8787`。服务部署见 [Web 部署说明](desktop/DEPLOY-web.md)。
+- **构建 Windows 包**：执行 `build-desktop.ps1`。发布使用 `node desktop/build.mjs --package-only --generic` 生成无个人配置的通用包。
+- **在线经历填写**：BOSS 支持连续填写、保存回读与断点恢复；猎聘、智联、51job 当前支持已有条目的指定字段更新。各平台的真实网页与隔离测试范围见 [在线经历说明](docs/online-experience.md)。
+- **本机数据**：开发环境使用数据目录下的 SQLite 与 `browser-data`；通用桌面包首次启动创建独立本机数据。仓库与发布包不包含个人简历、密钥、登录会话及投递记录。
+
+以下保留原项目介绍与使用资料。
+
+---
+
 <h1 align="center">🍀 Get Jobs【工作无忧】</h1>
 <div align="center">
 
@@ -60,6 +80,36 @@
 - **💬 可选重复沟通**：通过管理页拨片控制是否向已沟通 Boss 再次发送消息，默认关闭，按需开启。
 - **🛠️ 易于配置**：集中化配置，只需修改配置文件即可自定义筛选条件，轻松上手。
 - **🔄 持久登录**：支持超长 Cookie 登录，大部分平台每周仅需扫码一次，减少重复操作。
+
+### 简历工作台
+
+侧栏「求职材料 → 简历工作台」提供面向不同职业的资料管理、岗位诊断、逐条确认修改、排版和交付；首次使用为空白工作区，不预设姓名、职业或个人经历。
+
+1. 导入 PDF、DOCX、TXT 或 Markdown（最大 5 MB），也可以直接粘贴正文。核对提取的文字和段落顺序后保存母版；扫描版 PDF 需要先识别文字。
+2. 填写目标岗位和完整岗位描述，点击「开始岗位诊断」。模型沿用「环境配置」，正文与岗位描述会发送给所配置的模型服务。
+3. 在「选经历与排序」核对 JD 要求和对应的原文，确认项目与要点的顺序、取舍及短标题。母版在「项目经历」下使用独占一行的项目名称和带项目符号的要点时，可按项目排序。可识别的教育经历可在岗位版前移。项目边界不清时可继续逐条改写。
+4. 逐条接受或保留原文，随时撤销决定。接受的修改更新岗位版本预览，母版单独保留。
+5. 全部建议处理完毕后点击「保存版本并排版」，选择经典单栏、清晰分区或紧凑排版，调整正文字号与行距，生成真实分页预览后导出 PDF。历史诊断、决定和版本保存在本机 SQLite 中；未保存的母版编辑在当前浏览器保留草稿。
+
+数字与原文定位由程序校验，职责、技能、公司和成果的真实性仍需人工核实。岗位词语对照只表示文字是否出现，不代表企业筛选结果。导出的 PDF 使用 A4 单栏排版和可选中文字，内容较长时自动分页。
+
+PDF 导出复用浏览器运行时：macOS 桌面包使用内置浏览器；Windows 使用本机 Microsoft Edge。导出不会自动下载浏览器。新增数据库表只用于简历与诊断记录，不改变原有平台配置。
+
+「从已有 Boss 岗位选择」可查询公司或岗位并带入已保存的描述；没有完整描述的记录需要补充后再诊断。「生成排版预览」生成与导出相同排版的 PDF 并显示实际页数，正文或排版变化后需要重新生成预览。每份简历的排版设置随简历保存在本机 SQLite，PDF 下载和 Boss 附件生成使用相同设置。
+
+涉及新增岗位词语或“主导、独立负责、精通”等职责增强的建议，会列出文字风险提示；先核实并勾选事实确认，才能接受这类建议。确认结果随诊断保存。此检查覆盖文字对照，无法自动证明事实真实性。
+
+使用 MiniMax 国内 M3 时，在「环境配置」保存 Base URL `https://api.minimax.cn/v1`、模型 `MiniMax-M3` 和国内平台 API Key。调用使用 Chat Completions，并启用 `reasoning_split` 将思考内容与结果正文分开；服务端状态码异常或正文截断时会拒绝生成诊断。接口参数见 [MiniMax 官方文档](https://platform.minimax.cn/docs/api-reference/text-openai-api)。开发者可设置本机环境变量 `MINIMAX_API_KEY` 和 `GETJOBS_TEST_MINIMAX=1`，运行 `MiniMaxResumeIntegrationTest`，使用临时数据库与虚构简历验证真实接口。
+
+#### 将确认后的简历用于 Boss 投递
+
+工作台按「我的资料 / 制作岗位简历 / 我的简历」组织。「我的简历」可查阅岗位版本和修改记录，归档版本可复制成新母版。
+
+在「排版与交付」可以生成已保存简历的 Boss 附件预览；已有成品 PDF 可从首页「直接交付 PDF」进入，跳过资料提取和模型诊断。这里直接渲染 PDF，不重新提取文字或改写内容；1 至 4 页依原顺序合并成一张图片（PDF 最大 5 MB，生成图片最大 10 MB）。
+
+核对图片后点击「设为 Boss 图片简历」，才会替换 Boss 管理页的当前图片附件。预览、取消均不替换；该按钮不启动任务，也不改变「发送图片简历」开关。后续投递沿用 Boss 管理页的开关和筛选配置。工作台会显示当前附件的来源名称、修订号（若来自已保存简历）、页数与更新时间；来源记录和图片哈希绑定，旧上传附件会明确提示来源版本未记录。Boss 任务运行中会拒绝更换；简历版本或另一页面的附件已更新时，需要重新预览。
+
+本机只保留一份待确认预览，30 分钟有效，重启或生成另一份预览后旧预览失效。这一连接使用当前选定的一份全局 Boss 图片附件，不会在批量投递时按每条 JD 自动重写或自动切换附件；其他平台仍使用原流程。
 
 ### 🔞️ 注意事项
 
@@ -312,7 +362,6 @@ release 页面下载空数据库：
 
 [qq-link]: https://qm.qq.com/q/qJwmIrqPU
 
-[qq-link-2]: https://qun.qq.com/universal-share/share?ac=1&authKey=qo6bGkogtLrVusb7GI%2Bv08KaTWEofET0bo%2Bdk5hqEk1JEY0II3Lu%2FGXPCoROWZUe&busi_data=eyJncm91cENvZGUiOiI1Nzg3ODU1MDUiLCJ0b2tlbiI6IjRXQklndWdFRkloTlpRUE82UXpUREVSa0FDN3Y2UDI1UE42VHBiV3NmYjNLYkdGczRMKzdId0NHeGdQVXMrRjEiLCJ1aW4iOiIyODQxOTAwNTYifQ%3D%3D&data=DR0uxpwdTVM1YFw3evPIbj_L-79Bp1AU91gfeieGqh8D4uEXGuxAl-lmZ2SEW6UNUuKNBtKzGflIYe6vPa9SqA&svctype=4&tempid=h5_group_info
 
 [qq-shield-badge]: https://img.shields.io/badge/QQ交流群-get_jobs-0FB5EB?labelColor=235389&logo=tencent-qq&logoColor=white&style=flat
 

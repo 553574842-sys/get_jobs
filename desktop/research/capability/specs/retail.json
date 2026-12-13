@@ -1,0 +1,344 @@
+{
+ "family": "retail",
+ "capabilities": [
+  {
+   "id": "cap-retail-ops",
+   "name": "门店运营与陈列库存",
+   "jdKeywords": ["门店", "陈列", "库存", "排班", "retail", "display", "inventory"],
+   "roles": [
+    {"roleId": "retail-store-operations", "direction": "排班/陈列与库存周转", "priority": 1},
+    {"roleId": "retail-store", "direction": "门店运营与陈列理货", "priority": 1}
+   ],
+   "fields": {
+    "object": "门店排班、陈列标准、库存周转、理货补货、门店运营指标。",
+    "method": "按客流做排班，执行陈列标准与理货补货，监控库存周转与缺货，维护门店运营指标。适用于门店运营，工具为排班系统、陈列标准与库存看板。",
+    "judgment": "区分排班错配、陈列不达标、缺货积压、理货混乱；看门店是否高效整洁。排班合理、陈列达标、库存健康、理货有序，才算通过。",
+    "internTask": "按客流排班，执行陈列标准理货补货，监控库存周转缺货，维护运营指标，输出门店运营报告。",
+    "deliverable": "门店排班、陈列与理货记录、库存周转分析、门店运营报告。",
+    "metric": "坪效；库存周转天数；缺货率；陈列达标率。原始记录为排班、陈列与库存。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["retail", "sales"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["stock", "display"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-retail-promo",
+   "name": "导购促销与收银防损",
+   "jdKeywords": ["导购", "促销", "收银", "防损", "retail promo", "cashier", "loss prevention"],
+   "roles": [
+    {"roleId": "retail-store-operations", "direction": "门店销售目标与促销执行", "priority": 1},
+    {"roleId": "retail-store", "direction": "导购促销与收银防损", "priority": 1}
+   ],
+   "fields": {
+    "object": "销售目标、促销方案、导购话术、收银核对、防损盘点。",
+    "method": "分解门店销售目标执行促销，导购推荐转化，收银核对账款，防损盘点控制损耗。适用于门店销售，工具为POS、促销方案与防损盘点。",
+    "judgment": "区分促销执行偏差、收银差错、损耗超标、导购误导；看销售是否达标合规。促销执行到位、收银准确、损耗受控、导购合规，才算通过。",
+    "internTask": "分解销售目标执行促销，导购推荐转化，收银核对账款，防损盘点控制损耗，输出门店销售与防损记录。",
+    "deliverable": "销售目标与促销执行、导购记录、收银核对、防损盘点。",
+    "metric": "销售达成率；客单价；收银差错数应为0；损耗率。原始记录为POS、促销与盘点。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["retail", "cashier"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["sales", "customer"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-customer-service",
+   "name": "客户沟通与诉求处理",
+   "jdKeywords": ["客服", "客户", "诉求", "投诉", "customer service", "complaint", "communication"],
+   "roles": [
+    {"roleId": "customer-service", "direction": "客户沟通与诉求处理", "priority": 1},
+    {"roleId": "customer-service-operations", "direction": "客户沟通与诉求处理", "priority": 1}
+   ],
+   "fields": {
+    "object": "客户咨询与投诉工单、服务话术、诉求分级、处理记录、满意度。",
+    "method": "按服务话术接待客户咨询投诉，分级诉求（紧急、一般），按流程处理与升级，记录并回访满意度。适用于客户服务，工具为工单系统、话术库与满意度。",
+    "judgment": "区分诉求误判、处理超时、升级不当、态度问题；看服务是否及时满意。诉求分级准确、处理及时、升级合理、满意度达标，才算通过。",
+    "internTask": "按话术接待客户咨询投诉，分级诉求按流程处理升级，记录回访满意度，输出客服工单与满意度报告。",
+    "deliverable": "客户工单与处理记录、诉求分级、回访满意度、客服质量报告。",
+    "metric": "工单数；首次解决率；响应时效；客户满意度。原始记录为工单、话术与满意度。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["customer", "service"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["communicat", "complaint"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-service-quality",
+   "name": "服务流程与质量管控",
+   "jdKeywords": ["服务流程", "质量", "管控", "质检", "service quality", "QA", "process"],
+   "roles": [
+    {"roleId": "customer-service-operations", "direction": "服务流程与质量管控", "priority": 1},
+    {"roleId": "customer-service", "direction": "服务流程与质量管控", "priority": 1}
+   ],
+   "fields": {
+    "object": "服务SOP、质检抽样、质量评分、服务培训、质量改进。",
+    "method": "建服务SOP与质检标准，抽样质检评分，做服务培训与辅导，质量复盘改进。适用于服务质量管理，工具为质检系统、评分标准与培训。",
+    "judgment": "区分质检标准偏差、抽样不足、培训无效、改进不闭环；看服务质量是否稳定。质检公正、抽样代表、培训有效、改进闭环，才算通过。",
+    "internTask": "建服务SOP质检标准，抽样质检评分，做服务培训辅导，质量复盘改进，输出服务质量报告。",
+    "deliverable": "服务SOP与质检标准、质检评分、服务培训、质量改进报告。",
+    "metric": "质检覆盖率；质量评分；服务达标率；改进闭环率。原始记录为质检、评分与培训。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["customer", "supervis"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["quality", "train"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-travel-plan",
+   "name": "行程策划与计调操作",
+   "jdKeywords": ["行程", "计调", "旅游", "travel", "itinerary", "tour operation"],
+   "roles": [{"roleId": "travel-tourism", "direction": "行程策划与计调操作", "priority": 1}],
+   "fields": {
+    "object": "旅游行程方案、计调资源（房餐车票）、报价、行程确认与变更。",
+    "method": "按需求策划旅游行程，计调采购房餐车票资源，报价确认，处理行程变更与应急。适用于旅游计调，工具为行程模板、资源库与计调系统。",
+    "judgment": "区分行程不合理、资源落实不足、报价失误、变更处理滞后；看行程是否可行满意。行程合理、资源落实、报价准确、变更及时，才算通过。",
+    "internTask": "策划旅游行程计调采购资源，报价确认，处理行程变更应急，输出行程方案与计调记录。",
+    "deliverable": "旅游行程方案、计调资源与报价、行程确认、变更记录。",
+    "metric": "行程数；资源落实率；报价准确率；客户满意度。原始记录为行程、计调与报价。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["travel", "tour"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["plan", "customer"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-food-safety",
+   "name": "烹饪与食品安全管理",
+   "jdKeywords": ["烹饪", "食品安全", "厨房", "food safety", "cooking", "HACCP"],
+   "roles": [{"roleId": "hospitality-food", "direction": "烹饪与食品安全管理", "priority": 1}],
+   "fields": {
+    "object": "菜品制作、食品安全规程（HACCP）、原料验收、留样、厨房卫生检查。",
+    "method": "按标准菜谱制作菜品，执行食品安全规程（生熟分开、温度控制、留样），原料验收，厨房卫生检查。适用于餐饮食品安全，工具为菜谱、HACCP与卫生检查表。",
+    "judgment": "区分食品安全隐患（交叉污染、温度不当）、原料不合格、留样缺失、卫生不达标；看食品是否安全合规。操作合规、原料合格、留样完整、卫生达标，才算通过。",
+    "internTask": "按菜谱制作菜品，执行食品安全规程与留样，原料验收，厨房卫生检查，输出食品安全与卫生记录。",
+    "deliverable": "菜品制作记录、食品安全规程执行、原料验收与留样、卫生检查记录。",
+    "metric": "菜品数；食品安全合格率；留样完整率；卫生检查得分。原始记录为制作、验收与检查。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["food", "cook"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["safety", "sanitation"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-hotel-ops",
+   "name": "酒店前厅客房运营",
+   "jdKeywords": ["酒店", "前厅", "客房", "hotel", "front desk", "housekeeping"],
+   "roles": [{"roleId": "hospitality-food", "direction": "酒店/餐饮前厅与客房运营", "priority": 1}],
+   "fields": {
+    "object": "预订与入住、客房清洁标准、前厅服务、房态管理、宾客满意度。",
+    "method": "管理预订入住退房，按标准做客房清洁与查房，前厅接待服务，房态管理，提升宾客满意度。适用于酒店运营，工具为PMS、客房标准与房态系统。",
+    "judgment": "区分预订差错、客房不达标、服务投诉、房态混乱；看运营是否顺畅满意。预订准确、客房达标、服务规范、房态清晰，才算通过。",
+    "internTask": "管理预订入住退房，按标准客房清洁查房，前厅接待服务，房态管理，输出酒店运营与满意度报告。",
+    "deliverable": "预订入住记录、客房清洁查房、前厅服务、房态与满意度报告。",
+    "metric": "入住率；客房合格率；宾客满意度；投诉率。原始记录为PMS、查房与满意度。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["hotel", "lodging"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["customer", "service"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-beauty-service",
+   "name": "美容健身与照护服务",
+   "jdKeywords": ["美容", "健身", "家政", "照护", "beauty", "fitness", "care"],
+   "roles": [{"roleId": "beauty-wellness", "direction": "美容美体与健身指导服务", "priority": 1}],
+   "fields": {
+    "object": "服务方案（美容、健身、家政）、操作规程、客户评估、服务记录、安全卫生。",
+    "method": "按客户评估定服务方案，按操作规程提供服务（美容手法、健身指导、照护），记录服务，保证安全卫生。适用于美容健身照护，工具为服务规程、客户评估与记录。",
+    "judgment": "区分方案不当、操作违规、安全风险、卫生不达标；看服务是否安全有效。方案匹配、操作规范、安全卫生、客户满意，才算通过。",
+    "internTask": "按客户评估定服务方案，按规程提供美容健身照护服务，记录服务保证安全卫生，输出服务记录。",
+    "deliverable": "客户评估与服务方案、服务操作记录、安全卫生核查、服务记录。",
+    "metric": "服务人次；客户满意度；安全卫生合格率；操作规范率。原始记录为评估、服务与卫生。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["beauty", "personal care"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["service", "safety"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-maintenance",
+   "name": "设备故障诊断与维修",
+   "jdKeywords": ["维修", "故障", "诊断", "maintenance", "repair", "diagnosis"],
+   "roles": [{"roleId": "maintenance-technician", "direction": "设备故障诊断与维修", "priority": 1}],
+   "fields": {
+    "object": "故障设备、诊断工具、维修规程、备件、维修与测试记录。",
+    "method": "用诊断工具定位设备故障，按维修规程修复或更换备件，维修后测试验证，记录故障与维修。适用于设备维修，工具为诊断工具、维修规程与备件库。",
+    "judgment": "区分诊断错误、维修不彻底、备件不当、测试遗漏；看设备是否恢复可靠。诊断准确、维修彻底、备件匹配、测试通过，才算通过。",
+    "internTask": "用诊断工具定位设备故障，按规程维修更换备件，维修后测试验证，记录故障维修，输出维修记录。",
+    "deliverable": "故障诊断记录、维修与备件记录、维修后测试、维修台账。",
+    "metric": "维修台次；一次修复率；平均修复时间；返修率。原始记录为诊断、维修与测试。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["maintenance", "repair"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["equipment", "diagnos"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-security-patrol",
+   "name": "安防巡查与风险识别",
+   "jdKeywords": ["安防", "巡查", "风险", "security", "patrol", "risk"],
+   "roles": [{"roleId": "security-safety", "direction": "安防巡查与风险识别", "priority": 1}],
+   "fields": {
+    "object": "巡查路线与点位、风险隐患、安防设备、巡查记录、应急处置。",
+    "method": "按路线点位做安防巡查，识别风险隐患，检查安防设备（监控、消防），记录巡查并应急处置。适用于安防巡查，工具为巡更系统、安防设备与应急预案。",
+    "judgment": "区分巡查盲区、隐患遗漏、设备故障、应急滞后；看安防是否到位。巡查覆盖、隐患识别、设备完好、应急及时，才算通过。",
+    "internTask": "按路线点位安防巡查，识别风险隐患，检查安防设备，记录巡查应急处置，输出安防巡查报告。",
+    "deliverable": "巡查路线与记录、风险隐患台账、安防设备检查、应急处置记录。",
+    "metric": "巡查覆盖率；隐患识别数；设备完好率；安全事故数应为0。原始记录为巡更、隐患与设备。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["security", "guard"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["patrol", "safety"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-public-service",
+   "name": "公共服务事务办理",
+   "jdKeywords": ["公共服务", "事务", "办理", "public service", "administration", "community"],
+   "roles": [
+    {"roleId": "public-service", "direction": "公共服务事务办理", "priority": 1},
+    {"roleId": "public-service-social-work", "direction": "公共服务事务", "priority": 1}
+   ],
+   "fields": {
+    "object": "公共服务事项、办事流程、政策依据、办理记录、群众沟通。",
+    "method": "按政策与流程办理公共服务事项，核验材料，记录办理，做好群众沟通与政策解释。适用于公共服务，工具为办事流程、政策库与办理系统。",
+    "judgment": "区分政策适用错、材料核验不严、流程违规、沟通不当；看办理是否合规便民。政策适用正确、材料核验、流程合规、沟通得体，才算通过。",
+    "internTask": "按政策流程办理公共服务事项，核验材料记录办理，做群众沟通政策解释，输出公共服务办理记录。",
+    "deliverable": "公共服务办理记录、材料核验、政策适用核对、群众沟通记录。",
+    "metric": "办件数；办理合规率；按时办结率；群众满意度。原始记录为办理、材料与政策。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["social", "service"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["public", "communicat"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-public-health",
+   "name": "疾病监测与公共卫生宣教",
+   "jdKeywords": ["公共卫生", "疾病监测", "防控", "宣教", "public health", "surveillance", "education"],
+   "roles": [{"roleId": "public-health", "direction": "疾病监测与防控操作", "priority": 1}],
+   "fields": {
+    "object": "疾病监测数据、防控方案、卫生宣教、合规记录、疫情报告。",
+    "method": "做疾病监测与数据分析，制定防控方案，开展卫生宣教，按规范做疫情报告与合规记录。适用于公共卫生，工具为监测系统、防控指南与宣教。",
+    "judgment": "区分监测漏报、防控不当、宣教失实、报告滞后；看防控是否科学合规。监测完整、防控科学、宣教准确、报告及时，才算通过。",
+    "internTask": "做疾病监测数据分析，制定防控方案，开展卫生宣教，按规范疫情报告与合规记录，输出公共卫生报告。",
+    "deliverable": "疾病监测数据、防控方案、卫生宣教、疫情报告与合规记录。",
+    "metric": "监测覆盖率；报告及时率；宣教覆盖人数；防控达标率。原始记录为监测、防控与报告。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["health", "educat"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["community", "prevent"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-maintenance-plan",
+   "name": "保养计划与备件管理",
+   "jdKeywords": ["保养", "计划", "备件", "preventive maintenance", "spare parts", "planning"],
+   "roles": [{"roleId": "maintenance-technician", "direction": "保养计划与安全操作", "priority": 1}],
+   "fields": {
+    "object": "设备保养计划、保养规程、备件库存、安全操作、保养记录。",
+    "method": "制定设备预防性保养计划，按规程保养，管理备件库存与安全操作，记录保养与设备状态。适用于设备保养，工具为保养计划、备件库与安全规程。",
+    "judgment": "区分保养遗漏、备件缺料、操作不安全、记录缺失；看设备是否可靠运行。保养按期、备件齐套、操作安全、记录完整，才算通过。",
+    "internTask": "制定设备保养计划按规程保养，管理备件库存安全操作，记录保养设备状态，输出保养与备件报告。",
+    "deliverable": "设备保养计划与记录、备件库存、安全操作核查、设备状态报告。",
+    "metric": "保养按期率；备件齐套率；设备故障率；安全操作合规率。原始记录为保养、备件与设备。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["maintenance", "repair"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["plan", "equipment"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-security-order",
+   "name": "出入秩序与应急处置",
+   "jdKeywords": ["出入", "秩序", "应急", "押运", "access control", "order", "emergency"],
+   "roles": [{"roleId": "security-safety", "direction": "出入与秩序管理", "priority": 1}],
+   "fields": {
+    "object": "出入管控、秩序维护、应急预案、押运安全、事件处置记录。",
+    "method": "做出入登记与管控，维护现场秩序，按应急预案处置突发事件，押运安全管理，记录事件。适用于安保秩序，工具为出入系统、应急预案与押运规程。",
+    "judgment": "区分出入失控、秩序混乱、应急不当、押运风险；看秩序是否安全受控。出入管控、秩序良好、应急有效、押运安全，才算通过。",
+    "internTask": "做出入登记管控维护秩序，按应急预案处置突发，押运安全管理，记录事件，输出安保秩序与应急记录。",
+    "deliverable": "出入管控记录、秩序维护、应急处置记录、押运安全记录。",
+    "metric": "出入登记数；事件处置及时率；安全事故数应为0；押运合规率。原始记录为出入、事件与押运。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["security", "guard"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["emergency", "safety"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-tourism-service",
+   "name": "景区运营与讲解服务",
+   "jdKeywords": ["景区", "民宿", "讲解", "游客", "scenic", "guide", "visitor"],
+   "roles": [{"roleId": "travel-tourism", "direction": "景区/民宿运营与接待", "priority": 1}],
+   "fields": {
+    "object": "景区民宿运营、讲解词、游客接待、安全提示、游客满意度。",
+    "method": "运营景区民宿接待，做讲解与游客服务，安全提示与秩序，收集游客满意度改进。适用于景区服务，工具为运营流程、讲解词与满意度。",
+    "judgment": "区分讲解失实、接待不周、安全隐患、投诉；看服务是否优质安全。讲解准确、接待规范、安全到位、满意度高，才算通过。",
+    "internTask": "运营景区民宿接待，做讲解游客服务与安全提示，收集满意度改进，输出景区运营与讲解记录。",
+    "deliverable": "景区民宿运营记录、讲解词与服务、安全提示、游客满意度。",
+    "metric": "接待游客数；讲解满意度；安全事故数应为0；投诉率。原始记录为运营、讲解与满意度。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["tour", "guide"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["customer", "service"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-retail-inspect",
+   "name": "巡店检查与服务标准",
+   "jdKeywords": ["巡店", "检查", "服务标准", "store inspection", "standards", "audit"],
+   "roles": [{"roleId": "retail-store-operations", "direction": "巡店检查与服务标准", "priority": 1}],
+   "fields": {
+    "object": "巡店检查表、服务标准、整改通知、门店评分、巡店报告。",
+    "method": "按检查表巡店检查陈列卫生服务，评分开整改通知跟踪闭环，维护服务标准。适用于连锁巡店，工具为巡店检查表、评分标准与整改台账。",
+    "judgment": "区分检查遗漏、评分不公、整改不闭环、标准执行偏差；看门店是否达标。检查覆盖、评分公正、整改闭环、标准执行，才算通过。",
+    "internTask": "按检查表巡店检查评分，开整改通知跟踪闭环，维护服务标准，输出巡店检查报告。",
+    "deliverable": "巡店检查表与评分、整改通知、服务标准、巡店报告。",
+    "metric": "巡店数；门店达标率；整改闭环率；服务标准执行率。原始记录为巡店、评分与整改。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["retail", "supervis"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["inspect", "quality"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-community",
+   "name": "社区活动与政策执行",
+   "jdKeywords": ["社区", "志愿", "活动", "政策", "community", "volunteer", "policy"],
+   "roles": [{"roleId": "public-service", "direction": "社区/志愿活动组织", "priority": 1}],
+   "fields": {
+    "object": "社区活动方案、志愿组织、政策执行、活动记录、居民反馈。",
+    "method": "策划社区志愿活动，组织居民参与，执行政策宣传，记录活动与居民反馈。适用于社区服务，工具为活动方案、志愿管理与政策库。",
+    "judgment": "区分活动组织混乱、政策执行偏差、参与不足、反馈未处理；看活动是否有效合规。组织有序、政策合规、参与达标、反馈闭环，才算通过。",
+    "internTask": "策划社区志愿活动组织居民参与，执行政策宣传，记录活动居民反馈，输出社区活动报告。",
+    "deliverable": "社区活动方案、志愿组织记录、政策执行、居民反馈。",
+    "metric": "活动数；居民参与率；政策执行合规率；反馈闭环率。原始记录为活动、志愿与反馈。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["social", "community"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["organize", "public"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-banquet",
+   "name": "宴会与活动服务交付",
+   "jdKeywords": ["宴会", "活动", "服务", "banquet", "event service", "catering"],
+   "roles": [{"roleId": "hospitality-food", "direction": "宴会与活动服务交付", "priority": 1}],
+   "fields": {
+    "object": "宴会方案、菜单与场地布置、服务流程、活动交付、客户满意度。",
+    "method": "按需求策划宴会方案与菜单，场地布置与服务流程，交付活动服务，收集满意度。适用于宴会服务，工具为宴会方案、服务流程与满意度。",
+    "judgment": "区分方案脱节、服务流程混乱、交付不达标、投诉；看宴会是否圆满。方案匹配、服务有序、交付达标、满意度高，才算通过。",
+    "internTask": "策划宴会方案菜单场地布置，执行服务流程交付活动，收集满意度，输出宴会服务交付记录。",
+    "deliverable": "宴会方案与菜单、场地布置、服务流程、交付与满意度。",
+    "metric": "宴会场次；服务达标率；客户满意度；投诉率。原始记录为方案、服务与满意度。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["food", "service"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["event", "customer"], "supports": ["method", "judgment"]}
+   ]
+  }
+ ]
+}

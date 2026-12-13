@@ -1,0 +1,5 @@
+uk_micro_entity.csv: kept=1,663,018 removed=23,206
+uk_small.csv: kept=1,257,544 removed=35,460
+uk_full_group.csv: kept=99,815 removed=12,613
+DONE kept=3,020,377 dropped=71,279 ambiguous=972,738 city_files=97
+{"未申报行业": 42250, "休眠公司": 16010, "非经营公司": 12673, "英文回退": 346}

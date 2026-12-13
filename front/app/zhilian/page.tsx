@@ -12,6 +12,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import AnalysisContent from '@/app/zhilian/analysis/AnalysisContent'
 import PageHeader from '@/app/components/PageHeader'
 import { API_BASE } from '@/lib/api'
+import { useDeliveryStatus, DeliveryStatusNotice } from '@/app/components/DeliveryTaskStatus'
 
 interface ZhilianConfig {
   id?: number
@@ -26,6 +27,13 @@ interface ZhilianOptions { city: Option[] }
 export default function ZhilianPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [isDelivering, setIsDelivering] = useState(false)
+  const liveTask = useDeliveryStatus('zhilian')
+  useEffect(() => {
+    if (!liveTask.status) return
+    setIsDelivering(Boolean(liveTask.status.isRunning))
+    if (typeof liveTask.status.isLoggedIn === 'boolean') setIsLoggedIn(liveTask.status.isLoggedIn)
+    setCheckingLogin(false)
+  }, [liveTask.status])
   const [checkingLogin, setCheckingLogin] = useState(true)
   const [showLogoutDialog, setShowLogoutDialog] = useState(false)
   const [showSaveDialog, setShowSaveDialog] = useState(false)
@@ -159,9 +167,9 @@ export default function ZhilianPage() {
       setIsDelivering(true)
       const response = await fetch(`${API_BASE}/api/zhilian/start`, { method: 'POST' })
       const data = await response.json()
-      if (!data.success) setIsDelivering(false)
+      if (!data.success) void liveTask.refresh()
     } catch (error) {
-      setIsDelivering(false)
+      void liveTask.refresh()
     }
   }
 
@@ -169,7 +177,7 @@ export default function ZhilianPage() {
     try {
       const response = await fetch(`${API_BASE}/api/zhilian/stop`, { method: 'POST' })
       const data = await response.json()
-      if (data.success) setIsDelivering(false)
+      if (data.success) void liveTask.refresh()
     } catch (error) {}
   }
 
@@ -258,14 +266,15 @@ export default function ZhilianPage() {
         }
       />
 
+      <DeliveryStatusNotice status={liveTask.status} error={liveTask.error} />
       <Tabs defaultValue="config" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="config">平台配置</TabsTrigger>
-          <TabsTrigger value="analytics">投递分析</TabsTrigger>
+          <TabsTrigger value="config">平台工具</TabsTrigger>
+          <TabsTrigger value="analytics">记录与统计</TabsTrigger>
         </TabsList>
 
         <TabsContent value="config" className="space-y-6 mt-6">
-          <Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
+          <details className="flow-tool-section"><summary>连接帮助</summary><Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BiBriefcase className="text-primary" />
@@ -279,10 +288,10 @@ export default function ZhilianPage() {
                 <p className="text-sm text-muted-foreground">点击"保存配置"按钮可手动保存当前登录相关信息到数据库。</p>
               </div>
             </CardContent>
-          </Card>
+          </Card></details>
 
           {/* 配置表单 */}
-          <Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
+          <details className="flow-tool-section" open><summary>搜索条件</summary><Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BiBriefcase className="text-primary" />
@@ -325,7 +334,7 @@ export default function ZhilianPage() {
                 </div>
               )}
             </CardContent>
-          </Card>
+          </Card></details>
         </TabsContent>
 
         <TabsContent value="analytics" className="space-y-6 mt-6">

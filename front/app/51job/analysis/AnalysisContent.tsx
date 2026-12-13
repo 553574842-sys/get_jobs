@@ -58,10 +58,10 @@ type PagedResult51 = {
 
 import { API_BASE } from "@/lib/api"
 const CATEGORY_COLORS = [
-  "#3b82f6","#10b981","#f59e0b","#ef4444","#6366f1","#22c55e","#fb7185","#a78bfa","#f97316","#06b6d4"
+  "#303033","#8e8e93","#525258","#c7c7cc","#737378","#a4a4aa","#414145","#babac0","#636368","#dedee3"
 ]
 
-function ChartCanvas({ type, labels, data, title, color = "#3b82f6", colors }:{ type:"pie"|"bar"|"line"; labels:string[]; data:number[]; title?:string; color?:string; colors?:string[] }) {
+function ChartCanvas({ type, labels, data, title, color = "#303033", colors }:{ type:"pie"|"bar"|"line"; labels:string[]; data:number[]; title?:string; color?:string; colors?:string[] }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const chartRef = useRef<any | null>(null)
   const toSolid = (hex:string)=>hex
@@ -77,8 +77,8 @@ function ChartCanvas({ type, labels, data, title, color = "#3b82f6", colors }:{ 
     const ctx = canvasRef.current?.getContext("2d"); if (!ctx) return
     if (chartRef.current){ chartRef.current.destroy(); chartRef.current=null }
     let cancelled=false
-    const pieColorsBase=["#3b82f6","#10b981","#f59e0b","#ef4444","#6366f1","#22c55e","#fb7185","#a78bfa","#f97316","#06b6d4"]
-    const backgroundColor = (()=>{ if (type==="pie"){ const arr=(colors&&colors.length?colors:pieColorsBase).slice(0,labels.length); return arr } if (type==="bar"&&colors&&colors.length){ return colors.slice(0,data.length).map(c=>toSolid(c)) } return toSolid(color ?? "#3b82f6") })()
+    const pieColorsBase=["#303033","#8e8e93","#525258","#c7c7cc","#737378","#a4a4aa","#414145","#babac0","#636368","#dedee3"]
+    const backgroundColor = (()=>{ if (type==="pie"){ const arr=(colors&&colors.length?colors:pieColorsBase).slice(0,labels.length); return arr } if (type==="bar"&&colors&&colors.length){ return colors.slice(0,data.length).map(c=>toSolid(c)) } return toSolid(color ?? "#303033") })()
     const borderColor = (()=>{ if (type==="pie") return undefined; if (type==="bar"&&colors&&colors.length) return colors.slice(0,data.length); return color })()
     const dataset:any = { label:title||"", data, backgroundColor, borderColor }
     if (type==="line"){ dataset.fill=false; dataset.pointBackgroundColor=toSolid(color); dataset.pointBorderColor=toSolid(color) }
@@ -175,20 +175,15 @@ export default function AnalysisContent({ showHeader = false }:{ showHeader?: bo
   const kpiCards = useMemo(()=>{ const k=stats?.kpi; return [ { title:"总岗位数", value:k?.total??0 }, { title:"已投递", value:k?.delivered??0 }, { title:"未投递", value:k?.pending??0 }, { title:"平均月薪(K)", value:k?.avgMonthlyK??0 } ] },[stats])
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 flow-records">
       {showHeader && (
         <PageHeader title="51job 投递分析" subtitle="基于 job51_data 表的统计图与列表分析" icon={<BiBarChart size={28} />} />
       )}
 
-      {/* KPI 卡片 */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {kpiCards.map((c,idx)=> (
-          <Card key={idx} className="border"><CardHeader><CardTitle className="text-sm">{c.title}</CardTitle><CardDescription className="text-xl font-semibold">{c.value}</CardDescription></CardHeader></Card>
-        ))}
-      </div>
+
 
       {/* 操作栏 */}
-      <Card>
+      <details className="flow-record-filters"><summary>筛选与导出</summary><Card>
         <CardHeader className="space-y-0">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
@@ -221,17 +216,23 @@ export default function AnalysisContent({ showHeader = false }:{ showHeader?: bo
             <Button variant="outline" onClick={onReload} disabled={reloading}><BiRefresh className="mr-2" /> 刷新数据</Button>
           </div>
         </CardContent>
-      </Card>
+      </Card></details>
 
-      {/* 图表区 */}
+      <details className="flow-record-statistics"><summary>查看统计图表</summary><div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {kpiCards.map((c,idx)=> (
+          <Card key={idx} className="border"><CardHeader><CardTitle className="text-sm">{c.title}</CardTitle><CardDescription className="text-xl font-semibold">{c.value}</CardDescription></CardHeader></Card>
+        ))}
+      </div>{/* 图表区 */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card><CardHeader><CardTitle className="text-base flex items-center gap-2"><BiPieChart /> 投递状态分布</CardTitle><CardDescription>已投递/未投递占比</CardDescription></CardHeader><CardContent>{stats?(<ChartCanvas type="pie" labels={stats.charts.byStatus.map(x=>x.name)} data={stats.charts.byStatus.map(x=>x.value)} />):(<div className="h-64 flex items-center justify-center border-2 border-dashed rounded-lg text-muted-foreground">加载中...</div>)}</CardContent></Card>
         <Card><CardHeader><CardTitle className="text-base flex items-center gap-2"><BiBarChart /> 行业TOP10</CardTitle><CardDescription>岗位按行业聚合</CardDescription></CardHeader><CardContent>{stats?(<ChartCanvas type="bar" labels={stats.charts.byIndustry.map(x=>x.name)} data={stats.charts.byIndustry.map(x=>x.value)} colors={CATEGORY_COLORS} />):(<div className="h-64 flex items-center justify-center border-2 border-dashed rounded-lg text-muted-foreground">加载中...</div>)}</CardContent></Card>
         <Card><CardHeader><CardTitle className="text-base flex items-center gap-2"><BiBarChart /> 公司岗位数TOP10</CardTitle><CardDescription>按公司名称聚合</CardDescription></CardHeader><CardContent>{stats?(<ChartCanvas type="bar" labels={stats.charts.byCompany.map(x=>x.name)} data={stats.charts.byCompany.map(x=>x.value)} colors={CATEGORY_COLORS} />):(<div className="h-64 flex items-center justify-center border-2 border-dashed rounded-lg text-muted-foreground">加载中...</div>)}</CardContent></Card>
         <Card><CardHeader><CardTitle className="text-base flex items-center gap-2"><BiBarChart /> 经验分布</CardTitle><CardDescription>不同经验要求的岗位数</CardDescription></CardHeader><CardContent>{stats?(<ChartCanvas type="bar" labels={stats.charts.byExperience.map(x=>x.name)} data={stats.charts.byExperience.map(x=>x.value)} colors={CATEGORY_COLORS} />):(<div className="h-64 flex items-center justify-center border-2 border-dashed rounded-lg text-muted-foreground">加载中...</div>)}</CardContent></Card>
         <Card><CardHeader><CardTitle className="text-base flex items-center gap-2"><BiBarChart /> 学历分布</CardTitle><CardDescription>不同学历要求的岗位数</CardDescription></CardHeader><CardContent>{stats?(<ChartCanvas type="bar" labels={stats.charts.byDegree.map(x=>x.name)} data={stats.charts.byDegree.map(x=>x.value)} colors={CATEGORY_COLORS} />):(<div className="h-64 flex items-center justify-center border-2 border-dashed rounded-lg text-muted-foreground">加载中...</div>)}</CardContent></Card>
-        <Card><CardHeader><CardTitle className="text-base flex items-center gap-2"><BiLineChart /> 薪资区间分布</CardTitle><CardDescription>基于中位数K的桶聚合</CardDescription></CardHeader><CardContent>{stats?(<ChartCanvas type="line" labels={stats.charts.salaryBuckets.map(x=>x.bucket)} data={stats.charts.salaryBuckets.map(x=>x.value)} color="#ef4444" />):(<div className="h-64 flex items-center justify-center border-2 border-dashed rounded-lg text-muted-foreground">加载中...</div>)}</CardContent></Card>
+        <Card><CardHeader><CardTitle className="text-base flex items-center gap-2"><BiLineChart /> 薪资区间分布</CardTitle><CardDescription>基于中位数K的桶聚合</CardDescription></CardHeader><CardContent>{stats?(<ChartCanvas type="line" labels={stats.charts.salaryBuckets.map(x=>x.bucket)} data={stats.charts.salaryBuckets.map(x=>x.value)} color="#c7c7cc" />):(<div className="h-64 flex items-center justify-center border-2 border-dashed rounded-lg text-muted-foreground">加载中...</div>)}</CardContent></Card>
       </div>
+
+      </details>
 
       {/* 列表 */}
       <Card>

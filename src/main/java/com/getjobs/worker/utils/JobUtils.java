@@ -9,6 +9,21 @@ import static com.getjobs.worker.utils.Constant.UNLIMITED_CODE;
 @Slf4j
 public class JobUtils {
 
+    public static boolean reachedDeliveryLimit(int confirmed) {
+        int limit = Integer.getInteger("getjobs.delivery.max-success", 0);
+        return limit > 0 && confirmed >= limit;
+    }
+
+    /** Check the requested role before applying to search-engine recommendations. */
+    public static boolean matchesRequestedTitle(String title, String keyword) {
+        if (title == null || keyword == null || keyword.isBlank()) return false;
+        String normalized = title.replaceAll("\\s+", "").toLowerCase(Locale.ROOT);
+        String query = keyword.replaceAll("\\s+", "").toLowerCase(Locale.ROOT);
+        if (normalized.contains(query)) return true;
+        var parts = java.util.regex.Pattern.compile("^([a-z0-9]+)([\\p{IsHan}].*)$").matcher(query);
+        return parts.matches() && normalized.contains(parts.group(1)) && normalized.contains(parts.group(2));
+    }
+
     public static String appendParam(String name, String value) {
         if (value == null || value.isEmpty()) {
             return "";

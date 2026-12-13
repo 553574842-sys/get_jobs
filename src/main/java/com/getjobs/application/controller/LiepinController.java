@@ -111,6 +111,16 @@ public class LiepinController {
         }
     }
 
+    @PostMapping("/login/check")
+    public ResponseEntity<Map<String, Object>> refreshLoginStatus() {
+        if (liepinJobService.isRunning()) {
+            return ResponseEntity.badRequest().body(Map.of("success", false, "message", "请先停止猎聘任务再刷新登录"));
+        }
+        boolean loggedIn = playwrightManager.refreshLiepinLogin();
+        return ResponseEntity.ok(Map.of("success", true, "isLoggedIn", loggedIn,
+                "message", loggedIn ? "猎聘登录已确认" : "请在当前猎聘窗口完成登录"));
+    }
+
     /**
      * 停止猎聘任务
      * @return 响应结果

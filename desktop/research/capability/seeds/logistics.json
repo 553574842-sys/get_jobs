@@ -1,0 +1,913 @@
+{
+ "family": "logistics",
+ "capabilities": [
+  {
+   "id": "cap-supply-plan",
+   "name": "供需与库存计划",
+   "jdKeywords": [
+    "供需",
+    "库存计划",
+    "需求预测",
+    "supply planning",
+    "inventory",
+    "forecast"
+   ],
+   "roles": [
+    {
+     "roleId": "supply-chain-management",
+     "direction": "供需与库存计划",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "需求预测、安全库存模型、补货计划（MRP/DRP）、库存周转、供需平衡表。",
+    "method": "用时间序列或因果模型做需求预测，设安全库存与再订货点，跑补货计划平衡供需，监控库存周转与缺货。适用于供应链计划，工具为预测模型、ERP与库存看板。",
+    "judgment": "区分预测偏差、安全库存不当、牛鞭效应、缺货积压；看库存是否健康供需平衡。预测准确、安全库存合理、周转健康、缺货受控，才算通过。",
+    "internTask": "做需求预测设安全库存与再订货点，跑补货计划，监控库存周转与缺货，分析供需平衡，输出库存计划报告。",
+    "deliverable": "需求预测、安全库存与补货计划、库存周转分析、供需平衡报告。",
+    "metric": "预测准确率；库存周转天数；缺货率；积压占比。原始记录为需求数据、预测与库存。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1081.00",
+     "expect": [
+      "logistic",
+      "plan"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1081.00",
+     "expect": [
+      "inventory",
+      "analy"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-supplier-procure",
+   "name": "寻源比价与供应商协同",
+   "jdKeywords": [
+    "寻源",
+    "比价",
+    "供应商",
+    "采购",
+    "sourcing",
+    "procurement",
+    "supplier"
+   ],
+   "roles": [
+    {
+     "roleId": "supply-chain-management",
+     "direction": "供应商与采购协同",
+     "priority": 1
+    },
+    {
+     "roleId": "procurement-supply",
+     "direction": "寻源与比价",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "供应商库、寻源比价表、采购合同与订单、供应商绩效评估、协同记录。",
+    "method": "做供应商寻源与资质审核，比价议价定标，签采购合同下订单，评估供应商绩效（质量、交付、成本），协同改进。适用于采购管理，工具为供应商库、比价模板与绩效评估。",
+    "judgment": "区分供应商资质风险、比价不公、合同条款风险、绩效不达标；看采购是否合规经济。资质审核、比价公正、合同风险可控、绩效达标，才算通过。",
+    "internTask": "做供应商寻源资质审核，比价议价定标，管理采购合同订单，评估供应商绩效，输出寻源比价与绩效报告。",
+    "deliverable": "供应商库与资质、寻源比价表、采购合同订单、供应商绩效评估。",
+    "metric": "供应商数；比价节约率；交付准时率；绩效达标率。原始记录为寻源、比价与绩效。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1081.00",
+     "expect": [
+      "purchas",
+      "buyer"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1081.00",
+     "expect": [
+      "negotiat",
+      "supplier"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-warehouse-op",
+   "name": "入库拣选发货作业管理",
+   "jdKeywords": [
+    "入库",
+    "拣选",
+    "发货",
+    "仓储",
+    "warehouse",
+    "picking",
+    "shipping"
+   ],
+   "roles": [
+    {
+     "roleId": "warehouse-operations",
+     "direction": "入库/拣选/发货作业管理",
+     "priority": 1
+    },
+    {
+     "roleId": "logistics-trade",
+     "direction": "仓储分拣与装卸操作",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "入库验收单、库位与拣选路径、发货复核、WMS作业记录、作业效率指标。",
+    "method": "按WMS做入库验收上架、优化拣选路径（波次、播种）、发货复核打包，监控作业效率与准确率。适用于仓储作业，工具为WMS、拣选设备与作业看板。",
+    "judgment": "区分入库差错、拣选错误、发货漏复核、库位混乱；看作业是否准确高效。入库准确、拣选正确、发货复核、库位清晰，才算通过。",
+    "internTask": "按WMS做入库验收上架，优化拣选路径执行拣选，发货复核打包，监控作业效率准确率，输出仓储作业报告。",
+    "deliverable": "入库验收与上架记录、拣选发货记录、WMS作业数据、作业效率报告。",
+    "metric": "作业单量；拣选准确率；发货准确率；人均时效。原始记录为WMS、作业与效率数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-7065.00",
+     "expect": [
+      "warehouse",
+      "stock"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-7065.00",
+     "expect": [
+      "shipping",
+      "material"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-inventory-accuracy",
+   "name": "库存准确与盘点校验",
+   "jdKeywords": [
+    "库存",
+    "盘点",
+    "准确",
+    "inventory",
+    "cycle count",
+    "accuracy"
+   ],
+   "roles": [
+    {
+     "roleId": "warehouse-operations",
+     "direction": "库存准确与盘点校验",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "库存台账、盘点计划（循环盘、全面盘）、盘盈盘亏、差异分析、库存调整记录。",
+    "method": "做循环盘点与全面盘点，比对账实库存，分析盘盈盘亏差异原因，按审批做库存调整，提升库存准确率。适用于库存管理，工具为WMS、盘点工具与差异分析。",
+    "judgment": "区分账实不符、盘点误差、差异原因不明、调整违规；看库存是否账实一致。盘点覆盖、账实一致、差异可归因、调整合规，才算通过。",
+    "internTask": "执行循环与全面盘点，比对账实库存，分析盘盈盘亏差异原因，按审批做库存调整，输出盘点与差异报告。",
+    "deliverable": "盘点计划与记录、盘盈盘亏差异分析、库存调整记录、库存准确率报告。",
+    "metric": "盘点SKU数；库存准确率；差异关闭率；调整合规率。原始记录为台账、盘点与差异。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-7065.00",
+     "expect": [
+      "inventory",
+      "stock"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-7065.00",
+     "expect": [
+      "record",
+      "verify"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-logistics-network",
+   "name": "运输配送网络规划",
+   "jdKeywords": [
+    "运输",
+    "配送",
+    "网络",
+    "路由",
+    "transport",
+    "network",
+    "routing"
+   ],
+   "roles": [
+    {
+     "roleId": "logistics-management",
+     "direction": "运输与配送网络规划",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "物流网络节点、运输线路与路由、运力配置、网络优化模型、时效成本分析。",
+    "method": "规划物流网络节点与运输线路，用路由优化模型配运力，平衡时效与成本，做网络仿真优化。适用于物流网络规划，工具为网络优化模型、GIS与仿真。",
+    "judgment": "区分网络冗余、路由低效、运力错配、时效成本失衡；看网络是否高效经济。网络合理、路由优化、运力匹配、时效成本平衡，才算通过。",
+    "internTask": "规划物流网络节点与线路，用路由优化配运力，做网络仿真，分析时效成本，输出物流网络规划报告。",
+    "deliverable": "物流网络与线路规划、路由优化与运力配置、网络仿真、时效成本分析。",
+    "metric": "网络节点数；路由优化率；运力利用率；时效达标率。原始记录为网络、路由与仿真。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-3071.00",
+     "expect": [
+      "transport",
+      "logistic"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-3071.00",
+     "expect": [
+      "plan",
+      "analy"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-delivery-route",
+   "name": "末端配送路由与时效",
+   "jdKeywords": [
+    "末端",
+    "配送",
+    "路由",
+    "时效",
+    "last mile",
+    "delivery",
+    "routing"
+   ],
+   "roles": [
+    {
+     "roleId": "delivery-operations",
+     "direction": "末端配送路由与时效管理",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "配送订单、路由规划、运力调度、时效监控、签收与异常记录。",
+    "method": "按订单做末端配送路由优化，调度运力，监控配送时效与签收，处理异常（拒收、地址错），复盘配送效率。适用于末端配送，工具为路由系统、调度平台与时效看板。",
+    "judgment": "区分路由低效、运力不足、时效超时、异常未处理；看配送是否准时高效。路由优化、运力匹配、时效达标、异常闭环，才算通过。",
+    "internTask": "做末端配送路由优化调度运力，监控时效与签收，处理配送异常，复盘效率，输出配送路由与时效报告。",
+    "deliverable": "配送路由与运力调度、时效监控、签收与异常记录、配送效率报告。",
+    "metric": "配送单量；准时率；路由优化率；异常关闭率。原始记录为订单、路由与签收。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-3033.00",
+     "expect": [
+      "delivery",
+      "driver"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-3033.00",
+     "expect": [
+      "schedul",
+      "route"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-transport-safety",
+   "name": "运输安全驾驶与载荷合规",
+   "jdKeywords": [
+    "运输",
+    "安全驾驶",
+    "载荷",
+    "transport",
+    "safety",
+    "load compliance"
+   ],
+   "roles": [
+    {
+     "roleId": "transport-operations",
+     "direction": "干线/客运运输安全驾驶",
+     "priority": 1
+    },
+    {
+     "roleId": "transport-crew",
+     "direction": "运行安全与检查单",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "车辆检查单、驾驶规程、载荷与捆扎、行车记录、安全合规核查。",
+    "method": "按检查单做车辆出车前检查，遵守驾驶规程与限速，合规载荷捆扎，记录行车与休息，做安全合规核查。适用于运输安全，工具为检查单、行车记录与载荷标准。",
+    "judgment": "区分车辆隐患、疲劳驾驶、超载、捆扎不当；看运输是否安全合规。车辆检查到位、驾驶合规、载荷合规、无疲劳驾驶，才算通过。",
+    "internTask": "按检查单做车辆检查，遵守驾驶规程合规载荷捆扎，记录行车休息，做安全合规核查，输出运输安全记录。",
+    "deliverable": "车辆检查单、行车与休息记录、载荷捆扎核查、安全合规记录。",
+    "metric": "运输趟次；车辆检查完成率；超载数应为0；安全事故数应为0。原始记录为检查单、行车与载荷。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-3032.00",
+     "expect": [
+      "driver",
+      "truck"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-3032.00",
+     "expect": [
+      "safety",
+      "vehicle"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-freight-forward",
+   "name": "多式联运操作与单证",
+   "jdKeywords": [
+    "货运",
+    "多式联运",
+    "单证",
+    "报关",
+    "freight",
+    "multimodal",
+    "documentation"
+   ],
+   "roles": [
+    {
+     "roleId": "freight-forwarding",
+     "direction": "多式联运操作与单证",
+     "priority": 1
+    },
+    {
+     "roleId": "logistics-trade",
+     "direction": "贸易单证与跨境协调",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "托运书、提单与报关单证、舱位运力采购、报价、多式联运方案。",
+    "method": "按托运需求做多式联运方案，采购舱位运力报价，制作提单报关单证，协调跨境运输与清关。适用于货运代理，工具为货代系统、单证模板与报价。",
+    "judgment": "区分单证错误、舱位不足、报价失误、清关延误；看单证是否合规运输顺畅。单证准确合规、舱位落实、报价合理、清关顺畅，才算通过。",
+    "internTask": "做多式联运方案采购舱位报价，制作提单报关单证，协调跨境运输清关，输出货代操作与单证记录。",
+    "deliverable": "多式联运方案、提单报关单证、舱位报价、跨境协调记录。",
+    "metric": "货代票数；单证准确率；舱位落实率；清关准时率。原始记录为托运、单证与报价。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/43-5011.01",
+     "expect": [
+      "freight",
+      "cargo"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/43-5011.01",
+     "expect": [
+      "document",
+      "shipping"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-freight-tracking",
+   "name": "货运跟踪与异常处理",
+   "jdKeywords": [
+    "货运跟踪",
+    "异常",
+    "在途",
+    "tracking",
+    "exception",
+    "in-transit"
+   ],
+   "roles": [
+    {
+     "roleId": "freight-forwarding",
+     "direction": "货运跟踪与异常处理",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "在途货物跟踪、节点状态、异常事件（延误、破损、丢失）、处理记录、客户沟通。",
+    "method": "跟踪在途货物节点状态，监控异常（延误、破损、丢失），按预案处理并通知客户，做异常归因与改进。适用于货运跟踪，工具为跟踪系统、异常预案与客户沟通。",
+    "judgment": "区分跟踪盲区、异常误报、处理滞后、责任不清；看异常是否及时闭环。跟踪覆盖、异常及时识别、处理闭环、责任清晰，才算通过。",
+    "internTask": "跟踪在途货物节点状态，监控异常按预案处理，通知客户并归因，输出货运跟踪与异常报告。",
+    "deliverable": "在途跟踪记录、异常事件与处理、客户沟通、异常归因报告。",
+    "metric": "跟踪票数；异常识别及时率；异常关闭率；客户满意度。原始记录为跟踪、异常与沟通。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/43-5011.01",
+     "expect": [
+      "freight",
+      "cargo"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/43-5011.01",
+     "expect": [
+      "monitor",
+      "customer"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-logistics-cost",
+   "name": "物流成本与服务水平核算",
+   "jdKeywords": [
+    "物流成本",
+    "服务水平",
+    "核算",
+    "logistics cost",
+    "service level",
+    "KPI"
+   ],
+   "roles": [
+    {
+     "roleId": "logistics-management",
+     "direction": "物流成本与服务水平核算",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "物流成本明细（运输、仓储、管理）、服务水平指标、成本核算模型、绩效复盘。",
+    "method": "核算物流各环节成本，定义服务水平指标（准时、破损、满意），做成本服务平衡分析，绩效复盘优化。适用于物流成本管理，工具为成本核算、KPI看板与复盘。",
+    "judgment": "区分成本归集错、服务水平失真、成本服务失衡；看核算是否准确平衡。成本归集准确、服务水平真实、成本服务平衡、复盘有改进，才算通过。",
+    "internTask": "核算物流各环节成本，定义服务水平指标，做成本服务平衡分析，绩效复盘，输出物流成本与服务报告。",
+    "deliverable": "物流成本核算、服务水平指标、成本服务平衡分析、绩效复盘报告。",
+    "metric": "成本核算项；单位物流成本；准时率；破损率。原始记录为成本明细、KPI与复盘。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-3071.00",
+     "expect": [
+      "logistic",
+      "transport"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-3071.00",
+     "expect": [
+      "cost",
+      "analy"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-warehouse-safety",
+   "name": "仓内安全与设备操作",
+   "jdKeywords": [
+    "仓内安全",
+    "设备",
+    "叉车",
+    "warehouse safety",
+    "equipment",
+    "forklift"
+   ],
+   "roles": [
+    {
+     "roleId": "warehouse-operations",
+     "direction": "仓内安全与设备操作规范",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "仓内安全规程、叉车等设备操作、消防与通道、安全检查、设备维护记录。",
+    "method": "按规程操作叉车等设备，维护仓内消防通道与堆垛安全，做安全检查与设备维护，培训持证上岗。适用于仓内安全，工具为设备操作规程、安全检查表与消防。",
+    "judgment": "区分违规操作、堆垛倒塌风险、通道堵塞、设备故障；看仓内是否安全。操作合规、堆垛安全、通道畅通、设备完好，才算通过。",
+    "internTask": "按规程操作叉车设备，维护消防通道堆垛安全，做安全检查与设备维护，输出仓内安全与设备记录。",
+    "deliverable": "设备操作记录、安全检查表、消防通道核查、设备维护记录。",
+    "metric": "设备操作台时；安全检查得分；违规操作数应为0；设备完好率。原始记录为操作、检查与维护。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-7065.00",
+     "expect": [
+      "warehouse",
+      "equipment"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-7065.00",
+     "expect": [
+      "safety",
+      "operat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-procurement",
+   "name": "采购合同订单与绩效",
+   "jdKeywords": [
+    "采购",
+    "合同",
+    "订单",
+    "供应商绩效",
+    "procurement",
+    "contract",
+    "PO"
+   ],
+   "roles": [
+    {
+     "roleId": "procurement-supply",
+     "direction": "合同与订单管理",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "采购合同、采购订单PO、到货验收、供应商绩效、采购合规记录。",
+    "method": "管理采购合同与订单，跟踪到货验收，评估供应商绩效（质量交付成本），做采购合规与对账。适用于采购执行，工具为ERP采购、合同管理与绩效评估。",
+    "judgment": "区分合同执行偏差、订单延误、验收不严、绩效不达标；看采购是否合规受控。合同执行到位、订单按期、验收严格、绩效达标，才算通过。",
+    "internTask": "管理采购合同订单跟踪到货验收，评估供应商绩效，做采购合规对账，输出采购执行与绩效报告。",
+    "deliverable": "采购合同订单、到货验收记录、供应商绩效、采购合规对账。",
+    "metric": "订单数；按期交付率；验收合格率；绩效达标率。原始记录为合同、订单与验收。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1023.00",
+     "expect": [
+      "purchas",
+      "buyer"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1023.00",
+     "expect": [
+      "contract",
+      "record"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-ground-ops",
+   "name": "现场作业安全与巡检",
+   "jdKeywords": [
+    "现场",
+    "安检",
+    "巡检",
+    "ground operations",
+    "security",
+    "inspection"
+   ],
+   "roles": [
+    {
+     "roleId": "ground-operations",
+     "direction": "现场作业与安全",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "现场作业规程、安检与巡检、行李货物处理、设备巡检、安全记录。",
+    "method": "按规程做现场作业与安检，处理行李货物客流，巡检设备与安全设施，记录异常并处置。适用于现场运营，工具为作业规程、安检设备与巡检表。",
+    "judgment": "区分安检遗漏、作业违规、设备隐患、异常未处置；看现场是否安全有序。安检到位、作业合规、设备完好、异常闭环，才算通过。",
+    "internTask": "按规程做现场作业安检，处理行李货物客流，巡检设备安全设施，记录处置异常，输出现场作业与安全记录。",
+    "deliverable": "现场作业与安检记录、行李货物处理、设备巡检、安全异常记录。",
+    "metric": "作业量；安检覆盖率；设备巡检完成率；安全事故数应为0。原始记录为作业、安检与巡检。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/33-9099.00",
+     "expect": [
+      "security",
+      "protective"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/33-9099.00",
+     "expect": [
+      "inspect",
+      "safety"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-transport-service",
+   "name": "旅客货物服务与应急",
+   "jdKeywords": [
+    "乘务",
+    "旅客",
+    "服务",
+    "应急",
+    "passenger",
+    "service",
+    "emergency"
+   ],
+   "roles": [
+    {
+     "roleId": "transport-crew",
+     "direction": "旅客/货物服务",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "旅客货物服务规程、服务记录、应急程序、安全检查单、旅客沟通。",
+    "method": "按规程提供旅客货物服务，执行安全检查单与应急程序，处理旅客诉求与突发，记录服务与应急。适用于乘务服务，工具为服务规程、应急程序与检查单。",
+    "judgment": "区分服务不到位、应急程序生疏、安全检查遗漏、沟通不当；看服务是否安全规范。服务规范、应急熟练、安全检查到位、沟通得体，才算通过。",
+    "internTask": "按规程提供旅客货物服务，执行安全检查单与应急程序，处理旅客诉求突发，记录服务与应急，输出乘务服务记录。",
+    "deliverable": "旅客货物服务记录、安全检查单、应急程序执行、旅客沟通记录。",
+    "metric": "服务班次；旅客满意度；安全检查完成率；应急处置及时率。原始记录为服务、检查与应急。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-2031.00",
+     "expect": [
+      "passenger",
+      "service"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-2031.00",
+     "expect": [
+      "safety",
+      "emergency"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-supply-performance",
+   "name": "供应链绩效与风险复盘",
+   "jdKeywords": [
+    "供应链",
+    "绩效",
+    "风险",
+    "supply chain",
+    "performance",
+    "risk"
+   ],
+   "roles": [
+    {
+     "roleId": "supply-chain-management",
+     "direction": "供应链绩效与风险复盘",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "供应链KPI（交付、成本、质量、柔性）、风险地图、复盘报告、改进措施。",
+    "method": "建供应链KPI体系监控绩效，做风险地图识别断链风险，复盘供应链事件，定改进与韧性措施。适用于供应链绩效，工具为KPI看板、风险地图与复盘。",
+    "judgment": "区分KPI失真、风险遗漏、复盘主观、改进无效；看绩效是否达标风险受控。KPI准确、风险识别全面、复盘有据、改进有效，才算通过。",
+    "internTask": "建供应链KPI监控绩效，做风险地图识别断链风险，复盘供应链事件定改进，输出供应链绩效与风险报告。",
+    "deliverable": "供应链KPI看板、风险地图、事件复盘、改进与韧性措施。",
+    "metric": "KPI达标率；风险识别数；复盘改进闭环率；交付准时率。原始记录为KPI、风险与复盘。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1081.00",
+     "expect": [
+      "logistic",
+      "supply"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1081.00",
+     "expect": [
+      "analy",
+      "risk"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-delivery-service",
+   "name": "配送服务与绿色运力",
+   "jdKeywords": [
+    "配送服务",
+    "客户体验",
+    "运力",
+    "绿色",
+    "delivery service",
+    "experience",
+    "fleet"
+   ],
+   "roles": [
+    {
+     "roleId": "delivery-operations",
+     "direction": "配送服务与客户体验复盘",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "配送服务标准、客户体验数据、运力调度、绿色配送、服务复盘。",
+    "method": "定配送服务标准，监控客户体验（时效、态度、破损），调度运力，推绿色配送（新能源、包装回收），复盘服务。适用于配送服务，工具为服务标准、体验看板与调度。",
+    "judgment": "区分服务不达标、体验差、运力错配、绿色措施无效；看服务是否优质可持续。服务达标、体验良好、运力匹配、绿色有效，才算通过。",
+    "internTask": "定配送服务标准监控客户体验，调度运力，推绿色配送措施，复盘服务，输出配送服务与体验报告。",
+    "deliverable": "配送服务标准、客户体验数据、运力调度、绿色配送与服务复盘。",
+    "metric": "服务达标率；客户满意度；破损率；绿色配送占比。原始记录为服务、体验与调度。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-3033.00",
+     "expect": [
+      "delivery",
+      "driver"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/53-3033.00",
+     "expect": [
+      "customer",
+      "service"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  }
+ ]
+}

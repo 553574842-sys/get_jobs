@@ -1,0 +1,217 @@
+ai-product-manager | AI 产品经理 | 评测体系与评分函数设计, Agent 工作流与工具调用编排, RAG 检索增强与知识集成, 生成式产品工作流与验收判准
+data-analyst | 数据分析师 | 指标定义与语义层建模, 数据质量与参考数据治理, 实验设计与因果归因, 欺诈检测建模与特征工程
+media-content-ops | 传媒内容运营 | 选题筛查与受众研究, 分平台改编与分发策略, 内容表现复盘与受众趋势
+ml-engineer | 机器学习工程师 | 训练流水线与可复现评估, 推理部署与资源开销, 模型监控与回归
+algorithm-engineer | 算法工程师 | 基线与对照算法, 复杂度与基准测试, 自动验证与搜索
+llm-algorithm-engineer | 大模型算法 | 提示与模型对照, 任务评测与基准, 错误分类与迭代
+recommendation-algorithm-engineer | 推荐算法 | 候选召回与排序, 离线指标与评测集, 线上验证
+search-algorithm-engineer | 搜索算法 | 召回与排序相关性, 相关性标注与评测集, 查询日志分析
+vision-algorithm-engineer | 图像算法 | 视频/图像表示与生成质量指标, 失败样本分析与回归, 感知质量盲测与多语言唇形同步评测
+test-development-engineer | 测试开发 | 自动化测试套件与CI/CD维护, 自动化评测用例与回归, 缺陷复现与错误分类, 对照与盲测评估设计
+devops-engineer | 运维开发工程师 | 部署流水线与灰度发布, 故障响应与无责复盘, 服务可观测性与指标
+data-product-manager | 数据产品经理 | 指标体系与口径治理, 数据产品需求与验收, 数据供给与分发场景梳理
+ai-product-operations | AI产品运营 | 功能启用与发布运营, 用户反馈与输出质量分层, 内容/功能表现复盘与迭代
+bi-engineer | BI工程师 | SQL 数据管道与源到目标映射, 语义模型与可复用 BI 报表, 报表刷新与数据质量校验
+data-governance-engineer | 数据治理工程师 | 数据资产编目与所有权 RACI, 数据字典与元数据/合规归档, 数据质量规则与血缘/访问控制
+data-warehouse-engineer | 数据仓库工程师 | 事实维度建模, ETL 增量加载与分区, 仓库架构与刷新校验
+data-mining-engineer | 数据挖掘工程师 | 数据清洗与特征工程, 模型比较与误差分析, 因果/特征平台应用
+business-data-analyst | 商业数据分析 | 指标口径与漏斗分群, 业务复盘与归因, 业务验收测试
+financial-data-analyst | 金融数据分析 | 市场与账户数据质量核对, 金融指标口径与解释, 区间对照与归因
+financial-product-manager | 金融产品经理 | 业务规则与风控约束建模, 用户旅程与需求验收, 数据产品交付与来源治理
+industry-research-analyst | 行业研究 | 行业指标与供需口径核对, 公司分组与可比基准, 来源与口径追溯
+quantitative-researcher | 量化研究 | 信号假设与特征工程, 回测与样本外验证, 交易成本与误差分析
+risk-management-analyst | 风险管理/控制 | 风险指标与阈值监控, 欺诈/违约模型验证, 风控数据质量与审计
+new-media-operations | 新媒体运营 | 分平台内容改编与排期发布, 受众趋势监测与选题, 触达互动与导流复盘
+video-operations | 视频运营 | 短视频选题与节目 clips 剪辑, 视频制作发布与完播留存分析, 跨渠道视频分发与 SEO
+marketing-specialist | 市场营销 | 整合营销活动规划与交付, 活动效果评估与归因, 受众研究与定位
+media-planner | 媒介策划 | 媒介组合与渠道选择, 媒介预算与投放复盘, 渠道策略调整依据
+brand-planner | 品牌策划 | 品牌定位与一致性, 品牌发布与跨渠道传播, 品牌活动测量
+event-planner | 活动策划 | 场次与排期策划, 报名转化与现场协调, 活动复盘与效果测量
+cross-border-ecommerce-operations | 跨境电商运营 | 货品与促销规划, 渠道转化与跨境履约指标, 促销复盘与获客成本
+user-operations | 用户运营 | 用户分群与激活, 留存与触达验证, 转化与活动复盘
+ad-placement-specialist | 广告投放专员 | 创意对照与投放优化, 转化归因与获客成本, 渠道预算与投放复盘
+public-relations-specialist | 公关专员 | 媒介沟通与素材审核, 发布与覆盖监测, 议题研判与回应口径
+frontend-developer | 前端开发 | 可访问前端代码, 可复用开放代码, 用户需求交互设计
+mobile-developer | 移动开发 | 测试驱动安全代码, 可复用代码与组件, 满足用户需求的软件改进
+data-scientist | 数据科学家 | 数据探索与可视化, 分析支撑决策, 数据伦理与合规使用
+deep-learning-engineer | 深度学习 | 模型训练与部署基础设施, 模型全生命周期维护, 模型选型评估
+nlp-engineer | 自然语言处理 | 语言模型训练与部署, 模型评估与错误分析, 产品化语言解决方案选型
+hardware-engineer | 硬件工程师 | 计量校准与证书, 电气测试与不确定度, 量值溯源与记录
+systems-administrator | 系统管理员 | 核心基础设施维护, 生产服务支持管理, 基础设施变更与可靠性
+network-engineer | 网络工程师 | 网络设计与规格, 云网络架构, 网络可靠性与安全
+big-data-developer | 大数据开发工程师 | 数据产品与管道构建, 数据系统集成, 数据服务质量与治理
+financial-analysis | 财务分析 | 财务报表与经营分析, 数据准备与指标分析, 投资与估值分析
+auditor | 审计 | 审计准则与鉴证, 审计数据分析, 风险评估与内控
+actuarial-analyst | 保险精算师 | 精算建模与风险定价, 量化方法与统计, 数据分析与校验
+ma-analyst | 并购 | 公司金融与估值, 并购鉴证与尽调, 管理会计与协同测算
+finance-bp | 财务BP | 管理会计与预算, 业务指标与数据沟通, 财务鉴证口径
+cost-management | 成本管理 | 成本核算与控制, 成本数据分析, 绩效与预算管理
+financial-advisor | 财务顾问 | 投资分析与组合, 客户财务数据沟通, 合规与鉴证口径
+risk-algorithm-engineer | 风控算法 | 风险建模与量化, 数据管道与特征, 模型审计与验证
+anti-fraud-algorithm-engineer | 反欺诈/风控算法 | 欺诈检测建模, 异常与损失分析, 审计式验证
+insurance-assessor | 保险公估师 | 损失理算与公估, 风险与定价理解, 数据记录与报告
+editor | 编辑 | 选题与稿件编辑, 多平台发布与品牌口径, 受众数据驱动内容, 合规与伦理审核
+screenwriter | 编剧 | 叙事结构与人物, 题材调研, 改稿与交付
+director | 导演/编导 | 成片观感与视觉口径, 镜头与叙事顺序, 录制与现场统筹, 叙事结构把控
+video-editor | 视频剪辑 | 粗剪与素材整理, 叙事顺序拼接, 编辑软件与输出, 与制作团队对口径
+publishing-distribution | 出版/发行 | 多渠道发行与排期, 订阅与读者增长, 版权与合规
+ad-creative | 广告创意师 | 创意与品牌口径, 受众与媒体匹配, 创意效果复盘, 素材制作
+pr-manager | 公关经理/主管 | PR 活动策划交付, 舆情监测, 媒介关系与发布稿, 口径与声明
+overseas-operations | 海外运营 | 跨市场渠道与本地化, 国际受众分析, 跨境活动与导流
+ecommerce-specialist | 电商专员 | 库存与议价, 促销与转化, 销售分析与预测
+store-promotion | 店铺推广 | 促销与店内活动, 媒体计划与投放, 活动效果复盘
+credit-analysis | 信贷管理 | 信用评估与授信审批, 贷后监控与催收保全, 资金与资产负债管理
+ux-designer | UX/交互设计 | 用户研究, 交互原型, 界面视觉与无障碍
+market-research-analyst | 市场/用户研究 | 调研设计, 数据质量与口径, 分析与分群
+audio-production | 音频制作 | 录音与混音, 声音设计, 多语言音频输出
+platform-operations | 平台运营 | 平台日常运营, 活动执行与用户支持, 可靠性与复盘
+product-manager | 产品经理 | 需求与路线规划, 交付协调与验收, 指标与效果复盘
+software-developer | 软件开发 | 编码实现与模块设计, 测试调试与质量, 数据管道与集成
+operations-specialist | 运营专员 | 服务运营与监控, 活动交付与协调, 用户反馈与迭代
+av-engineer | 音视频开发 | 音视频编解码与管道, 质量评测与失败样本, 生成与渲染集成
+architectural-designer | 建筑设计 | 建筑设计方案与图纸, 建筑制图与可视化, 设计合规与验收
+structural-civil-engineer | 建筑结构工程师 | 结构/土木设计与分析, 基础设施（道路/桥隧/水利）工程, 勘察与测量复核
+mep-building-services-engineer | 建筑机电工程师 | 机电/给排水/暖通系统设计, 电气/弱电/智能化与照明, 消防与系统调试合规
+construction-project-manager | 工程项目经理 | 施工组织与进度管理, 质量/验收/资料管理, 材料/劳务/分包协调
+quantity-surveyor | 工程造价 | 工程量清单与造价, 招投标与合同管理, 成本复核与结算
+construction-safety-officer | 安全管理 | 施工安全体系与检查, 风险识别与整改, 安全培训与合规
+bim-engineer | BIM工程师 | BIM 建模与协同, 模型审查与 clash 检测, 数字化交付与进度联动
+urban-landscape-designer | 城市规划与设计 | 城市/景观/室内方案设计, 环境艺术与表现, 幕墙/精装专项设计
+real-estate-development | 地产策划总监 | 开发报建与投资拓展, 策划/营销/招商, 资产评估与资产管理
+property-facilities-manager | 物业工程管理 | 物业工程与设施维护, 物业品质/环境/安全管理, 物业经营与租赁
+machine-operator | 制造操作技工 | 设备操作与安全规程, 工艺参数执行与自检, 物料搬运与现场5S
+automotive-engineer | 变速箱/传动系统工程师 | 车辆评估与定价, 车况检测与瑕疵核对, 交易与上架资料跟进
+aerospace-marine-rail-engineer | 航空船舶轨道交通工程 | 结构设计与强度校核, 维修保养与可靠性, 制造工艺与合规
+textile-apparel-engineer | 纺织服装工程 | 版型/工艺开发, 面辅料与质量管理, 打样与生产跟进
+quality-engineer | 质量工程 | 检验/测试与判定, 质量体系与审核, 故障/可靠性分析
+materials-chemical-environment-engineer | 材料化工环境工程 | 材料/配方研发, 化学分析与安全处置, 工艺放大与环保合规
+electrical-power-energy-engineer | 电气电力能源工程 | 电气/电力系统设计, 能源/热管理分析, 设备调试与安全
+production-operations-manager | 生产运营管理 | 生产计划与物料控制, 现场运营与人员协调, 质量/成本/交付复盘
+industrial-lean-engineer | 工业精益工程 | 精益/IE 改善, 产能与布局规划, 智能制造项目推进
+cad-cnc-technician | CAD数控技术 | CAD 制图/建模, CNC 编程与操机, 图纸公差与自检
+mechanical-engineer | 机械工程 | 机械结构/零部件设计, 工艺/制程开发, 仿真/试验与故障分析
+school-teacher | 中小学教师 | 课程设计与学科教学法, 课堂评估与差异化教学, 学生安全与家校沟通
+early-years-teacher | 幼儿/早教教师 | 早期发展观察与游戏化学习, 保育与安全照护, 家园共育与个别化支持
+special-needs-teacher | 特教/康复教师 | 个别化教育计划与康复训练, 行为支持与无障碍教学, 多专业协作与家庭指导
+exam-prep-teacher | 留学/升学考试培训教师 | 考纲拆解与备考课程设计, 模考诊断与提分反馈, 留学/升学规划衔接
+supply-chain-management | 供应链管理 | 供需与库存计划, 供应商与采购协同, 供应链绩效与风险复盘
+logistics-management | 物流管理 | 运输与配送网络规划, 物流成本与服务水平核算, 物流安全与合规运营
+warehouse-operations | 仓储运营 | 入库/拣选/发货作业管理, 库存准确与盘点校验, 仓内安全与设备操作规范
+delivery-operations | 配送运营 | 末端配送路由与时效管理, 配送服务与客户体验复盘, 绿色配送与运力调度
+transport-operations | 运输驾驶运营 | 干线/客运运输安全驾驶, 车辆检查与载荷合规, 运输排班与里程成本核算
+freight-forwarding | 货运代理操作 | 多式联运操作与单证, 舱位/运力采购与报价, 货运跟踪与异常处理
+journalist | 记者 | 选题与采访, 事实核查与信源, 多平台稿件与分发
+game-designer | 游戏策划 | 职责方向一, 职责方向二, 职责方向三
+translator | 阿拉伯语翻译 | 职责方向一, 职责方向二, 职责方向三
+legal-counsel | 法务经理 | 职责方向一, 职责方向二, 职责方向三
+management-consultant | 管理咨询师 | 职责方向一, 职责方向二, 职责方向三
+automotive-service | 4S店经理/维修站经理 | 职责方向一, 职责方向二, 职责方向三
+energy-environment-engineer | 地质工程师 | 职责方向一, 职责方向二, 职责方向三
+agri-forestry-fishery | 场长（农/林/牧/渔） | 职责方向一, 职责方向二, 职责方向三
+customer-service-operations | 客服经理 | 职责方向一, 职责方向二, 职责方向三
+live-streaming-operations | 带货主播 | 职责方向一, 职责方向二, 职责方向三
+production-crew | 灯光师 | 职责方向一, 职责方向二, 职责方向三
+talent-management | 经纪人 | 职责方向一, 职责方向二, 职责方向三
+counseling-psychology | 婚恋咨询师 | 职责方向一, 职责方向二, 职责方向三
+public-service-social-work | 辅警 | 职责方向一, 职责方向二, 职责方向三
+embedded-systems-engineer | 嵌入式软件开发 | 职责方向一, 职责方向二, 职责方向三
+data-annotation-specialist | 数据标注师 | 职责方向一, 职责方向二, 职责方向三
+security-forensics-analyst | 电子数据取证分析师 | 职责方向一, 职责方向二, 职责方向三
+esg-sustainability | 可持续发展岗(ESG) | 职责方向一, 职责方向二, 职责方向三
+sales-engineer | 通信销售工程师 | 职责方向一, 职责方向二, 职责方向三
+sales-representative | 销售代表 | 线索开发与资格判定, 产品演示与报价谈判, 成交跟进与回款协同
+sales-management | 销售管理 | 目标分解与_pipeline_预测, 团队辅导与绩效复盘, 区域/渠道策略与预算
+key-account-sales | 大客户销售 | 客户分层与账户计划, 续约/增购与流失预警, 跨部门交付协调
+channel-sales | 渠道与商务拓展 | 伙伴招募与分级管理, 联合方案与报价支持, 渠道业绩与冲突治理
+sales-support | 销售支持与客服 | 订单/合同与数据录入核对, 售前咨询与工单流转, 销售报表与口径维护
+property-sales | 房产销售 | 房源/客源匹配与带看, 估价与交易合规核对, 按揭/过户流程协同
+auto-sales | 汽车销售 | 车型配置与试驾转化, 金融/保险方案报价, 二手评估与置换流程
+pharma-medical-sales | 医药医疗器械销售 | 学术推广与合规拜访, 渠道/药店覆盖与陈列, 器械招投标与入院流程
+consultative-sales | 顾问式销售 | 需求诊断与方案匹配, 体验/试听课转化, 长期关系与转介绍
+retail-store-operations | 门店零售运营 | 排班/陈列与库存周转, 门店销售目标与促销执行, 巡店检查与服务标准
+project-manager | 项目管理 | 项目计划与里程碑管理, 跨团队协调与交付治理, 风险与变更控制
+executive-management | 高级管理 | 战略决策与资源配置, 组织治理与跨部门领导, 经营目标与绩效管理
+human-resources | 人力资源 | 招聘与人才配置, 绩效与薪酬管理, 员工关系与组织发展
+administration | 行政/秘书 | 行政事务与日程协调, 文书档案与信息管理, 接待与后勤保障
+legal-compliance | 法务/合规 | 合同与法律事务审核, 合规监控与利益冲突管理, 客户保密与服务合规
+accounting-finance | 会计核算 | 财务核算与报表编制, 结算与成本归集, 披露与税务合规
+investment-financing | 投资/融资 | 投资分析与估值, 融资方案与尽调, 组合与风险管理
+customer-service | 客户服务 | 客户沟通与诉求处理, 服务流程与质量管控, 票务/签证/接待操作
+travel-tourism | 旅游/景区 | 行程策划与计调操作, 景区/民宿运营与接待, 讲解与游客服务
+hospitality-food | 餐饮/酒店 | 烹饪与食品安全管理, 酒店/餐饮前厅与客房运营, 宴会与活动服务交付
+retail-store | 零售/门店 | 门店运营与陈列理货, 导购促销与收银防损, 品类与卖场管理
+beauty-wellness | 美容/健身/家政 | 美容美体与健身指导服务, 家政/母婴照护操作, 宠物照护与训练
+maintenance-technician | 维修/技工 | 设备故障诊断与维修, 保养计划与安全操作, 维修记录与备件管理
+security-safety | 安保/安全 | 安防巡查与风险识别, 出入与秩序管理, 应急处置与押运安全
+logistics-trade | 物流/跟单/贸易 | 订单与跟单流程管理, 仓储分拣与装卸操作, 贸易单证与跨境协调
+public-service | 公共/社会服务 | 公共服务事务办理, 社区/志愿活动组织, 政策执行与记录
+public-health | 公共卫生 | 疾病监测与防控操作, 公共卫生宣教, 卫生合规记录
+systems-analyst | 系统/需求分析 | 需求 elicitation 与规格编写, 系统流程建模, 验收标准与变更分析
+management-trainee | 管培/储备 | 轮岗学习与业务理解, 项目协助与汇报, 管理能力培养
+visual-3d-artist | 数字美术/3D动画设计 | 3D 建模与角色/场景资产制作, 动画/动作与特效制作, 视觉概念/原画与品牌视觉呈现
+investment-manager | 投资管理 | 组合与资产数据分析, 业绩与风险披露核对, 因果决策与投后归因
+sports-coach | 高尔夫教练 | 运动训练计划, 动作技术与安全指导, 学员进度评估
+instructional-designer | 教育产品研发 | 课程目标与大纲设计, 教材与评估开发, 培训效果复盘
+training-instructor | .NET培训讲师 | 课程交付与演示, 实操辅导与答疑, 学习评估与反馈
+education-management | 教师培训/师训 | 教学运营与排期, 师资与质量管理, 招生/就业与学员服务
+nursing-care | 护工 | 基础护理执行, 生命体征观察记录, 护理计划配合与上报
+allied-health | 产后康复师 | 康复/检验方案执行, 患者沟通与记录, 器械与样本安全
+aesthetic-practitioner | 医美/整形师 | 术式评估与知情沟通, 操作规范与无菌, 术后随访记录
+clinical-practitioner | 病理医师 | 诊断与鉴别, 治疗方案与医嘱, 病历与随访
+lab-science | 病理研究员 | 样品制备与检测, 实验数据记录分析, 实验室质量控制
+pharma-research | 计算机辅助药物设计 | 候选化合物设计/筛选, 药效毒理评估, 工艺与质量研究
+pharma-quality-reg | 器械生产/质量管理 | GMP 生产合规, 注册申报资料, 警戒/不良事件监测
+clinical-operations | 临床监查员 | 试验方案执行与监查, 中心协调与文档, 进度/质量/合规管理
+medical-affairs | 患教 | 医学证据沟通, KOL 学术互动, 合规信息传递
+hospital-management | 医疗管理 | 医疗质量与安全制度, 科室运营协调, 医务行政与合规
+pharmacy-retail | 药店店员/营业员 | 处方审核与调剂, 用药咨询, 药品储存与效期管理
+medical-device | 器械市场推广 | 器械设计验证, 装机/维护与培训, 注册与售后合规
+procurement-supply | 报关/报检员 | 寻源与比价, 合同与订单管理, 供应商绩效与合规
+transport-crew | 乘务员 | 运行安全与检查单, 旅客/货物服务, 应急程序执行
+ground-operations | 安检员 | 现场作业与安全, 行李/货物/客流处理, 设备巡检与记录
+construction-trades | 钢筋工 | 按图施工与工艺, 现场安全合规, 质量自检与记录
+surveying-engineering | 爆破工程师 | 现场测量/设计计算, 图纸与报告交付, 规范与安全校核
+other-specialist | 安全研究 | 职责核对, 流程执行, 记录与合规
+security-engineer | 网络/信息安全 | security architect 能力方向, chief information security officer 能力方向
+semiconductor-engineer | 半导体/IC工程 | software developer 能力方向, technical architect 能力方向, 半导体器件计量表征, 电子时序同步测量
+standards-engineer | 标准化工程 | quality assurance test analyst 能力方向, technical architect 能力方向, 能力A
+test-manager | 测试管理 | test manager 能力方向, quality assurance test analyst 能力方向
+data-architect | 数据架构 | data architect 能力方向, enterprise architect 能力方向
+it-management | 技术/IT管理 | it service manager 能力方向, chief technology officer 能力方向
+game-artist | 游戏美术 | graphic designer 能力方向, 动作设计, 界面美术
+retail-ecommerce-ops | 门店/网店运营 | service owner 能力方向, 库存协调, 数据复盘
+cloud-engineer | 云计算/基础设施 | infrastructure engineer 能力方向, application operations engineer 能力方向, 算力调度与资源开销优化
+technical-writer | 技术文档 | technical writer 能力方向
+technical-support-engineer | 售后/现场技术支持 | end user computing engineer 能力方向, service desk manager 能力方向, 能力A
+solutions-architect | 解决方案/售前架构 | solution architect 能力方向, enterprise architect 能力方向
+clinical-data-analyst | 临床数据分析 | data analyst 能力方向, 方案核对, 质控稽查
+graphic-designer | 平面/视觉设计 | graphic designer 能力方向, interaction designer 能力方向
+content-moderation | 内容审核 | content designer 能力方向, 风险分级, 策略迭代
+game-developer | 游戏开发 | software developer 能力方向, 服务端联调, 性能 profiling
+dba | 数据库管理 | data engineer 能力方向, data architect 能力方向
+erp-consultant | ERP实施/应用 | business analyst 能力方向, solution architect 能力方向, 能力A
+gis-engineer | GIS/空间数据 | data engineer 能力方向, 数据质控, 服务发布
+insurance-underwriter | 保险核保 | 风险评估与承保决策, 条款与定价核对, 理赔与契约合规核对
+insurance-operations | 保险运营 | 保险业务流程运营, 培训与业务督导, 客户契约服务记录
+financial-sales | 金融销售 | 金融产品合规销售, 客户需求与产品匹配, 销售记录与续期管理
+banking-operations | 银行运营 | 柜面与业务办理, 客户沟通与业务记录, 业务合规与核对
+accountant | 会计 | 财务核算与总账, 财务报表与核对, 出纳与资金记录
+tax-specialist | 税务 | 税务申报与合规, 税务计算与核对, 税务筹划记录
+settlement-operations | 清算结算 | 交易结算与清算, 支付与对账, 结算合规与异常处理
+capital-markets-operations | 资本市场运营 | 交易执行与记录, 资产服务与估值核对, 披露与投资者沟通
+compliance-officer | 合规稽查 | 合规稽查与监控, 法规适用核对, 法务文件与记录
+requirements-engineer | 需求工程 | 需求 elicitation 与建模, 流程与验收判准, stakeholder 沟通确认
+film-producer | 制片人 | 制片预算与进度管理, 摄制团队与资源协调, 交付验收与合规核对
+packaging-engineer | 包装工程师 | 包装结构设计与打样, 包装材质与成本核算, 包装验收与合规核对
+automotive-design-engineer | 汽车设计工程师 | 车身造型草图与曲面, 造型评审与油泥/数字模型, 设计交付与工程对接
+textile-apparel-designer | 服装/纺织设计 | 款式/版型设计, 面辅料选型与工艺单, 样衣评审与系列规划
+industrial-designer | 工业设计 | 产品概念与人机设计, 结构/材质/工艺定义, 设计验证与交付
+footwear-designer | 鞋子设计 | 鞋款造型与楦型设计, 鞋材/工艺选型, 样鞋评审与量产对接
+jewelry-designer | 珠宝设计 | 珠宝草图与系列规划, 宝石/贵金属选材, 工艺与质检核对
+marketing-pr-events-generalist | 其他市场/公关/广告/会展职位 | 市场/公关/广告综合执行, 会展排期与资源协调, 效果复盘与交付
+mcu-engineer | 单片机工程师 | 单片机选型与固件开发, 外设驱动与调试, 功耗/可靠性测试
+embedded-hardware-engineer | 嵌入式硬件工程师 | 原理图/PCB 设计, 板级调试与信号完整性, 硬件验收与量产导入
+driver-development-engineer | 驱动开发 | 设备驱动开发与调试, 内核/接口适配, 驱动回归与稳定性测试
+arm-engineer | ARM 开发 | ARM 平台固件/bring-up, 外设/中断/电源管理, 性能/功耗优化
+dsp-engineer | DSP 工程师 | DSP 算法实现与定点化, 信号链路调试, 实时性能验证
+fpga-engineer | FPGA 工程师 | RTL 设计与仿真, 时序收敛与板级验证, FPGA 回归与交付

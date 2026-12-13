@@ -1,0 +1,298 @@
+{
+ "family": "misc",
+ "extend": [
+  {"id": "cap-llm-eval-set", "roles": [{"roleId": "vision-algorithm-engineer", "direction": "失败样本分析与回归", "priority": 2}]},
+  {"id": "cap-model-offline-eval", "roles": [{"roleId": "vision-algorithm-engineer", "direction": "视频/图像表示与生成质量指标", "priority": 2}]},
+  {"id": "cap-data-quality", "roles": [{"roleId": "data-annotation-specialist", "direction": "标注质控", "priority": 2}]}
+ ],
+ "capabilities": [
+  {
+   "id": "cap-product-roadmap",
+   "name": "产品需求与路线规划",
+   "jdKeywords": ["产品", "需求", "路线", "product", "roadmap", "requirements"],
+   "roles": [{"roleId": "product-manager", "direction": "需求与路线规划", "priority": 1}],
+   "fields": {
+    "object": "用户与市场洞察、产品需求文档PRD、产品路线图、优先级排序、需求评审。",
+    "method": "做用户与市场洞察提炼需求，写PRD定优先级（RICE/Kano），规划产品路线图，组织需求评审。适用于产品规划，工具为PRD模板、优先级框架与路线图。",
+    "judgment": "区分需求伪需求、优先级失当、路线脱节、评审不足；看需求是否真实有价值。需求有据、优先级合理、路线可行、评审充分，才算通过。",
+    "internTask": "做用户市场洞察提炼需求写PRD，定优先级规划路线图，组织需求评审，输出产品需求与路线图。",
+    "deliverable": "用户市场洞察、PRD、优先级与路线图、需求评审记录。",
+    "metric": "需求数；需求采纳率；路线图按期率；评审通过率。原始记录为洞察、PRD与路线图。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["software", "design"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["plan", "user"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-product-delivery",
+   "name": "产品交付协调与验收",
+   "jdKeywords": ["交付", "协调", "验收", "delivery", "coordination", "acceptance"],
+   "roles": [{"roleId": "product-manager", "direction": "交付协调与验收", "priority": 1}],
+   "fields": {
+    "object": "交付计划、跨团队协调、验收标准、上线检查、交付复盘。",
+    "method": "定交付计划协调研发设计测试，定义验收标准，上线检查与灰度，交付复盘。适用于产品交付，工具为交付计划、验收checklist与上线流程。",
+    "judgment": "区分交付延期、协调不力、验收不严、上线风险；看交付是否按期达标。交付按期、协调到位、验收严格、上线平稳，才算通过。",
+    "internTask": "定交付计划协调跨团队，定义验收标准，上线检查灰度，交付复盘，输出产品交付与验收记录。",
+    "deliverable": "交付计划与协调、验收标准、上线检查、交付复盘。",
+    "metric": "交付按期率；验收通过率；上线事故数；协调效率。原始记录为交付、验收与上线。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["software", "design"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["coordinat", "test"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-audit-standard",
+   "name": "审计准则与鉴证",
+   "jdKeywords": ["审计", "鉴证", "准则", "audit", "assurance", "standards"],
+   "roles": [{"roleId": "auditor", "direction": "审计准则与鉴证", "priority": 1}],
+   "fields": {
+    "object": "审计准则、审计计划、审计底稿、鉴证证据、审计报告与意见。",
+    "method": "按审计准则定审计计划，执行审计程序获取鉴证证据，编审计底稿，出具审计报告与意见。适用于审计鉴证，工具为审计准则、底稿模板与抽样。",
+    "judgment": "区分准则适用错、证据不足、底稿不实、意见不当；看审计是否独立合规。准则适用、证据充分、底稿真实、意见恰当，才算通过。",
+    "internTask": "按审计准则定计划执行程序获取证据，编审计底稿，协助出具审计报告意见，输出审计底稿与报告。",
+    "deliverable": "审计计划、审计底稿、鉴证证据、审计报告与意见。",
+    "metric": "审计项目数；底稿完整率；证据充分率；意见恰当率。原始记录为准则、底稿与证据。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["audit", "account"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["standard", "audit"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-audit-analytics",
+   "name": "审计数据分析",
+   "jdKeywords": ["审计数据", "分析", "抽样", "audit analytics", "sampling", "CAAT"],
+   "roles": [{"roleId": "auditor", "direction": "审计数据分析", "priority": 1}],
+   "fields": {
+    "object": "财务与业务数据、审计分析模型、异常检测、抽样测试、分析底稿。",
+    "method": "用计算机辅助审计技术（CAAT）分析财务业务数据，异常检测与比率分析，统计抽样测试，编分析底稿。适用于审计数据分析，工具为审计软件、数据分析与抽样。",
+    "judgment": "区分数据失真、分析误判、抽样偏差、异常遗漏；看分析是否准确可靠。数据核实、分析准确、抽样代表、异常识别，才算通过。",
+    "internTask": "用CAAT分析财务业务数据，异常检测比率分析，统计抽样测试，编分析底稿，输出审计数据分析报告。",
+    "deliverable": "审计数据分析、异常检测、抽样测试、分析底稿。",
+    "metric": "分析数据量；异常检出率；抽样覆盖率；分析准确率。原始记录为数据、分析与抽样。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["audit", "analy"], "supports": ["object", "internTask"]},
+    {"src": "doc0", "expect": ["financial", "analy"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-audit-risk",
+   "name": "风险评估与内控",
+   "jdKeywords": ["风险", "内控", "评估", "risk assessment", "internal control", "SOX"],
+   "roles": [{"roleId": "auditor", "direction": "风险评估与内控", "priority": 1}],
+   "fields": {
+    "object": "风险评估、内控流程、控制测试、缺陷认定、内控报告。",
+    "method": "做风险评估识别关键风险，评价内控设计，执行控制测试，认定缺陷并出内控报告。适用于内控审计，工具为风险矩阵、内控框架与控制测试。",
+    "judgment": "区分风险遗漏、内控评价偏、测试不足、缺陷误判；看内控是否有效。风险识别全面、内控评价准确、测试充分、缺陷认定恰当，才算通过。",
+    "internTask": "做风险评估识别关键风险，评价内控设计执行控制测试，认定缺陷出内控报告，输出风险评估与内控报告。",
+    "deliverable": "风险评估、内控评价、控制测试、缺陷认定与内控报告。",
+    "metric": "风险识别数；控制测试覆盖率；缺陷认定准确率；内控有效率。原始记录为风险、内控与测试。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["audit", "risk"], "supports": ["object", "internTask"]},
+    {"src": "doc1", "expect": ["standard", "control"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-vision-quality",
+   "name": "图像视频质量评测",
+   "jdKeywords": ["图像", "视频", "质量", "生成", "image", "video", "quality metrics"],
+   "roles": [{"roleId": "vision-algorithm-engineer", "direction": "视频/图像表示与生成质量指标", "priority": 1}],
+   "fields": {
+    "object": "图像视频数据、质量指标（PSNR、SSIM、FID）、失败样本、评测集、质量报告。",
+    "method": "用客观指标（PSNR、SSIM、FID）与主观评测评估图像视频生成质量，建评测集，失败样本分析回归。适用于视觉质量评测，工具为评测指标、评测集与失败分析。",
+    "judgment": "区分指标失真、评测集偏差、失败归因错、主客观不一致；看质量评测是否可靠。指标准确、评测集代表、失败可归因、主客观一致，才算通过。",
+    "internTask": "用客观指标与主观评测评估图像视频质量，建评测集，失败样本分析回归，输出视觉质量评测报告。",
+    "deliverable": "质量指标评测、评测集、失败样本分析、视觉质量报告。",
+    "metric": "评测样本数；PSNR或SSIM或FID；失败样本归因率；主客观一致性。原始记录为图像视频、指标与评测。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["data", "analy"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["research", "test"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-data-annotation",
+   "name": "数据标注与质控",
+   "jdKeywords": ["标注", "数据", "质控", "annotation", "labeling", "quality"],
+   "roles": [{"roleId": "data-annotation-specialist", "direction": "数据标注", "priority": 1}],
+   "fields": {
+    "object": "标注规范、标注工具、标注数据（图像、文本、音视频）、质控抽样、标注一致性。",
+    "method": "按标注规范用工具标注数据，质控抽样检查，算标注一致性（Kappa），迭代规范提升质量。适用于数据标注，工具为标注平台、规范与质控。",
+    "judgment": "区分标注错误、规范歧义、一致性低、质控不足；看标注是否准确一致。标注准确、规范清晰、一致性达标、质控覆盖，才算通过。",
+    "internTask": "按规范用工具标注数据，质控抽样检查算一致性，迭代规范，输出标注数据与质控报告。",
+    "deliverable": "标注规范与数据、质控抽样、标注一致性、标注质控报告。",
+    "metric": "标注量；标注准确率；一致性Kappa；质控覆盖率。原始记录为规范、标注与质控。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["data", "information"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["record", "quality"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-electrical-power",
+   "name": "电气电力系统设计",
+   "jdKeywords": ["电气", "电力", "系统", "electrical", "power", "system design"],
+   "roles": [{"roleId": "electrical-power-energy-engineer", "direction": "电气/电力系统设计", "priority": 1}],
+   "fields": {
+    "object": "电气系统方案、负荷与短路计算、设备选型、保护配置、电气图纸与合规。",
+    "method": "做电气电力系统方案，负荷短路计算，设备选型与保护配置，出电气图纸核对规范。适用于电气设计，工具为电气计算、CAD与规范。",
+    "judgment": "区分负荷计算错、保护不当、设备错选、规范违反；看电气是否安全可靠。负荷准确、保护合理、设备匹配、规范合规，才算通过。",
+    "internTask": "做电气系统方案负荷短路计算，设备选型保护配置，出图纸核对规范，输出电气设计与计算书。",
+    "deliverable": "电气系统方案、负荷短路计算、设备选型保护、电气图纸与合规。",
+    "metric": "设计回路数；负荷计算准确率；保护达标率；规范合规率。原始记录为方案、计算与图纸。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["electrical", "engineer"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["power", "design"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-energy-thermal",
+   "name": "能源热管理与设备调试",
+   "jdKeywords": ["能源", "热管理", "调试", "energy", "thermal", "commissioning"],
+   "roles": [{"roleId": "electrical-power-energy-engineer", "direction": "能源/热管理分析", "priority": 1}],
+   "fields": {
+    "object": "能源系统、热管理分析、设备调试、能效评估、安全合规。",
+    "method": "做能源系统热管理分析（热平衡、散热），设备调试与能效评估，安全合规核查。适用于能源热管理，工具为热仿真、调试设备与能效标准。",
+    "judgment": "区分热设计不足、调试不当、能效不达标、安全隐患；看系统是否高效安全。热设计合理、调试到位、能效达标、安全合规，才算通过。",
+    "internTask": "做能源系统热管理分析，设备调试能效评估，安全合规核查，输出能源热管理与调试报告。",
+    "deliverable": "热管理分析、设备调试、能效评估、安全合规核查。",
+    "metric": "热设计达标率；调试通过率；能效指标；安全事故数应为0。原始记录为热仿真、调试与能效。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["electrical", "energy"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["test", "safety"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-esg",
+   "name": "ESG披露与可持续发展",
+   "jdKeywords": ["ESG", "可持续", "披露", "碳", "ESG", "sustainability", "carbon"],
+   "roles": [{"roleId": "esg-sustainability", "direction": "ESG披露与可持续", "priority": 1}],
+   "fields": {
+    "object": "ESG数据（环境、社会、治理）、碳核算、披露报告、可持续战略、合规框架。",
+    "method": "采集ESG数据做碳核算（范围1/2/3），按GRI或ISSB框架编披露报告，定可持续战略。适用于ESG，工具为碳核算、披露框架与ESG数据。",
+    "judgment": "区分数据失真、碳核算错、披露遗漏、漂绿；看ESG是否真实合规。数据准确、核算正确、披露完整、无漂绿，才算通过。",
+    "internTask": "采集ESG数据做碳核算，按框架编披露报告，定可持续战略，输出ESG披露与碳核算报告。",
+    "deliverable": "ESG数据与碳核算、披露报告、可持续战略、合规框架核对。",
+    "metric": "ESG指标覆盖率；碳核算准确率；披露完整率；合规率。原始记录为ESG数据、碳核算与披露。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["environment", "sustainab"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["analy", "compliance"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-agri",
+   "name": "农林牧渔生产管理",
+   "jdKeywords": ["农业", "林业", "畜牧", "养殖", "agriculture", "farming", "livestock"],
+   "roles": [{"roleId": "agri-forestry-fishery", "direction": "农林牧渔生产管理", "priority": 1}],
+   "fields": {
+    "object": "生产计划、种养殖技术、疫病防控、生产记录、产量与质量。",
+    "method": "制定种养殖生产计划，执行种养殖技术与疫病防控，记录生产，监控产量质量。适用于农业生产，工具为生产计划、种养殖技术与防疫。",
+    "judgment": "区分技术不当、疫病失控、记录缺失、产量质量不达标；看生产是否科学高效。技术科学、防疫到位、记录完整、产量质量达标，才算通过。",
+    "internTask": "制定生产计划执行种养殖技术疫病防控，记录生产监控产量质量，输出农业生产记录。",
+    "deliverable": "生产计划、种养殖与防疫记录、生产记录、产量质量报告。",
+    "metric": "产量；成活率或产出率；疫病发生率；质量合格率。原始记录为生产、防疫与产量。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["farm", "agricultur"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["production", "animal"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-standards",
+   "name": "标准化制定与验证",
+   "jdKeywords": ["标准化", "标准", "验证", "standardization", "standards", "validation"],
+   "roles": [{"roleId": "standards-engineer", "direction": "标准化制定与验证", "priority": 1}],
+   "fields": {
+    "object": "标准草案、标准验证测试、标准比对、标准发布、标准合规。",
+    "method": "起草标准草案，做标准验证测试与比对，征求意见修订，发布标准并核查合规。适用于标准化，工具为标准模板、验证测试与比对。",
+    "judgment": "区分标准技术错误、验证不足、比对偏差、合规缺口；看标准是否科学可执行。技术正确、验证充分、比对一致、合规可执行，才算通过。",
+    "internTask": "起草标准草案做验证测试比对，征求意见修订，发布标准核查合规，输出标准草案与验证报告。",
+    "deliverable": "标准草案、验证测试与比对、征求意见、标准发布与合规。",
+    "metric": "标准数；验证覆盖率；比对一致率；合规率。原始记录为草案、验证与比对。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["validation", "engineer"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["test", "standard"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-safety-research",
+   "name": "安全研究与流程合规",
+   "jdKeywords": ["安全研究", "流程", "合规", "safety research", "process", "compliance"],
+   "roles": [{"roleId": "other-specialist", "direction": "安全研究", "priority": 1}],
+   "fields": {
+    "object": "安全研究课题、风险评估、流程执行、合规记录、研究报告。",
+    "method": "做安全研究课题与风险评估，按流程执行研究，合规记录，出研究报告。适用于安全研究，工具为风险评估、研究流程与合规。",
+    "judgment": "区分风险遗漏、流程违规、记录缺失、结论失实；看研究是否合规可靠。风险识别、流程合规、记录完整、结论可靠，才算通过。",
+    "internTask": "做安全研究课题风险评估，按流程执行研究合规记录，出研究报告，输出安全研究记录。",
+    "deliverable": "安全研究课题、风险评估、流程执行、合规记录与研究报告。",
+    "metric": "研究课题数；风险评估覆盖率；流程合规率；报告质量。原始记录为课题、评估与报告。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["safety", "health"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["research", "compliance"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-product-metrics",
+   "name": "产品指标与效果复盘",
+   "jdKeywords": ["指标", "效果", "复盘", "metrics", "analytics", "review"],
+   "roles": [{"roleId": "product-manager", "direction": "指标与效果复盘", "priority": 1}],
+   "fields": {
+    "object": "产品指标体系、数据看板、效果分析、复盘报告、迭代建议。",
+    "method": "建产品指标体系（北极星、AARRR），数据看板监控，效果分析归因，复盘迭代。适用于产品度量，工具为指标体系、BI看板与复盘。",
+    "judgment": "区分指标虚荣、归因错误、复盘主观、迭代无效；看度量是否驱动改进。指标真实、归因准确、复盘有据、迭代有效，才算通过。",
+    "internTask": "建产品指标体系数据看板，效果分析归因，复盘迭代建议，输出产品指标与复盘报告。",
+    "deliverable": "产品指标体系、数据看板、效果分析、复盘与迭代建议。",
+    "metric": "北极星指标；指标达标率；归因覆盖率；迭代采纳率。原始记录为指标、看板与复盘。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["software", "analy"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["data", "measure"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-vision-perception",
+   "name": "感知质量盲测与评测",
+   "jdKeywords": ["感知", "盲测", "主观评测", "perception", "blind test", "subjective"],
+   "roles": [{"roleId": "vision-algorithm-engineer", "direction": "感知质量盲测与多语言唇形同步评测", "priority": 1}],
+   "fields": {
+    "object": "主观盲测方案、评测员、感知质量评分、唇形同步评测、盲测报告。",
+    "method": "设计主观盲测（MOS）方案，组织评测员打分，做唇形同步等专项评测，统计分析盲测结果。适用于感知质量评测，工具为盲测方案、评分量表与统计。",
+    "judgment": "区分盲测偏差、评测员不一致、评分失真、专项遗漏；看盲测是否客观可靠。盲测公正、评测员一致、评分可靠、专项覆盖，才算通过。",
+    "internTask": "设计主观盲测方案组织评测员打分，做唇形同步专项评测，统计分析，输出感知质量盲测报告。",
+    "deliverable": "盲测方案与评分、唇形同步评测、统计分析、盲测报告。",
+    "metric": "盲测样本数；评测员一致性；MOS评分；专项达标率。原始记录为盲测、评分与统计。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["data", "analy"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["test", "research"], "supports": ["method", "judgment"]}
+   ]
+  },
+  {
+   "id": "cap-annotation-quality",
+   "name": "标注一致性评测与迭代",
+   "jdKeywords": ["标注一致性", "评测", "迭代", "annotation consistency", "evaluation", "iteration"],
+   "roles": [{"roleId": "data-annotation-specialist", "direction": "标注一致性评测", "priority": 1}],
+   "fields": {
+    "object": "标注评测集、一致性指标（Kappa、IoU）、坏例分析、规范迭代、评测报告。",
+    "method": "建标注评测集算一致性指标（Kappa、IoU），坏例分析归因，迭代标注规范提升一致性。适用于标注质控，工具为评测集、一致性指标与坏例分析。",
+    "judgment": "区分评测集偏差、一致性误算、坏例归因错、迭代无效；看一致性是否提升。评测集代表、一致性准确、坏例可归因、迭代有效，才算通过。",
+    "internTask": "建标注评测集算一致性指标，坏例分析归因，迭代标注规范，输出标注一致性评测报告。",
+    "deliverable": "标注评测集、一致性指标、坏例分析、规范迭代与评测报告。",
+    "metric": "评测样本数；Kappa或IoU；坏例归因率；一致性提升。原始记录为评测集、指标与坏例。"
+   },
+   "ev": [
+    {"src": "onet", "expect": ["data", "information"], "supports": ["object", "internTask"]},
+    {"src": "onet", "expect": ["quality", "analy"], "supports": ["method", "judgment"]}
+   ]
+  }
+ ]
+}

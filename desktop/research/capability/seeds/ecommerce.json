@@ -1,0 +1,873 @@
+{
+ "family": "ecommerce",
+ "capabilities": [
+  {
+   "id": "cap-ecom-product",
+   "name": "货品规划与库存促销",
+   "jdKeywords": [
+    "货品",
+    "选品",
+    "库存",
+    "促销",
+    "merchandising",
+    "inventory",
+    "promotion"
+   ],
+   "roles": [
+    {
+     "roleId": "cross-border-ecommerce-operations",
+     "direction": "货品与促销规划",
+     "priority": 1
+    },
+    {
+     "roleId": "ecommerce-specialist",
+     "direction": "库存与议价",
+     "priority": 1
+    },
+    {
+     "roleId": "retail-ecommerce-ops",
+     "direction": "库存协调",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "商品销售数据、选品与品类规划、库存周转、促销方案、议价与毛利测算。",
+    "method": "按销售与趋势数据做选品与品类规划，监控库存周转与缺货滞销，制定促销方案与定价，测算毛利与议价空间。适用于电商货品运营，工具为商品系统、库存看板与毛利模型。",
+    "judgment": "区分选品失误、库存积压或断货、促销亏毛利、定价偏离；看货品结构是否健康、促销是否盈利。选品有数据支撑、库存周转健康、促销毛利达标、定价合理，才算通过。",
+    "internTask": "分析商品销售做选品与品类规划，监控库存周转标记积压断货，制定促销方案并测算毛利，协助议价，输出货品与促销规划报告。",
+    "deliverable": "选品与品类规划、库存周转分析、促销方案与毛利测算、货品运营报告。",
+    "metric": "SKU数；库存周转天数；缺货率；促销毛利率；滞销占比。原始记录为销售数据、库存与毛利测算。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "marketing",
+      "merchandis"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "sales",
+      "inventory"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-ecom-conversion",
+   "name": "渠道转化与跨境履约",
+   "jdKeywords": [
+    "转化",
+    "履约",
+    "跨境",
+    "GMV",
+    "conversion",
+    "fulfillment",
+    "cross-border"
+   ],
+   "roles": [
+    {
+     "roleId": "cross-border-ecommerce-operations",
+     "direction": "渠道转化与跨境履约指标",
+     "priority": 1
+    },
+    {
+     "roleId": "ecommerce-specialist",
+     "direction": "促销与转化",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "店铺流量与转化漏斗、GMV与客单价、跨境履约时效、物流与关税、转化优化记录。",
+    "method": "追踪店铺流量转化漏斗（曝光、点击、加购、支付），优化详情页与促销提升转化，监控跨境履约时效与物流关税成本，分析GMV与客单价驱动。适用于电商转化运营，工具为店铺后台、漏斗分析与履约系统。",
+    "judgment": "区分流量质量差、详情页转化低、履约超时、关税成本失控；看转化与履约是否达标。漏斗各环节可优化、转化率提升、履约时效达标、跨境成本受控，才算通过。",
+    "internTask": "追踪店铺转化漏斗定位流失，优化详情页与促销，监控跨境履约时效与物流关税，分析GMV客单价驱动，输出转化与履约报告。",
+    "deliverable": "转化漏斗分析、详情页与促销优化、跨境履约监控、GMV与转化报告。",
+    "metric": "转化率；客单价；GMV；履约时效达标率；跨境物流成本占比。原始记录为店铺后台、漏斗与履约数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "marketing",
+      "sales"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "analy",
+      "measure"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-user-segment",
+   "name": "用户分群与激活",
+   "jdKeywords": [
+    "用户分群",
+    "激活",
+    "生命周期",
+    "user segmentation",
+    "activation",
+    "lifecycle"
+   ],
+   "roles": [
+    {
+     "roleId": "user-operations",
+     "direction": "用户分群与激活",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "用户行为数据、生命周期分群（新、活跃、沉默、流失）、激活策略、触达方案、激活效果。",
+    "method": "按生命周期与行为做用户分群，定各群激活与触达策略（推送、短信、权益），做触达AB验证激活效果，监控分群迁移。适用于用户运营，工具为用户数据平台、触达系统与AB实验。",
+    "judgment": "区分分群无意义、触达打扰、激活归因错、策略疲劳；看激活是否有效且可持续。分群可行动、触达精准不打扰、激活效果显著、策略可持续，才算通过。",
+    "internTask": "按生命周期与行为做用户分群，定激活触达策略，配置触达AB实验验证效果，监控分群迁移，输出用户激活运营报告。",
+    "deliverable": "用户生命周期分群、激活触达策略、AB实验效果、用户激活运营报告。",
+    "metric": "分群数；激活率；触达转化率；分群迁移率；触达打扰投诉率。原始记录为用户行为、触达与实验数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "market",
+      "consumer"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "analy",
+      "data"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-user-retention",
+   "name": "留存与触达验证",
+   "jdKeywords": [
+    "留存",
+    "触达",
+    "召回",
+    "retention",
+    "engagement",
+    "recall"
+   ],
+   "roles": [
+    {
+     "roleId": "user-operations",
+     "direction": "留存与触达验证",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "留存曲线、同期群分析、流失预警、召回触达方案、留存实验与效果。",
+    "method": "用同期群分析算留存曲线，建流失预警模型识别高危用户，定召回触达方案，做留存AB实验验证策略效果。适用于留存运营，工具为留存分析、预警模型与触达系统。",
+    "judgment": "区分留存计算口径错、流失预警误报、召回打扰、实验污染；看留存是否真实提升。留存口径准确、预警精准、召回有效不打扰、实验显著，才算通过。",
+    "internTask": "用同期群算留存曲线，建流失预警识别高危用户，定召回触达方案，做留存AB实验验证，输出留存运营报告。",
+    "deliverable": "留存曲线与同期群分析、流失预警、召回触达方案、留存实验报告。",
+    "metric": "次日与7日留存率；流失预警准确率；召回率；留存实验提升。原始记录为行为数据、预警与实验。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "market",
+      "consumer"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.00",
+     "expect": [
+      "analy",
+      "data"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-platform-ops",
+   "name": "平台日常运营与可靠性",
+   "jdKeywords": [
+    "平台运营",
+    "可靠性",
+    "监控",
+    "platform operations",
+    "reliability",
+    "monitoring"
+   ],
+   "roles": [
+    {
+     "roleId": "platform-operations",
+     "direction": "平台日常运营",
+     "priority": 1
+    },
+    {
+     "roleId": "operations-specialist",
+     "direction": "服务运营与监控",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "平台运营指标、服务监控、运营SOP、异常处理记录、运营复盘报告。",
+    "method": "按SOP执行平台日常运营，监控核心指标与可用性，处理异常与工单，做运营复盘与流程优化。适用于平台运营，工具为运营后台、监控看板与SOP文档。",
+    "judgment": "区分指标异常与噪声、SOP执行偏差、异常处理超时；看运营是否稳定、异常是否闭环。指标监控覆盖、SOP执行到位、异常及时闭环、复盘有改进，才算通过。",
+    "internTask": "按SOP执行平台日常运营，监控核心指标与可用性，处理异常工单并记录，做运营复盘提出优化，输出平台运营报告。",
+    "deliverable": "平台运营SOP、指标监控记录、异常处理台账、运营复盘报告。",
+    "metric": "运营指标数；可用性达标率；异常闭环率；SOP执行率。原始记录为运营后台、监控与工单。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1244.00",
+     "expect": [
+      "system",
+      "operat"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1244.00",
+     "expect": [
+      "monitor",
+      "service"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-newmedia-content",
+   "name": "分平台内容改编与排期",
+   "jdKeywords": [
+    "新媒体",
+    "内容",
+    "排期",
+    "分发",
+    "new media",
+    "content",
+    "scheduling"
+   ],
+   "roles": [
+    {
+     "roleId": "new-media-operations",
+     "direction": "分平台内容改编与排期发布",
+     "priority": 1
+    },
+    {
+     "roleId": "media-content-ops",
+     "direction": "分平台改编与分发策略",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "内容素材库、分平台改编规范、发布排期、内容日历、分发效果数据。",
+    "method": "按各平台特性（微信、抖音、小红书等）改编内容与形式，建内容日历与发布排期，分发并追踪效果，迭代内容策略。适用于新媒体内容运营，工具为内容管理、排期工具与数据看板。",
+    "judgment": "区分平台错配（形式不符）、排期冲突、内容同质、分发低效；看内容是否适配平台、分发是否有效。内容适配各平台、排期协调、分发触达达标、策略迭代有据，才算通过。",
+    "internTask": "按平台特性改编内容形式，建内容日历与发布排期，分发内容并追踪效果，分析平台差异迭代策略，输出内容分发报告。",
+    "deliverable": "分平台内容素材、内容日历与排期、分发效果数据、内容策略报告。",
+    "metric": "内容数；平台覆盖数；发布准时率；触达与互动率。原始记录为内容库、排期与分发数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.01",
+     "expect": [
+      "media",
+      "content"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.01",
+     "expect": [
+      "writ",
+      "communicat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-newmedia-audience",
+   "name": "受众趋势监测与选题",
+   "jdKeywords": [
+    "选题",
+    "受众",
+    "趋势",
+    "热点",
+    "topic",
+    "audience",
+    "trend"
+   ],
+   "roles": [
+    {
+     "roleId": "new-media-operations",
+     "direction": "受众趋势监测与选题",
+     "priority": 1
+    },
+    {
+     "roleId": "media-content-ops",
+     "direction": "选题筛查与受众研究",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "热点与趋势数据、受众兴趣分析、选题库、选题评估、内容表现复盘。",
+    "method": "监测热点与受众兴趣趋势，建选题库并按受众匹配度与传播潜力评估选题，复盘内容表现迭代选题策略。适用于内容选题，工具为热点监测、受众分析与选题评估模板。",
+    "judgment": "区分热点误判、选题与受众脱节、跟风同质、评估主观；看选题是否匹配受众且有传播力。选题有趋势依据、匹配受众兴趣、评估客观、复盘迭代有效，才算通过。",
+    "internTask": "监测热点与受众趋势，建选题库并评估传播潜力，匹配受众兴趣筛选题，复盘内容表现迭代选题，输出选题与受众分析报告。",
+    "deliverable": "热点趋势监测、选题库与评估、受众兴趣分析、内容表现复盘。",
+    "metric": "选题数；选题命中率；受众匹配度；内容爆款率。原始记录为热点数据、选题库与表现数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.01",
+     "expect": [
+      "media",
+      "content"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.01",
+     "expect": [
+      "analy",
+      "research"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-video-production",
+   "name": "短视频选题剪辑与发布",
+   "jdKeywords": [
+    "短视频",
+    "剪辑",
+    "选题",
+    "视频",
+    "short video",
+    "editing",
+    "clips"
+   ],
+   "roles": [
+    {
+     "roleId": "video-operations",
+     "direction": "短视频选题与节目 clips 剪辑",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "视频素材、选题脚本、剪辑工程、字幕与包装、发布配置与封面。",
+    "method": "按选题写脚本，剪辑素材控制节奏与完播，加字幕包装与封面，配置发布标签与时段，追踪视频表现。适用于短视频运营，工具为剪辑软件、字幕工具与发布后台。",
+    "judgment": "区分节奏拖沓（完播低）、封面标题党、标签错配、发布时段不当；看视频是否吸引且合规。节奏紧凑完播达标、封面标题合规、标签匹配、发布时段优化，才算通过。",
+    "internTask": "按选题写脚本剪辑短视频控制节奏，加字幕包装封面，配置发布标签时段，追踪视频表现，输出短视频制作与发布记录。",
+    "deliverable": "短视频脚本与成片、剪辑工程、发布配置、视频表现记录。",
+    "metric": "视频数；完播率；互动率；发布准时率。原始记录为素材、剪辑工程与发布数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-4032.00",
+     "expect": [
+      "video",
+      "edit"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-4032.00",
+     "expect": [
+      "media",
+      "production"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-video-retention",
+   "name": "完播留存与跨渠道分发",
+   "jdKeywords": [
+    "完播",
+    "留存",
+    "分发",
+    "SEO",
+    "completion",
+    "retention",
+    "distribution"
+   ],
+   "roles": [
+    {
+     "roleId": "video-operations",
+     "direction": "视频制作发布与完播留存分析",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "视频完播与留存数据、跨渠道分发配置、视频SEO、流量来源分析、分发优化报告。",
+    "method": "分析视频完播曲线与留存定位流失点，做跨渠道分发与视频SEO（标题、标签、描述），分析流量来源优化分发策略。适用于视频增长，工具为视频分析、分发平台与SEO工具。",
+    "judgment": "区分完播流失点、分发渠道低效、SEO不当、流量来源误判；看完播与分发是否优化。完播流失点可优化、分发渠道高效、SEO合规、流量来源清晰，才算通过。",
+    "internTask": "分析视频完播曲线定位流失，配置跨渠道分发与视频SEO，分析流量来源，优化分发策略，输出完播与分发优化报告。",
+    "deliverable": "完播留存分析、跨渠道分发配置、视频SEO优化、流量来源与分发报告。",
+    "metric": "完播率；留存率；分发渠道数；搜索流量占比。原始记录为视频分析、分发与流量数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-4032.00",
+     "expect": [
+      "video",
+      "media"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-4032.00",
+     "expect": [
+      "analy",
+      "measure"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-live-commerce",
+   "name": "带货直播与转化运营",
+   "jdKeywords": [
+    "直播",
+    "带货",
+    "主播",
+    "转化",
+    "live streaming",
+    "commerce",
+    "conversion"
+   ],
+   "roles": [
+    {
+     "roleId": "live-streaming-operations",
+     "direction": "带货直播运营",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "直播脚本与货盘、直播间流量、互动与转化数据、GMV与退货、直播复盘。",
+    "method": "策划直播脚本与货盘排品，控制直播节奏与互动促单，监控在线流量与转化，分析GMV与退货，复盘直播效果。适用于带货直播，工具为直播后台、货盘表与数据看板。",
+    "judgment": "区分货盘错配、节奏冷场、转化低、退货高、违规话术；看直播是否合规且转化达标。货盘匹配受众、节奏互动有效、转化达标、话术合规、退货可控，才算通过。",
+    "internTask": "策划直播脚本与货盘排品，协助直播节奏与互动促单，监控流量转化与GMV，分析退货，复盘直播效果，输出直播运营报告。",
+    "deliverable": "直播脚本与货盘、直播流量转化数据、GMV与退货分析、直播复盘报告。",
+    "metric": "直播场次；场均GMV；转化率；退货率；违规话术数应为0。原始记录为直播后台、货盘与转化数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-3011.00",
+     "expect": [
+      "media",
+      "sales"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-3011.00",
+     "expect": [
+      "promot",
+      "communicat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-overseas-local",
+   "name": "跨市场本地化与渠道",
+   "jdKeywords": [
+    "海外",
+    "本地化",
+    "跨境",
+    "overseas",
+    "localization",
+    "international"
+   ],
+   "roles": [
+    {
+     "roleId": "overseas-operations",
+     "direction": "跨市场渠道与本地化",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "目标市场数据、本地化方案（语言、文化、合规）、海外渠道、跨境活动、本地化效果。",
+    "method": "调研目标市场文化、语言与合规要求，做产品与内容本地化，选择海外渠道（社媒、电商、本地平台），策划跨境活动并导流。适用于海外运营，工具为市场调研、本地化工具与海外渠道。",
+    "judgment": "区分文化误读、合规风险、渠道错配、本地化不足；看本地化是否适配市场。本地化适配文化语言、合规无风险、渠道匹配市场、活动有效导流，才算通过。",
+    "internTask": "调研目标市场文化合规，做产品内容本地化，选择海外渠道，策划跨境活动并导流，监测本地化效果，输出海外运营报告。",
+    "deliverable": "目标市场调研、本地化方案、海外渠道与跨境活动、本地化效果报告。",
+    "metric": "覆盖市场数；本地化覆盖率；合规风险数应为0；渠道导流效果。原始记录为市场调研、本地化与渠道数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "marketing",
+      "international"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "research",
+      "communicat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-platform-event",
+   "name": "平台活动执行与用户支持",
+   "jdKeywords": [
+    "活动执行",
+    "用户支持",
+    "运营",
+    "event execution",
+    "user support",
+    "operations"
+   ],
+   "roles": [
+    {
+     "roleId": "platform-operations",
+     "direction": "活动执行与用户支持",
+     "priority": 1
+    },
+    {
+     "roleId": "operations-specialist",
+     "direction": "活动交付与协调",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "平台活动方案、执行排期、用户支持工单、活动数据、用户反馈与迭代。",
+    "method": "策划平台活动并执行排期，协调资源与用户支持，处理活动工单与反馈，监控活动数据，迭代运营策略。适用于平台活动运营，工具为活动后台、工单系统与反馈看板。",
+    "judgment": "区分活动执行偏差、用户支持超时、反馈未闭环、数据异常；看活动是否达目标、支持是否及时。活动按期执行、用户支持及时、反馈闭环、数据达标，才算通过。",
+    "internTask": "策划平台活动并执行排期，协调资源处理用户支持工单，收集反馈并闭环，监控活动数据，输出活动运营与反馈报告。",
+    "deliverable": "平台活动方案与排期、用户支持工单记录、活动数据、用户反馈与迭代报告。",
+    "metric": "活动数；活动参与率；工单响应时效；反馈闭环率。原始记录为活动后台、工单与反馈。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1244.00",
+     "expect": [
+      "operat",
+      "service"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1244.00",
+     "expect": [
+      "coordinat",
+      "customer"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-newmedia-growth",
+   "name": "触达互动与导流复盘",
+   "jdKeywords": [
+    "触达",
+    "互动",
+    "导流",
+    "涨粉",
+    "reach",
+    "engagement",
+    "growth"
+   ],
+   "roles": [
+    {
+     "roleId": "new-media-operations",
+     "direction": "触达互动与导流复盘",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "账号触达互动数据、粉丝增长、导流路径、互动活动、增长复盘报告。",
+    "method": "监测账号触达互动与粉丝增长，设计互动活动提升engagement，建导流路径转化私域或电商，复盘增长策略。适用于新媒体增长，工具为账号后台、互动工具与导流追踪。",
+    "judgment": "区分虚假流量、互动无效、导流断点、增长不可持续；看增长是否真实有效。触达互动真实、导流路径通畅、增长可持续、复盘有改进，才算通过。",
+    "internTask": "监测账号触达互动与涨粉，设计互动活动，建导流路径并追踪转化，复盘增长策略，输出新媒体增长复盘报告。",
+    "deliverable": "触达互动与涨粉数据、互动活动、导流路径与转化、增长复盘报告。",
+    "metric": "触达量；互动率；粉丝净增；导流转化率。原始记录为账号后台、互动与导流数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.01",
+     "expect": [
+      "media",
+      "marketing"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-1161.01",
+     "expect": [
+      "analy",
+      "measure"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-ecom-data-review",
+   "name": "店铺数据复盘与预测",
+   "jdKeywords": [
+    "数据复盘",
+    "销售预测",
+    "店铺",
+    "data review",
+    "forecast",
+    "store"
+   ],
+   "roles": [
+    {
+     "roleId": "retail-ecommerce-ops",
+     "direction": "数据复盘",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "店铺销售与流量数据、复盘指标、销售预测模型、品类表现、经营复盘报告。",
+    "method": "汇总店铺销售流量数据做经营复盘，分析品类与渠道表现，建销售预测模型支撑备货与营销，输出复盘与预测。适用于店铺数据运营，工具为店铺后台、BI看板与预测模型。",
+    "judgment": "区分指标口径错、复盘归因主观、预测偏差大；看复盘是否有据、预测是否可靠。指标口径准确、复盘归因有数据、预测偏差在阈值内、建议可执行，才算通过。",
+    "internTask": "汇总店铺销售流量数据做经营复盘，分析品类渠道表现，建销售预测模型，起草经营建议，输出数据复盘与预测报告。",
+    "deliverable": "店铺经营复盘、品类渠道分析、销售预测模型、经营复盘报告。",
+    "metric": "复盘指标数；预测准确率；品类分析覆盖率；建议采纳率。原始记录为店铺数据、BI与预测输出。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/41-1011.00",
+     "expect": [
+      "sales",
+      "analy"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/41-1011.00",
+     "expect": [
+      "data",
+      "measure"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-overseas-audience",
+   "name": "国际受众分析与跨境活动",
+   "jdKeywords": [
+    "国际受众",
+    "跨境活动",
+    "导流",
+    "international audience",
+    "cross-border",
+    "campaign"
+   ],
+   "roles": [
+    {
+     "roleId": "overseas-operations",
+     "direction": "国际受众分析",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "国际受众数据、跨市场受众画像、跨境活动方案、多语言内容、跨境导流效果。",
+    "method": "分析国际受众行为与偏好建跨市场画像，策划跨境活动与多语言内容，导流并监测各市场效果差异。适用于国际受众运营，工具为受众分析、多语言内容与跨境活动平台。",
+    "judgment": "区分受众画像偏差、活动文化不适、导流低效、市场差异忽视；看活动是否适配各市场。画像有数据支撑、活动适配文化、导流有效、市场差异有针对性，才算通过。",
+    "internTask": "分析国际受众建跨市场画像，策划跨境活动与多语言内容，导流并监测各市场效果，输出国际受众与跨境活动报告。",
+    "deliverable": "国际受众画像、跨境活动方案、多语言内容、跨境导流效果报告。",
+    "metric": "覆盖市场数；受众画像覆盖率；活动参与率；导流转化率。原始记录为受众数据、活动与导流。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "marketing",
+      "international"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/11-2021.00",
+     "expect": [
+      "research",
+      "analy"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  }
+ ]
+}

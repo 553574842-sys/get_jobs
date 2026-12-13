@@ -1,0 +1,4 @@
+uk_micro_entity.csv: kept=1,327,217 removed=335,801
+uk_small.csv: kept=970,791 removed=286,753
+uk_full_group.csv: kept=62,080 removed=37,735
+DONE kept=2,360,088 removed=660,289 city_files=66

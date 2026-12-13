@@ -1,0 +1,1087 @@
+{
+ "ai-product-manager": {
+  "displayName": "AI 产品经理",
+  "onet": "https://www.onetonline.org/link/summary/15-1252.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/product-manager"
+ },
+ "data-analyst": {
+  "displayName": "数据分析师",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.01",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/data-analyst"
+ },
+ "media-content-ops": {
+  "displayName": "传媒内容运营",
+  "onet": "https://www.onetonline.org/link/summary/27-3041.00",
+  "prospects": null
+ },
+ "ml-engineer": {
+  "displayName": "机器学习工程师",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/data-scientist"
+ },
+ "algorithm-engineer": {
+  "displayName": "算法工程师",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "llm-algorithm-engineer": {
+  "displayName": "大模型算法",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "recommendation-algorithm-engineer": {
+  "displayName": "推荐算法",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "search-algorithm-engineer": {
+  "displayName": "搜索算法",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "vision-algorithm-engineer": {
+  "displayName": "图像算法",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "test-development-engineer": {
+  "displayName": "测试开发",
+  "onet": "https://www.onetonline.org/link/summary/15-1253.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/software-tester"
+ },
+ "devops-engineer": {
+  "displayName": "运维开发工程师",
+  "onet": "https://www.onetonline.org/link/summary/15-1244.00",
+  "prospects": null
+ },
+ "data-product-manager": {
+  "displayName": "数据产品经理",
+  "onet": "https://www.onetonline.org/link/summary/15-1252.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/product-manager"
+ },
+ "ai-product-operations": {
+  "displayName": "AI产品运营",
+  "onet": "https://www.onetonline.org/link/summary/15-1252.00",
+  "prospects": null
+ },
+ "bi-engineer": {
+  "displayName": "BI工程师",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.01",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/data-analyst"
+ },
+ "data-governance-engineer": {
+  "displayName": "数据治理工程师",
+  "onet": "https://www.onetonline.org/link/summary/15-1243.00",
+  "prospects": null
+ },
+ "data-warehouse-engineer": {
+  "displayName": "数据仓库工程师",
+  "onet": "https://www.onetonline.org/link/summary/15-1243.00",
+  "prospects": null
+ },
+ "data-mining-engineer": {
+  "displayName": "数据挖掘工程师",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "business-data-analyst": {
+  "displayName": "商业数据分析",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.01",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/data-analyst"
+ },
+ "financial-data-analyst": {
+  "displayName": "金融数据分析",
+  "onet": "https://www.onetonline.org/link/summary/13-2051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/investment-analyst"
+ },
+ "financial-product-manager": {
+  "displayName": "金融产品经理",
+  "onet": "https://www.onetonline.org/link/summary/15-1252.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/product-manager"
+ },
+ "industry-research-analyst": {
+  "displayName": "行业研究",
+  "onet": "https://www.onetonline.org/link/summary/13-2051.00",
+  "prospects": null
+ },
+ "quantitative-researcher": {
+  "displayName": "量化研究",
+  "onet": "https://www.onetonline.org/link/summary/15-2031.00",
+  "prospects": null
+ },
+ "risk-management-analyst": {
+  "displayName": "风险管理/控制",
+  "onet": "https://www.onetonline.org/link/summary/13-2054.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/risk-manager"
+ },
+ "new-media-operations": {
+  "displayName": "新媒体运营",
+  "onet": "https://www.onetonline.org/link/summary/13-1161.01",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/social-media-manager"
+ },
+ "video-operations": {
+  "displayName": "视频运营",
+  "onet": "https://www.onetonline.org/link/summary/27-4032.00",
+  "prospects": null
+ },
+ "marketing-specialist": {
+  "displayName": "市场营销",
+  "onet": "https://www.onetonline.org/link/summary/11-2021.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/marketing-executive"
+ },
+ "media-planner": {
+  "displayName": "媒介策划",
+  "onet": "https://www.onetonline.org/link/summary/13-1161.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/media-planner"
+ },
+ "brand-planner": {
+  "displayName": "品牌策划",
+  "onet": "https://www.onetonline.org/link/summary/11-2021.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/brand-manager"
+ },
+ "event-planner": {
+  "displayName": "活动策划",
+  "onet": "https://www.onetonline.org/link/summary/13-1121.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/event-manager"
+ },
+ "cross-border-ecommerce-operations": {
+  "displayName": "跨境电商运营",
+  "onet": "https://www.onetonline.org/link/summary/11-2021.00",
+  "prospects": null
+ },
+ "user-operations": {
+  "displayName": "用户运营",
+  "onet": "https://www.onetonline.org/link/summary/13-1161.00",
+  "prospects": null
+ },
+ "ad-placement-specialist": {
+  "displayName": "广告投放专员",
+  "onet": "https://www.onetonline.org/link/summary/13-1161.01",
+  "prospects": null
+ },
+ "public-relations-specialist": {
+  "displayName": "公关专员",
+  "onet": "https://www.onetonline.org/link/summary/27-3031.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/public-relations-officer"
+ },
+ "frontend-developer": {
+  "displayName": "前端开发",
+  "onet": "https://www.onetonline.org/link/summary/15-1254.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/web-developer"
+ },
+ "mobile-developer": {
+  "displayName": "移动开发",
+  "onet": "https://www.onetonline.org/link/summary/15-1252.00",
+  "prospects": null
+ },
+ "data-scientist": {
+  "displayName": "数据科学家",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/data-scientist"
+ },
+ "deep-learning-engineer": {
+  "displayName": "深度学习",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "nlp-engineer": {
+  "displayName": "自然语言处理",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "hardware-engineer": {
+  "displayName": "硬件工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-2061.00",
+  "prospects": null
+ },
+ "systems-administrator": {
+  "displayName": "系统管理员",
+  "onet": "https://www.onetonline.org/link/summary/15-1244.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/it-systems-administrator"
+ },
+ "network-engineer": {
+  "displayName": "网络工程师",
+  "onet": "https://www.onetonline.org/link/summary/15-1241.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/network-engineer"
+ },
+ "big-data-developer": {
+  "displayName": "大数据开发工程师",
+  "onet": "https://www.onetonline.org/link/summary/15-1252.00",
+  "prospects": null
+ },
+ "financial-analysis": {
+  "displayName": "财务分析",
+  "onet": "https://www.onetonline.org/link/summary/13-2051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/investment-analyst"
+ },
+ "auditor": {
+  "displayName": "审计",
+  "onet": "https://www.onetonline.org/link/summary/13-2011.02",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/auditor"
+ },
+ "actuarial-analyst": {
+  "displayName": "保险精算师",
+  "onet": "https://www.onetonline.org/link/summary/15-2011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/actuary"
+ },
+ "ma-analyst": {
+  "displayName": "并购",
+  "onet": "https://www.onetonline.org/link/summary/13-2051.00",
+  "prospects": null
+ },
+ "finance-bp": {
+  "displayName": "财务BP",
+  "onet": "https://www.onetonline.org/link/summary/13-2011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/management-accountant"
+ },
+ "cost-management": {
+  "displayName": "成本管理",
+  "onet": "https://www.onetonline.org/link/summary/13-2011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/management-accountant"
+ },
+ "financial-advisor": {
+  "displayName": "财务顾问",
+  "onet": "https://www.onetonline.org/link/summary/13-2052.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/financial-adviser"
+ },
+ "risk-algorithm-engineer": {
+  "displayName": "风控算法",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "anti-fraud-algorithm-engineer": {
+  "displayName": "反欺诈/风控算法",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "insurance-assessor": {
+  "displayName": "保险公估师",
+  "onet": "https://www.onetonline.org/link/summary/13-1031.00",
+  "prospects": null
+ },
+ "editor": {
+  "displayName": "编辑",
+  "onet": "https://www.onetonline.org/link/summary/27-3041.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/editor"
+ },
+ "screenwriter": {
+  "displayName": "编剧",
+  "onet": "https://www.onetonline.org/link/summary/27-3043.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/screenwriter"
+ },
+ "director": {
+  "displayName": "导演/编导",
+  "onet": "https://www.onetonline.org/link/summary/27-2012.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/tv-film-producer-director"
+ },
+ "video-editor": {
+  "displayName": "视频剪辑",
+  "onet": "https://www.onetonline.org/link/summary/27-4032.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/video-editor"
+ },
+ "publishing-distribution": {
+  "displayName": "出版/发行",
+  "onet": "https://www.onetonline.org/link/summary/27-3041.00",
+  "prospects": null
+ },
+ "ad-creative": {
+  "displayName": "广告创意师",
+  "onet": "https://www.onetonline.org/link/summary/27-3043.04",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/copywriter"
+ },
+ "pr-manager": {
+  "displayName": "公关经理/主管",
+  "onet": "https://www.onetonline.org/link/summary/11-2031.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/public-relations-officer"
+ },
+ "overseas-operations": {
+  "displayName": "海外运营",
+  "onet": "https://www.onetonline.org/link/summary/11-2021.00",
+  "prospects": null
+ },
+ "ecommerce-specialist": {
+  "displayName": "电商专员",
+  "onet": "https://www.onetonline.org/link/summary/11-2021.00",
+  "prospects": null
+ },
+ "store-promotion": {
+  "displayName": "店铺推广",
+  "onet": "https://www.onetonline.org/link/summary/11-2011.00",
+  "prospects": null
+ },
+ "credit-analysis": {
+  "displayName": "信贷管理",
+  "onet": "https://www.onetonline.org/link/summary/13-2041.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/credit-analyst"
+ },
+ "ux-designer": {
+  "displayName": "UX/交互设计",
+  "onet": "https://www.onetonline.org/link/summary/15-1255.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/ux-designer"
+ },
+ "market-research-analyst": {
+  "displayName": "市场/用户研究",
+  "onet": "https://www.onetonline.org/link/summary/13-1161.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/market-researcher"
+ },
+ "audio-production": {
+  "displayName": "音频制作",
+  "onet": "https://www.onetonline.org/link/summary/27-4014.00",
+  "prospects": null
+ },
+ "platform-operations": {
+  "displayName": "平台运营",
+  "onet": "https://www.onetonline.org/link/summary/15-1244.00",
+  "prospects": null
+ },
+ "product-manager": {
+  "displayName": "产品经理",
+  "onet": "https://www.onetonline.org/link/summary/15-1252.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/product-manager"
+ },
+ "software-developer": {
+  "displayName": "软件开发",
+  "onet": "https://www.onetonline.org/link/summary/15-1252.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/software-developer"
+ },
+ "operations-specialist": {
+  "displayName": "运营专员",
+  "onet": "https://www.onetonline.org/link/summary/11-1021.00",
+  "prospects": null
+ },
+ "av-engineer": {
+  "displayName": "音视频开发",
+  "onet": "https://www.onetonline.org/link/summary/27-4011.00",
+  "prospects": null
+ },
+ "architectural-designer": {
+  "displayName": "建筑设计",
+  "onet": "https://www.onetonline.org/link/summary/17-1011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/architect"
+ },
+ "structural-civil-engineer": {
+  "displayName": "建筑结构工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-2051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/civil-engineer"
+ },
+ "mep-building-services-engineer": {
+  "displayName": "建筑机电工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-2141.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/building-services-engineer"
+ },
+ "construction-project-manager": {
+  "displayName": "工程项目经理",
+  "onet": "https://www.onetonline.org/link/summary/11-9021.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/construction-manager"
+ },
+ "quantity-surveyor": {
+  "displayName": "工程造价",
+  "onet": "https://www.onetonline.org/link/summary/13-1051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/quantity-surveyor"
+ },
+ "construction-safety-officer": {
+  "displayName": "安全管理",
+  "onet": "https://www.onetonline.org/link/summary/17-2111.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/health-and-safety-inspector"
+ },
+ "bim-engineer": {
+  "displayName": "BIM工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-3011.00",
+  "prospects": null
+ },
+ "urban-landscape-designer": {
+  "displayName": "城市规划与设计",
+  "onet": "https://www.onetonline.org/link/summary/17-1012.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/landscape-architect"
+ },
+ "real-estate-development": {
+  "displayName": "地产策划总监",
+  "onet": "https://www.onetonline.org/link/summary/11-9141.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/estate-agent"
+ },
+ "property-facilities-manager": {
+  "displayName": "物业工程管理",
+  "onet": "https://www.onetonline.org/link/summary/11-9141.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/facilities-manager"
+ },
+ "machine-operator": {
+  "displayName": "制造操作技工",
+  "onet": "https://www.onetonline.org/link/summary/51-4081.00",
+  "prospects": null
+ },
+ "automotive-engineer": {
+  "displayName": "变速箱/传动系统工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-2141.02",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/automotive-engineer"
+ },
+ "aerospace-marine-rail-engineer": {
+  "displayName": "航空船舶轨道交通工程",
+  "onet": "https://www.onetonline.org/link/summary/17-2011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/aerospace-engineer"
+ },
+ "textile-apparel-engineer": {
+  "displayName": "纺织服装工程",
+  "onet": "https://www.onetonline.org/link/summary/51-6092.00",
+  "prospects": null
+ },
+ "quality-engineer": {
+  "displayName": "质量工程",
+  "onet": "https://www.onetonline.org/link/summary/51-9061.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/quality-assurance-inspector"
+ },
+ "materials-chemical-environment-engineer": {
+  "displayName": "材料化工环境工程",
+  "onet": "https://www.onetonline.org/link/summary/17-2131.00",
+  "prospects": null
+ },
+ "electrical-power-energy-engineer": {
+  "displayName": "电气电力能源工程",
+  "onet": "https://www.onetonline.org/link/summary/17-2071.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/electrical-engineer"
+ },
+ "production-operations-manager": {
+  "displayName": "生产运营管理",
+  "onet": "https://www.onetonline.org/link/summary/11-3051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/production-manager"
+ },
+ "industrial-lean-engineer": {
+  "displayName": "工业精益工程",
+  "onet": "https://www.onetonline.org/link/summary/17-2112.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/industrial-engineer"
+ },
+ "cad-cnc-technician": {
+  "displayName": "CAD数控技术",
+  "onet": "https://www.onetonline.org/link/summary/51-4012.00",
+  "prospects": null
+ },
+ "mechanical-engineer": {
+  "displayName": "机械工程",
+  "onet": "https://www.onetonline.org/link/summary/17-2141.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/mechanical-engineer"
+ },
+ "school-teacher": {
+  "displayName": "中小学教师",
+  "onet": "https://www.onetonline.org/link/summary/25-2021.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/primary-school-teacher"
+ },
+ "early-years-teacher": {
+  "displayName": "幼儿/早教教师",
+  "onet": "https://www.onetonline.org/link/summary/25-2011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/early-years-teacher"
+ },
+ "special-needs-teacher": {
+  "displayName": "特教/康复教师",
+  "onet": "https://www.onetonline.org/link/summary/25-2059.01",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/special-educational-needs-teacher"
+ },
+ "exam-prep-teacher": {
+  "displayName": "留学/升学考试培训教师",
+  "onet": "https://www.onetonline.org/link/summary/25-3021.00",
+  "prospects": null
+ },
+ "supply-chain-management": {
+  "displayName": "供应链管理",
+  "onet": "https://www.onetonline.org/link/summary/13-1081.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/supply-chain-manager"
+ },
+ "logistics-management": {
+  "displayName": "物流管理",
+  "onet": "https://www.onetonline.org/link/summary/11-3071.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/logistics-manager"
+ },
+ "warehouse-operations": {
+  "displayName": "仓储运营",
+  "onet": "https://www.onetonline.org/link/summary/53-7065.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/warehouse-operative"
+ },
+ "delivery-operations": {
+  "displayName": "配送运营",
+  "onet": "https://www.onetonline.org/link/summary/53-3033.00",
+  "prospects": null
+ },
+ "transport-operations": {
+  "displayName": "运输驾驶运营",
+  "onet": "https://www.onetonline.org/link/summary/53-3032.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/delivery-driver"
+ },
+ "freight-forwarding": {
+  "displayName": "货运代理操作",
+  "onet": "https://www.onetonline.org/link/summary/43-5011.01",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/freight-forwarder"
+ },
+ "journalist": {
+  "displayName": "记者",
+  "onet": "https://www.onetonline.org/link/summary/27-3023.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/journalist"
+ },
+ "game-designer": {
+  "displayName": "游戏策划",
+  "onet": "https://www.onetonline.org/link/summary/15-1255.00",
+  "prospects": null
+ },
+ "translator": {
+  "displayName": "阿拉伯语翻译",
+  "onet": "https://www.onetonline.org/link/summary/27-3091.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/translator"
+ },
+ "legal-counsel": {
+  "displayName": "法务经理",
+  "onet": "https://www.onetonline.org/link/summary/23-1011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/solicitor"
+ },
+ "management-consultant": {
+  "displayName": "管理咨询师",
+  "onet": "https://www.onetonline.org/link/summary/13-1111.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/management-consultant"
+ },
+ "automotive-service": {
+  "displayName": "4S店经理/维修站经理",
+  "onet": "https://www.onetonline.org/link/summary/11-9199.00",
+  "prospects": null
+ },
+ "energy-environment-engineer": {
+  "displayName": "地质工程师",
+  "onet": "https://www.onetonline.org/link/summary/19-2042.00",
+  "prospects": null
+ },
+ "agri-forestry-fishery": {
+  "displayName": "场长（农/林/牧/渔）",
+  "onet": "https://www.onetonline.org/link/summary/45-1011.00",
+  "prospects": null
+ },
+ "customer-service-operations": {
+  "displayName": "客服经理",
+  "onet": "https://www.onetonline.org/link/summary/43-1011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/customer-service-manager"
+ },
+ "live-streaming-operations": {
+  "displayName": "带货主播",
+  "onet": "https://www.onetonline.org/link/summary/27-3011.00",
+  "prospects": null
+ },
+ "production-crew": {
+  "displayName": "灯光师",
+  "onet": "https://www.onetonline.org/link/summary/27-4011.00",
+  "prospects": null
+ },
+ "talent-management": {
+  "displayName": "经纪人",
+  "onet": "https://www.onetonline.org/link/summary/13-1071.00",
+  "prospects": null
+ },
+ "counseling-psychology": {
+  "displayName": "婚恋咨询师",
+  "onet": "https://www.onetonline.org/link/summary/19-3033.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/counsellor"
+ },
+ "public-service-social-work": {
+  "displayName": "辅警",
+  "onet": "https://www.onetonline.org/link/summary/33-3051.00",
+  "prospects": null
+ },
+ "embedded-systems-engineer": {
+  "displayName": "嵌入式软件开发",
+  "onet": "https://www.onetonline.org/link/summary/17-2061.00",
+  "prospects": null
+ },
+ "data-annotation-specialist": {
+  "displayName": "数据标注师",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "security-forensics-analyst": {
+  "displayName": "电子数据取证分析师",
+  "onet": "https://www.onetonline.org/link/summary/19-4092.00",
+  "prospects": null
+ },
+ "esg-sustainability": {
+  "displayName": "可持续发展岗(ESG)",
+  "onet": "https://www.onetonline.org/link/summary/19-2041.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/sustainability-consultant"
+ },
+ "sales-engineer": {
+  "displayName": "通信销售工程师",
+  "onet": "https://www.onetonline.org/link/summary/41-4011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/sales-engineer"
+ },
+ "sales-representative": {
+  "displayName": "销售代表",
+  "onet": "https://www.onetonline.org/link/summary/41-4012.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/sales-representative"
+ },
+ "sales-management": {
+  "displayName": "销售管理",
+  "onet": "https://www.onetonline.org/link/summary/11-2022.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/sales-manager"
+ },
+ "key-account-sales": {
+  "displayName": "大客户销售",
+  "onet": "https://www.onetonline.org/link/summary/41-4012.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/account-manager"
+ },
+ "channel-sales": {
+  "displayName": "渠道与商务拓展",
+  "onet": "https://www.onetonline.org/link/summary/41-4012.00",
+  "prospects": null
+ },
+ "sales-support": {
+  "displayName": "销售支持与客服",
+  "onet": "https://www.onetonline.org/link/summary/43-4051.00",
+  "prospects": null
+ },
+ "property-sales": {
+  "displayName": "房产销售",
+  "onet": "https://www.onetonline.org/link/summary/41-9021.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/estate-agent"
+ },
+ "auto-sales": {
+  "displayName": "汽车销售",
+  "onet": "https://www.onetonline.org/link/summary/41-2031.00",
+  "prospects": null
+ },
+ "pharma-medical-sales": {
+  "displayName": "医药医疗器械销售",
+  "onet": "https://www.onetonline.org/link/summary/41-4011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/medical-sales-representative"
+ },
+ "consultative-sales": {
+  "displayName": "顾问式销售",
+  "onet": "https://www.onetonline.org/link/summary/41-3091.00",
+  "prospects": null
+ },
+ "retail-store-operations": {
+  "displayName": "门店零售运营",
+  "onet": "https://www.onetonline.org/link/summary/41-1011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/retail-manager"
+ },
+ "project-manager": {
+  "displayName": "项目管理",
+  "onet": "https://www.onetonline.org/link/summary/13-1082.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/project-manager"
+ },
+ "executive-management": {
+  "displayName": "高级管理",
+  "onet": "https://www.onetonline.org/link/summary/11-1021.00",
+  "prospects": null
+ },
+ "human-resources": {
+  "displayName": "人力资源",
+  "onet": "https://www.onetonline.org/link/summary/13-1071.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/human-resources-officer"
+ },
+ "administration": {
+  "displayName": "行政/秘书",
+  "onet": "https://www.onetonline.org/link/summary/43-6011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/personal-assistant"
+ },
+ "legal-compliance": {
+  "displayName": "法务/合规",
+  "onet": "https://www.onetonline.org/link/summary/13-1041.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/compliance-officer"
+ },
+ "accounting-finance": {
+  "displayName": "会计核算",
+  "onet": "https://www.onetonline.org/link/summary/13-2011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/accounting-technician"
+ },
+ "investment-financing": {
+  "displayName": "投资/融资",
+  "onet": "https://www.onetonline.org/link/summary/13-2051.00",
+  "prospects": null
+ },
+ "customer-service": {
+  "displayName": "客户服务",
+  "onet": "https://www.onetonline.org/link/summary/43-4051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/customer-service-assistant"
+ },
+ "travel-tourism": {
+  "displayName": "旅游/景区",
+  "onet": "https://www.onetonline.org/link/summary/39-7011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/tour-guide"
+ },
+ "hospitality-food": {
+  "displayName": "餐饮/酒店",
+  "onet": "https://www.onetonline.org/link/summary/11-9051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/hospitality-manager"
+ },
+ "retail-store": {
+  "displayName": "零售/门店",
+  "onet": "https://www.onetonline.org/link/summary/41-2031.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/retail-assistant"
+ },
+ "beauty-wellness": {
+  "displayName": "美容/健身/家政",
+  "onet": "https://www.onetonline.org/link/summary/39-5012.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/beauty-therapist"
+ },
+ "maintenance-technician": {
+  "displayName": "维修/技工",
+  "onet": "https://www.onetonline.org/link/summary/49-9071.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/maintenance-engineer"
+ },
+ "security-safety": {
+  "displayName": "安保/安全",
+  "onet": "https://www.onetonline.org/link/summary/33-9032.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/security-officer"
+ },
+ "logistics-trade": {
+  "displayName": "物流/跟单/贸易",
+  "onet": "https://www.onetonline.org/link/summary/43-5071.00",
+  "prospects": null
+ },
+ "public-service": {
+  "displayName": "公共/社会服务",
+  "onet": "https://www.onetonline.org/link/summary/21-1093.00",
+  "prospects": null
+ },
+ "public-health": {
+  "displayName": "公共卫生",
+  "onet": "https://www.onetonline.org/link/summary/21-1091.00",
+  "prospects": null
+ },
+ "systems-analyst": {
+  "displayName": "系统/需求分析",
+  "onet": "https://www.onetonline.org/link/summary/15-1211.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/systems-analyst"
+ },
+ "management-trainee": {
+  "displayName": "管培/储备",
+  "onet": "https://www.onetonline.org/link/summary/11-1021.00",
+  "prospects": null
+ },
+ "visual-3d-artist": {
+  "displayName": "数字美术/3D动画设计",
+  "onet": "https://www.onetonline.org/link/summary/27-1014.00",
+  "prospects": null
+ },
+ "investment-manager": {
+  "displayName": "投资管理",
+  "onet": "https://www.onetonline.org/link/summary/13-2051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/investment-analyst"
+ },
+ "sports-coach": {
+  "displayName": "高尔夫教练",
+  "onet": "https://www.onetonline.org/link/summary/39-9031.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/sports-coach"
+ },
+ "instructional-designer": {
+  "displayName": "教育产品研发",
+  "onet": "https://www.onetonline.org/link/summary/25-9031.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/instructional-designer"
+ },
+ "training-instructor": {
+  "displayName": ".NET培训讲师",
+  "onet": "https://www.onetonline.org/link/summary/25-3021.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/training-and-development-officer"
+ },
+ "education-management": {
+  "displayName": "教师培训/师训",
+  "onet": "https://www.onetonline.org/link/summary/11-9032.00",
+  "prospects": null
+ },
+ "nursing-care": {
+  "displayName": "护工",
+  "onet": "https://www.onetonline.org/link/summary/29-2061.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/nurse"
+ },
+ "allied-health": {
+  "displayName": "产后康复师",
+  "onet": "https://www.onetonline.org/link/summary/29-1122.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/occupational-therapist"
+ },
+ "aesthetic-practitioner": {
+  "displayName": "医美/整形师",
+  "onet": "https://www.onetonline.org/link/summary/29-1127.00",
+  "prospects": null
+ },
+ "clinical-practitioner": {
+  "displayName": "病理医师",
+  "onet": "https://www.onetonline.org/link/summary/29-1215.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/doctor"
+ },
+ "lab-science": {
+  "displayName": "病理研究员",
+  "onet": "https://www.onetonline.org/link/summary/29-2011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/biomedical-scientist"
+ },
+ "pharma-research": {
+  "displayName": "计算机辅助药物设计",
+  "onet": "https://www.onetonline.org/link/summary/19-1042.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/pharmacologist"
+ },
+ "pharma-quality-reg": {
+  "displayName": "器械生产/质量管理",
+  "onet": "https://www.onetonline.org/link/summary/11-9199.01",
+  "prospects": null
+ },
+ "clinical-operations": {
+  "displayName": "临床监查员",
+  "onet": "https://www.onetonline.org/link/summary/19-1042.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/clinical-research-associate"
+ },
+ "medical-affairs": {
+  "displayName": "患教",
+  "onet": "https://www.onetonline.org/link/summary/19-1042.00",
+  "prospects": null
+ },
+ "hospital-management": {
+  "displayName": "医疗管理",
+  "onet": "https://www.onetonline.org/link/summary/11-9111.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/health-service-manager"
+ },
+ "pharmacy-retail": {
+  "displayName": "药店店员/营业员",
+  "onet": "https://www.onetonline.org/link/summary/29-1051.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/pharmacist"
+ },
+ "medical-device": {
+  "displayName": "器械市场推广",
+  "onet": "https://www.onetonline.org/link/summary/17-2112.02",
+  "prospects": null
+ },
+ "procurement-supply": {
+  "displayName": "报关/报检员",
+  "onet": "https://www.onetonline.org/link/summary/13-1023.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/procurement-officer"
+ },
+ "transport-crew": {
+  "displayName": "乘务员",
+  "onet": "https://www.onetonline.org/link/summary/53-2031.00",
+  "prospects": null
+ },
+ "ground-operations": {
+  "displayName": "安检员",
+  "onet": "https://www.onetonline.org/link/summary/33-9099.00",
+  "prospects": null
+ },
+ "construction-trades": {
+  "displayName": "钢筋工",
+  "onet": "https://www.onetonline.org/link/summary/47-2171.00",
+  "prospects": null
+ },
+ "surveying-engineering": {
+  "displayName": "爆破工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-3031.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/land-surveyor"
+ },
+ "other-specialist": {
+  "displayName": "安全研究",
+  "onet": "https://www.onetonline.org/link/summary/17-2111.00",
+  "prospects": null
+ },
+ "security-engineer": {
+  "displayName": "网络/信息安全",
+  "onet": "https://www.onetonline.org/link/summary/15-1212.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/cyber-security-analyst"
+ },
+ "semiconductor-engineer": {
+  "displayName": "半导体/IC工程",
+  "onet": "https://www.onetonline.org/link/summary/17-2061.00",
+  "prospects": null
+ },
+ "standards-engineer": {
+  "displayName": "标准化工程",
+  "onet": "https://www.onetonline.org/link/summary/17-2112.02",
+  "prospects": null
+ },
+ "test-manager": {
+  "displayName": "测试管理",
+  "onet": "https://www.onetonline.org/link/summary/15-1253.00",
+  "prospects": null
+ },
+ "data-architect": {
+  "displayName": "数据架构",
+  "onet": "https://www.onetonline.org/link/summary/15-1243.00",
+  "prospects": null
+ },
+ "it-management": {
+  "displayName": "技术/IT管理",
+  "onet": "https://www.onetonline.org/link/summary/11-3021.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/it-manager"
+ },
+ "game-artist": {
+  "displayName": "游戏美术",
+  "onet": "https://www.onetonline.org/link/summary/27-1014.00",
+  "prospects": null
+ },
+ "retail-ecommerce-ops": {
+  "displayName": "门店/网店运营",
+  "onet": "https://www.onetonline.org/link/summary/41-1011.00",
+  "prospects": null
+ },
+ "cloud-engineer": {
+  "displayName": "云计算/基础设施",
+  "onet": "https://www.onetonline.org/link/summary/15-1244.00",
+  "prospects": null
+ },
+ "technical-writer": {
+  "displayName": "技术文档",
+  "onet": "https://www.onetonline.org/link/summary/27-3042.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/technical-writer"
+ },
+ "technical-support-engineer": {
+  "displayName": "售后/现场技术支持",
+  "onet": "https://www.onetonline.org/link/summary/15-1232.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/it-support-technician"
+ },
+ "solutions-architect": {
+  "displayName": "解决方案/售前架构",
+  "onet": "https://www.onetonline.org/link/summary/15-1299.08",
+  "prospects": null
+ },
+ "clinical-data-analyst": {
+  "displayName": "临床数据分析",
+  "onet": "https://www.onetonline.org/link/summary/15-2051.00",
+  "prospects": null
+ },
+ "graphic-designer": {
+  "displayName": "平面/视觉设计",
+  "onet": "https://www.onetonline.org/link/summary/27-1024.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/graphic-designer"
+ },
+ "content-moderation": {
+  "displayName": "内容审核",
+  "onet": "https://www.onetonline.org/link/summary/43-4051.00",
+  "prospects": null
+ },
+ "game-developer": {
+  "displayName": "游戏开发",
+  "onet": "https://www.onetonline.org/link/summary/15-1252.00",
+  "prospects": null
+ },
+ "dba": {
+  "displayName": "数据库管理",
+  "onet": "https://www.onetonline.org/link/summary/15-1242.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/database-administrator"
+ },
+ "erp-consultant": {
+  "displayName": "ERP实施/应用",
+  "onet": "https://www.onetonline.org/link/summary/13-1111.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/management-consultant"
+ },
+ "gis-engineer": {
+  "displayName": "GIS/空间数据",
+  "onet": "https://www.onetonline.org/link/summary/17-3031.00",
+  "prospects": null
+ },
+ "insurance-underwriter": {
+  "displayName": "保险核保",
+  "onet": "https://www.onetonline.org/link/summary/13-2053.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/insurance-underwriter"
+ },
+ "insurance-operations": {
+  "displayName": "保险运营",
+  "onet": "https://www.onetonline.org/link/summary/43-9041.00",
+  "prospects": null
+ },
+ "financial-sales": {
+  "displayName": "金融销售",
+  "onet": "https://www.onetonline.org/link/summary/41-3031.00",
+  "prospects": null
+ },
+ "banking-operations": {
+  "displayName": "银行运营",
+  "onet": "https://www.onetonline.org/link/summary/43-4011.00",
+  "prospects": null
+ },
+ "accountant": {
+  "displayName": "会计",
+  "onet": "https://www.onetonline.org/link/summary/13-2011.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/chartered-accountant"
+ },
+ "tax-specialist": {
+  "displayName": "税务",
+  "onet": "https://www.onetonline.org/link/summary/13-2082.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/tax-adviser"
+ },
+ "settlement-operations": {
+  "displayName": "清算结算",
+  "onet": "https://www.onetonline.org/link/summary/43-3031.00",
+  "prospects": null
+ },
+ "capital-markets-operations": {
+  "displayName": "资本市场运营",
+  "onet": "https://www.onetonline.org/link/summary/13-2051.00",
+  "prospects": null
+ },
+ "compliance-officer": {
+  "displayName": "合规稽查",
+  "onet": "https://www.onetonline.org/link/summary/13-1041.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/compliance-officer"
+ },
+ "requirements-engineer": {
+  "displayName": "需求工程",
+  "onet": "https://www.onetonline.org/link/summary/15-1211.00",
+  "prospects": null
+ },
+ "film-producer": {
+  "displayName": "制片人",
+  "onet": "https://www.onetonline.org/link/summary/27-2012.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/tv-film-producer-director"
+ },
+ "packaging-engineer": {
+  "displayName": "包装工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-2112.03",
+  "prospects": null
+ },
+ "automotive-design-engineer": {
+  "displayName": "汽车设计工程师",
+  "onet": "https://www.onetonline.org/link/summary/27-1021.00",
+  "prospects": null
+ },
+ "textile-apparel-designer": {
+  "displayName": "服装/纺织设计",
+  "onet": "https://www.onetonline.org/link/summary/27-1022.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/fashion-designer"
+ },
+ "industrial-designer": {
+  "displayName": "工业设计",
+  "onet": "https://www.onetonline.org/link/summary/27-1021.00",
+  "prospects": "https://www.prospects.ac.uk/job-profiles/product-designer"
+ },
+ "footwear-designer": {
+  "displayName": "鞋子设计",
+  "onet": "https://www.onetonline.org/link/summary/27-1022.00",
+  "prospects": null
+ },
+ "jewelry-designer": {
+  "displayName": "珠宝设计",
+  "onet": "https://www.onetonline.org/link/summary/27-1029.00",
+  "prospects": null
+ },
+ "marketing-pr-events-generalist": {
+  "displayName": "其他市场/公关/广告/会展职位",
+  "onet": "https://www.onetonline.org/link/summary/11-2021.00",
+  "prospects": null
+ },
+ "mcu-engineer": {
+  "displayName": "单片机工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-2061.00",
+  "prospects": null
+ },
+ "embedded-hardware-engineer": {
+  "displayName": "嵌入式硬件工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-2072.00",
+  "prospects": null
+ },
+ "driver-development-engineer": {
+  "displayName": "驱动开发",
+  "onet": "https://www.onetonline.org/link/summary/15-1252.00",
+  "prospects": null
+ },
+ "arm-engineer": {
+  "displayName": "ARM 开发",
+  "onet": "https://www.onetonline.org/link/summary/17-2061.00",
+  "prospects": null
+ },
+ "dsp-engineer": {
+  "displayName": "DSP 工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-2072.00",
+  "prospects": null
+ },
+ "fpga-engineer": {
+  "displayName": "FPGA 工程师",
+  "onet": "https://www.onetonline.org/link/summary/17-2061.00",
+  "prospects": null
+ }
+}

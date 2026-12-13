@@ -14,6 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import PageHeader from '@/app/components/PageHeader'
 import AnalysisContent from '@/app/boss/analysis/AnalysisContent'
 import { API_BASE } from '@/lib/api'
+import { useDeliveryStatus, DeliveryStatusNotice } from '@/app/components/DeliveryTaskStatus'
 
 interface BossConfig {
   id?: number
@@ -113,6 +114,13 @@ export default function BossPage() {
   const [loading, setLoading] = useState(true)
   const [isLoggedIn, setIsLoggedIn] = useState(false)
   const [isDelivering, setIsDelivering] = useState(false)
+  const liveTask = useDeliveryStatus('boss')
+  useEffect(() => {
+    if (!liveTask.status) return
+    setIsDelivering(Boolean(liveTask.status.isRunning))
+    if (typeof liveTask.status.isLoggedIn === 'boolean') setIsLoggedIn(liveTask.status.isLoggedIn)
+    setCheckingLogin(false)
+  }, [liveTask.status])
   const [checkingLogin, setCheckingLogin] = useState(true)
   const [showLogoutDialog, setShowLogoutDialog] = useState(false)
   const [showSaveDialog, setShowSaveDialog] = useState(false)
@@ -597,7 +605,7 @@ export default function BossPage() {
         console.warn('启动失败：', data.message)
         setSaveResult({ success: false, title: '启动失败', message: data.message || '启动投递失败，请查看后端日志' })
         setShowSaveDialog(true)
-        setIsDelivering(false)
+        void liveTask.refresh()
       }
     } catch (error) {
       console.error('Failed to start delivery:', error)
@@ -607,7 +615,7 @@ export default function BossPage() {
         message: `无法连接后端服务（${API_BASE}），请确认服务已启动`,
       })
       setShowSaveDialog(true)
-      setIsDelivering(false)
+      void liveTask.refresh()
     }
   }
 
@@ -620,16 +628,16 @@ export default function BossPage() {
 
       if (data.success) {
         // 停止成功：不弹框
-        setIsDelivering(false)
+        void liveTask.refresh()
       } else {
         // 停止失败：也要将状态设置为未投递（因为可能任务已经结束）
         console.warn('停止失败：', data.message)
-        setIsDelivering(false)
+        void liveTask.refresh()
       }
     } catch (error) {
       console.error('Failed to stop delivery:', error)
       // 停止失败：也要将状态设置为未投递
-      setIsDelivering(false)
+      void liveTask.refresh()
     }
   }
 
@@ -639,7 +647,7 @@ export default function BossPage() {
       const data = await response.json()
       if (data.success) {
         setIsLoggedIn(false)
-        setIsDelivering(false)
+        void liveTask.refresh()
         console.info('已退出登录，数据库Cookie已置空')
         setLogoutResult({ success: true, message: '已退出登录，Cookie已清空。' })
         setShowLogoutResultDialog(true)
@@ -696,15 +704,16 @@ export default function BossPage() {
         }
       />
 
+      <DeliveryStatusNotice status={liveTask.status} error={liveTask.error} />
       <Tabs defaultValue="config" className="w-full">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="config">平台配置</TabsTrigger>
-          <TabsTrigger value="analytics">投递分析</TabsTrigger>
+          <TabsTrigger value="config">平台工具</TabsTrigger>
+          <TabsTrigger value="analytics">记录与统计</TabsTrigger>
         </TabsList>
 
         <TabsContent value="config" className="space-y-6 mt-6">
           {/* 平台说明 */}
-          <Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
+          <details className="flow-tool-section"><summary>连接帮助</summary><Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BiBriefcase className="text-primary" />
@@ -719,10 +728,10 @@ export default function BossPage() {
                 <p className="text-sm text-muted-foreground">点击“保存配置”按钮可手动保存当前登录相关信息到数据库。</p>
               </div>
             </CardContent>
-          </Card>
+          </Card></details>
 
           {/* 投递行为 */}
-          <Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
+          <details className="flow-tool-section"><summary>沟通与附件</summary><Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BiImage className="text-primary" />
@@ -858,10 +867,10 @@ export default function BossPage() {
                 </div>
               </div>
             </CardContent>
-          </Card>
+          </Card></details>
 
           {/* 搜索配置 */}
-          <Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
+          <details className="flow-tool-section" open><summary>搜索条件</summary><Card className="animate-in fade-in slide-in-from-bottom-5 duration-700">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <BiSearch className="text-primary" />
@@ -1018,10 +1027,10 @@ export default function BossPage() {
               </div>
             </div>
           </CardContent>
-        </Card>
+        </Card></details>
 
         {/* 黑名单管理 */}
-        <Card className="animate-in fade-in slide-in-from-bottom-8 duration-700">
+        <details className="flow-tool-section"><summary>排除条件</summary><Card className="animate-in fade-in slide-in-from-bottom-8 duration-700">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <BiSearch className="text-primary" />
@@ -1158,7 +1167,7 @@ export default function BossPage() {
               </div>
             </div>
           </CardContent>
-        </Card>
+        </Card></details>
 
         
         </TabsContent>

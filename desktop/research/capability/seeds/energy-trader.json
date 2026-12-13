@@ -1,0 +1,162 @@
+{
+  "family": "energy",
+  "capabilities": [
+    {
+      "id": "cap-energy-trade-confirmation",
+      "name": "成交核验与合约条款",
+      "family": "energy",
+      "fields": {
+        "object": "成交单、交易台账、确认书、合约规格和交割月",
+        "method": "按合约类别比对买卖方向、计量单位、结算币种、到期日和定价基准；对照交易所规格与台账，区分字段差异、单位换算差异和重复成交。",
+        "judgment": "场外现货合同的履约条款与交易所合约规格通常不同；标记冲突等待复核，确认前不得自行覆盖原始成交。",
+        "internTask": "对照模拟成交单与交易流水，复核交割月份、标的和计量单位，给未确认或字段不一致的记录标注原因。",
+        "deliverable": "逐笔成交核对表与异常清单",
+        "metric": "异常率等于至少一项关键字段不一致的记录数除以已核对记录数，重复成交按去重后的交易编号单列；保留原始成交单和台账。"
+      },
+      "jdKeywords": [
+        "成交",
+        "现货",
+        "远期",
+        "合约",
+        "确认书",
+        "交割",
+        "报盘",
+        "trade confirmation",
+        "contract specifications"
+      ],
+      "roles": [
+        {
+          "roleId": "energy-trader",
+          "direction": "成交核验与合约条款",
+          "priority": 1
+        }
+      ],
+      "evidencePlan": [
+        {
+          "kind": "doc",
+          "url": "https://www.ice.com/api/productguide/spec/219/pdf",
+          "expect": [
+            "brent",
+            "contract"
+          ],
+          "supports": [
+            "object",
+            "method",
+            "judgment",
+            "metric"
+          ],
+          "resolvedUrl": "https://www.ice.com/api/productguide/spec/219/pdf"
+        },
+        {
+          "kind": "doc",
+          "url": "https://www.ice.com/products/910/UK-Natural-Gas-Futures",
+          "expect": [
+            "natural gas",
+            "contract"
+          ],
+          "supports": [
+            "object",
+            "method",
+            "judgment",
+            "metric"
+          ],
+          "resolvedUrl": "https://www.ice.com/products/910/UK-Natural-Gas-Futures"
+        }
+      ]
+    },
+    {
+      "id": "cap-energy-position-pnl",
+      "name": "净头寸与每日损益",
+      "family": "energy",
+      "fields": {
+        "object": "起始持仓、新增成交、当日结算价、费用与估值底稿",
+        "method": "按品种和交割月统一币种及计量单位，汇总有符号头寸；对照前后结算价，把变动拆为存量价格、新增成交、费用和汇率因素。",
+        "judgment": "核对实际成交与未实现盯市损益。不同计量单位或交割月不能直接合并；重大剩余差异应能定位到缺失结算价、数据错位或数量换算。",
+        "internTask": "在模拟数据上更新按合约月拆分的持仓与日损益底稿，标注变动来源并保留复核凭据。",
+        "deliverable": "净头寸日报、每日损益归因表及市场价格核对表",
+        "metric": "净头寸等于期初净头寸加买入量减卖出量；存量盯市损益为持仓量乘结算价变动并处理合约乘数。原始材料为合约规格、市场结算价和交易流水。"
+      },
+      "jdKeywords": [
+        "头寸",
+        "损益",
+        "估值",
+        "结算价",
+        "交易流水",
+        "市场价格",
+        "pnl",
+        "mark to market",
+        "settlement"
+      ],
+      "roles": [
+        {
+          "roleId": "energy-trader",
+          "direction": "净头寸与每日损益",
+          "priority": 1
+        }
+      ],
+      "evidencePlan": [
+        {
+          "kind": "doc",
+          "url": "https://www.cmegroup.com/education/courses/introduction-to-futures/mark-to-market",
+          "expect": [
+            "settlement",
+            "daily"
+          ],
+          "supports": [
+            "object",
+            "method",
+            "judgment",
+            "metric"
+          ],
+          "resolvedUrl": "https://www.cmegroup.com/education/courses/introduction-to-futures/mark-to-market"
+        }
+      ]
+    },
+    {
+      "id": "cap-energy-exposure-limits",
+      "name": "敞口监控与限额复核",
+      "family": "energy",
+      "fields": {
+        "object": "分组净头寸、风险限额、日内快照、异常记录及复核状态",
+        "method": "按品种和月份汇总净头寸，将绝对值与相同单位的限额对比；识别真实触限、缺失快照和重复警报；分别记录内部阈值和外部规则的依据。",
+        "judgment": "限额使用率要用同一时点、品种、月份和单位。触限记录交交易与风控复核，确认前保留原值和来源。",
+        "internTask": "根据练习预设的限额核对日内快照，记录触限交易、发生时点和复核状态。",
+        "deliverable": "敞口监测表与触限复核台账",
+        "metric": "占用率为同组净头寸绝对值除以限额，触限快照数按快照编号去重，底稿保留限额表、头寸快照和处理记录。"
+      },
+      "jdKeywords": [
+        "敞口",
+        "限额",
+        "风控",
+        "异常记录",
+        "风险敞口",
+        "position limit",
+        "risk exposure"
+      ],
+      "roles": [
+        {
+          "roleId": "energy-trader",
+          "direction": "敞口监控与限额复核",
+          "priority": 1
+        }
+      ],
+      "evidencePlan": [
+        {
+          "kind": "doc",
+          "url": "https://www.fca.org.uk/markets/regulation-markets-financial-instruments/commodity-derivatives",
+          "expect": [
+            "position",
+            "limits"
+          ],
+          "supports": [
+            "object",
+            "method",
+            "judgment",
+            "metric"
+          ],
+          "resolvedUrl": "https://www.fca.org.uk/markets/regulation-markets-financial-instruments/commodity-derivatives"
+        }
+      ]
+    }
+  ]
+}

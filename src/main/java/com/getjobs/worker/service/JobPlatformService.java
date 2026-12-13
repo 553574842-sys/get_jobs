@@ -17,6 +17,8 @@ public interface JobPlatformService {
      * @param progressCallback 进度回调函数，用于实时推送任务进度
      */
     void executeDelivery(Consumer<JobProgressMessage> progressCallback);
+    /** Only resumes a still-pending recovered checkpoint; a concurrent manual stop wins. */
+    default void resumeRecoveredDelivery(Consumer<JobProgressMessage> progressCallback) {}
 
     /**
      * 停止当前投递任务

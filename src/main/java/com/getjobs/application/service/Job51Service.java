@@ -378,6 +378,7 @@ public class Job51Service {
             }
 
             java.util.List<Job51Entity> entities = new java.util.ArrayList<>();
+            java.util.List<Long> appliedJobIds = new java.util.ArrayList<>();
             for (com.fasterxml.jackson.databind.JsonNode item : list) {
                 Long jobId = readLong(item.path("jobId"));
                 if (jobId == null) continue;
@@ -410,9 +411,14 @@ public class Job51Service {
                 }
                 e.setJobLink(jobHref);
 
+                if (item.path("isApply").isBoolean() && item.path("isApply").booleanValue()) {
+                    e.setDelivered(1);
+                    appliedJobIds.add(jobId);
+                }
                 entities.add(e);
             }
             batchInsertIfNotExists(entities);
+            markDeliveredBatch(appliedJobIds);
             // 静默写库
         } catch (Exception e) {
             // 静默错误

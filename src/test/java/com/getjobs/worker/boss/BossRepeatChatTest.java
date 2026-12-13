@@ -14,10 +14,31 @@ import static org.mockito.Mockito.*;
 
 class BossRepeatChatTest {
     @ParameterizedTest
+    @CsvSource(value = {"10-14K,false", "26-40K,false", "15-25K,true", "12-18K,true", "20-30K,true", "15-15K,true", "25-25K,true", "15-25K·13薪,true", "面议,false", "NULL,false"}, nullValues = "NULL")
+    void checksExpectedSalaryBeforeOpeningChat(String salary, boolean matches) throws Exception {
+        Boss boss = new Boss(null, null, null);
+        BossConfig config = new BossConfig();
+        config.setExpectedSalary(java.util.List.of(15, 25));
+        boss.setConfig(config);
+        Page page = mock(Page.class);
+        when(page.locator("a.more-job-btn")).thenReturn(mock(Locator.class));
+        boss.setPage(page);
+        Job job = new Job();
+        job.setSalary(salary);
+        var submission = Boss.class.getDeclaredMethod("resumeSubmission", String.class, Job.class);
+        submission.setAccessible(true);
+        assertEquals(false, submission.invoke(boss, "ai产品经理", job));
+        if (matches) verify(page).locator("a.more-job-btn");
+        else verifyNoInteractions(page);
+    }
+
+    @ParameterizedTest
     @CsvSource({"立即沟通,false,true,false", "立即沟通,true,true,false", "继续沟通,false,false,false", "继续沟通,true,true,false", "立即沟通,,true,false", "继续沟通,,false,false", "已关闭,true,false,false", "继续沟通,true,false,true"})
     void sendsOnlyWhenButtonAndSwitchAllow(String text, Boolean enabled, boolean expected, boolean emptyMessages) throws Exception {
         BossService service = mock(BossService.class);
         Boss boss = new Boss(service, null, null);
+        Runnable successfulContact = mock(Runnable.class);
+        boss.setSuccessfulContactCallback(successfulContact);
         BossConfig config = new BossConfig();
         config.setAllowRepeatChat(enabled);
         config.setSayHi("您好，希望进一步沟通。");
@@ -49,6 +70,12 @@ class BossRepeatChatTest {
         when(detail.locator("div.send-message, button[type='send'].btn-send, button.btn-send")).thenReturn(send);
         when(send.count()).thenReturn(1);
         when(send.first()).thenReturn(send);
+        Frame frame = mock(Frame.class);
+        JSHandle before = mock(JSHandle.class), after = mock(JSHandle.class);
+        when(detail.frames()).thenReturn(java.util.List.of(frame));
+        when(frame.waitForFunction(anyString(), any(), any(Frame.WaitForFunctionOptions.class))).thenReturn(before, after);
+        when(before.jsonValue()).thenReturn(java.util.Map.of("rootFound", true, "count", 0));
+        when(after.jsonValue()).thenReturn(java.util.Map.of("rootFound", true, "count", 1, "status", "送达"));
         boss.setPage(listing);
         var submission = Boss.class.getDeclaredMethod("resumeSubmission", String.class, Job.class);
         submission.setAccessible(true);
@@ -60,6 +87,7 @@ class BossRepeatChatTest {
         verify(button, times(expected ? 1 : 0)).click();
         verify(input, times(expected ? 1 : 0)).fill("继续沟通".equals(text) ? "自定义跟进消息" : config.getSayHi());
         verify(send, times(expected ? 1 : 0)).click();
+        verify(successfulContact, times(expected ? 1 : 0)).run();
         verify(detail).close();
     }
 

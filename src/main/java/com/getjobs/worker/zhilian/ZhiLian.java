@@ -7,15 +7,23 @@ import com.getjobs.worker.utils.JobUtils;
 import com.getjobs.worker.utils.PlaywrightUtil;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.TimeoutError;
+import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.WaitUntilState;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 /**
  * @author loks666
@@ -27,12 +35,17 @@ import java.util.function.Supplier;
 @Scope("prototype")
 @RequiredArgsConstructor
 public class ZhiLian {
+    @Setter private com.getjobs.worker.service.JobSearchCriteria unifiedCriteria;
 
     @Setter
     private Page page;
 
     @Setter
     private ZhilianConfig config;
+
+    @Setter
+    private String preferredResumeName;
+    @Setter private Runnable confirmedDeliveryCallback;
 
     @Setter
     private ProgressCallback progressCallback;
@@ -42,9 +55,21 @@ public class ZhiLian {
 
     private final List<Job> resultList = new ArrayList<>();
     private boolean isLimit = false;
+    private boolean needsAttention;
+    private String stopReason;
+    public String getStopReason() { return stopReason != null ? stopReason : isLimit ? "智联今日投递已达上限" : null; }
     private int maxPage = 500;
 
-    private static final String HOME_URL = "https://www.zhaopin.com/sou/";
+    private static final String SEARCH_URL = "https://www.zhaopin.com/jobs/?jl=";
+    private static final String APPLY_WORKFLOW = ".a-job-apply-workflow:visible";
+    private static final String APPLY_SUCCESS = ".a-job-apply-success-message-panel:visible";
+    private static final String APPLY_BLOCKERS = """
+            .a-job-apply-workflow-cover:visible, .a-job-apply-resume-selection-panel:visible,
+            .a-job-apply-resume-creation-panel:visible, .a-job-apply-error-message-panel:visible,
+            .a-job-apply-block-panel:visible, .a-job-apply-invite-code-panel:visible
+            , .a-attachment-select:visible
+            """;
+    private static final Pattern APPLY_BUTTON = Pattern.compile("^(立即投递|已投递|继续沟通)$");
 
     private final ZhilianService zhilianService;
 
@@ -77,6 +102,8 @@ public class ZhiLian {
         log.info("智联招聘准备工作开始...");
         resultList.clear();
         isLimit = false;
+        needsAttention = false;
+        stopReason = null;
         log.info("智联招聘准备工作完成");
     }
 
@@ -91,12 +118,16 @@ public class ZhiLian {
         try {
             // 遍历所有关键词进行投递
             for (String keyword : config.getKeywords()) {
+                if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())break;
+                if (needsAttention) {
+                    break;
+                }
                 if (shouldStop() || isLimit) {
                     sendProgress("用户取消投递或已达上限", null, null);
                     break;
                 }
 
-                String baseUrl = buildBaseUrl(1);
+                String baseUrl = buildSearchUrl(keyword);
                 deliverByKeyword(keyword, baseUrl);
             }
 
@@ -115,7 +146,7 @@ public class ZhiLian {
 
         } catch (Exception e) {
             log.error("智联招聘投递过程出现异常", e);
-            sendProgress("投递出现异常: " + e.getMessage(), null, null);
+            requireAttention("投递出现异常: " + e.getMessage());
         }
 
         return resultList.size();
@@ -133,8 +164,16 @@ public class ZhiLian {
             log.info("开始投递关键词: {}", keyword);
             sendProgress("正在搜索关键词: " + keyword, null, null);
 
-            // 导航到搜索页面（路径参数：jl+城市码 + p1 + sl）
-            page.navigate(baseUrl);
+            page.navigate(baseUrl, new Page.NavigateOptions()
+                    .setWaitUntil(WaitUntilState.DOMCONTENTLOADED).setTimeout(20000));
+            if (page.url().startsWith("https://www.zhaopin.com/jobs/")) {
+                deliverSplitSearch();
+                return;
+            }
+            if (!page.url().startsWith("https://www.zhaopin.com/sou/")) {
+                requireAttention("智联跳出了搜索页，请检查登录或访问验证。");
+                return;
+            }
             PlaywrightUtil.sleep(2);
 
             // 在搜索框输入关键词并触发搜索（Enter键更稳健）
@@ -165,6 +204,7 @@ public class ZhiLian {
             // 遍历所有页面：仅以“下一页”按钮禁用状态为主，最多50页
             int pageNum = 1;
             while (pageNum <= 50) {
+                if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())break;
                 if (shouldStop() || isLimit) {
                     sendProgress("用户取消投递或已达上限", null, null);
                     return;
@@ -212,7 +252,250 @@ public class ZhiLian {
             log.info("关键词【{}】投递完成", keyword);
         } catch (Exception e) {
             log.error("投递关键词【{}】时出现异常", keyword, e);
+            requireAttention("智联搜索或翻页异常：" + e.getMessage());
         }
+    }
+
+    private void deliverSplitSearch() {
+        Locator cards = page.locator(".job-list-panel .job-card");
+        Locator summary = page.locator(".job-detail-summary");
+        Locator apply = summary.getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName(APPLY_BUTTON))
+                .and(page.locator("button:not(.job-detail-summary__prechat)"));
+        Locator success = page.locator(APPLY_SUCCESS).or(page.getByText("已向对方发送简历和打招呼语",
+                new Page.GetByTextOptions().setExact(true)).and(page.locator(":visible"))).first();
+        Locator workflow = page.locator(APPLY_WORKFLOW).first();
+        Set<String> visited = new HashSet<>();
+
+        try {
+            cards.first().waitFor(new Locator.WaitForOptions().setTimeout(10000));
+        } catch (TimeoutError e) {
+            requireAttention("智联没有加载出岗位。请检查搜索结果或登录状态。");
+            return;
+        }
+
+        for (int i = 0; !shouldStop(); i++) {
+            if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())return;
+            if (i >= cards.count() && !loadMoreSplitCards(cards)) break;
+            Locator card = cards.nth(i);
+            Locator link = card.locator("a.job-card__name[href*='/jobdetail/']");
+            Locator titleNode = link.count() == 1 ? link : card.locator(".job-card__title-clamp .vue-clamp__text");
+            String fullTitle = "";
+            if (titleNode.count() == 1) {
+                fullTitle = titleNode.getAttribute("aria-label");
+                if (fullTitle == null || fullTitle.isBlank()) fullTitle = titleNode.getAttribute("title");
+                if (fullTitle == null || fullTitle.isBlank()) fullTitle = titleNode.innerText();
+            }
+            String title = fullTitle.strip();
+            String company = safeGetText(card, ".job-card__company-name").strip();
+            if (title.isEmpty() || company.isEmpty()) {
+                continue;
+            }
+            if (config.getKeywords().stream().noneMatch(keyword -> com.getjobs.worker.utils.JobUtils.matchesRequestedTitle(title, keyword))) continue;
+
+            ZhilianJobDataEntity job = new ZhilianJobDataEntity();
+            job.setJobTitle(title);
+            job.setCompanyName(company);
+            String href;
+            if (link.count() == 1) {
+                href = link.getAttribute("href");
+            } else {
+                if (!selectSplitCard(card, summary, apply, job)) return;
+                Locator detail = page.locator("a.job-detail-view-more[href*='/jobdetail/']");
+                if (detail.count() != 1) {
+                    com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "zhilian-detail");
+                    requireAttention("智联未找到所选岗位的详情链接，已停止。");
+                    return;
+                }
+                href = detail.getAttribute("href");
+            }
+            String id = extractJobIdFromLink(href);
+            if (id == null || !visited.add(id)) continue;
+            job.setJobId(id);
+            job.setJobLink(href);
+            job.setSalary(safeGetText(card, ".job-card__salary").strip());
+            job.setLocation(safeGetText(card, ".job-card__location").strip());
+            if (!zhilianService.existsByJobId(id)) {
+                zhilianService.insertJob(job);
+            }
+            if (unifiedCriteria != null) {
+                String excluded = unifiedCriteria.exclusion(job.getJobTitle(), job.getLocation(), job.getSalary());
+                if (excluded != null) { log.info("统一条件跳过 | {} | {}", job.getJobTitle(), excluded); continue; }
+            }
+            if (!deliverSplitCard(card, summary, apply, success, workflow, job)) {
+                return;
+            }
+        }
+        if (visited.isEmpty() && !shouldStop()) {
+            com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "zhilian");
+            Locator first = cards.first();
+            log.warn("智联岗位卡片解析失败：卡片数={}，首卡标题节点数={}，首卡详情链接数={}",
+                    cards.count(), first.locator(".job-card__name").count(),
+                    first.locator("a[href*='/jobdetail/']").count());
+            requireAttention("智联已加载岗位，但无法识别岗位详情链接，已停止本轮。");
+        }
+    }
+
+    private boolean loadMoreSplitCards(Locator cards) {
+        if (page.locator(".job-split-layout__left").count() == 0 || cards.count() == 0) return false;
+        Locator end = page.locator(".job-list-panel__status--more").filter(new Locator.FilterOptions().setHasText("没有更多了"));
+        if (end.isVisible()) return false;
+        if (page.locator(".job-list-login-gate").isVisible()) return requireAttention("智联需要登录才能读取更多岗位");
+        int previous = cards.count();
+        cards.last().evaluate("""
+                el => {
+                  el.scrollIntoView({block:'end'});
+                  for (let parent = el.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+                    if (parent.scrollHeight > parent.clientHeight) parent.scrollTop = parent.scrollHeight;
+                  }
+                }
+                """);
+        try {
+            page.waitForCondition(() -> cards.count() > previous || end.isVisible() || shouldStop(),
+                    new Page.WaitForConditionOptions().setTimeout(8000));
+            return !shouldStop() && cards.count() > previous;
+        } catch (TimeoutError e) {
+            return requireAttention("智联加载更多岗位未返回明确结果，请检查列表状态");
+        }
+    }
+
+    private boolean deliverSplitCard(Locator card, Locator summary, Locator apply, Locator success,
+                                     Locator workflow, ZhilianJobDataEntity job) {
+        if (workflow.isVisible()) {
+            return requireAttention("智联投递窗口需要手动处理。请检查登录、验证或默认简历。");
+        }
+        if (!selectSplitCard(card, summary, apply, job)) return false;
+
+        if (apply.innerText().strip().equals("已投递")) {
+            zhilianService.markDeliveredByJobId(job.getJobId());
+            return true;
+        }
+        if (apply.innerText().strip().equals("继续沟通")) return true;
+        if (shouldStop()) {
+            return false;
+        }
+        try {
+            apply.click(new Locator.ClickOptions().setTimeout(4000));
+            Locator blocker = page.locator(APPLY_BLOCKERS).first();
+            page.waitForCondition(() -> success.isVisible()
+                            || hasAppliedSplitState(apply)
+                            || blocker.isVisible() || shouldStop(),
+                    new Page.WaitForConditionOptions().setTimeout(8000));
+            if (workflow.locator(".a-attachment-select:visible").count() > 0) {
+                if (!submitSelectedResume(workflow)) return false;
+                page.waitForCondition(() -> success.isVisible()
+                                || hasAppliedSplitState(apply) || shouldStop(),
+                        new Page.WaitForConditionOptions().setTimeout(10000));
+            }
+        } catch (TimeoutError e) {
+            com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "zhilian-submit");
+            return requireAttention("智联未返回投递确认，请核对平台投递记录。");
+        }
+        if (!success.isVisible() && !hasAppliedSplitState(apply)) {
+            com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "zhilian-submit");
+            return requireAttention("智联需要手动处理或核对本次申请，请检查站内投递窗口。");
+        }
+
+        Job delivered = new Job();
+        delivered.setHref(job.getJobLink());
+        delivered.setJobName(job.getJobTitle());
+        delivered.setCompanyName(job.getCompanyName());
+        resultList.add(delivered);
+        zhilianService.markDeliveredByJobId(job.getJobId());
+        if (confirmedDeliveryCallback != null) confirmedDeliveryCallback.run();
+        sendProgress("智联已确认投递 | 公司：" + job.getCompanyName() + " | 岗位：" + job.getJobTitle() + " | jobId：" + job.getJobId(), null, null);
+        if (success.isVisible()) {
+            Locator stay = page.locator("button.deliver-greeting-modal__btn--secondary:visible");
+            if (stay.count() == 1 && stay.innerText().strip().equals("留在此页")) {
+                stay.click(new Locator.ClickOptions().setTimeout(2000));
+                success.waitFor(new Locator.WaitForOptions().setState(com.microsoft.playwright.options.WaitForSelectorState.HIDDEN).setTimeout(3000));
+            }
+            Locator close = page.locator(".a-job-apply-workflow-close").filter(
+                    new Locator.FilterOptions().setHas(success)).locator(".a-dialog__close:visible").first();
+            if (close.isVisible()) {
+                try {
+                    close.click(new Locator.ClickOptions().setTimeout(2000));
+                    workflow.waitFor(new Locator.WaitForOptions()
+                            .setState(com.microsoft.playwright.options.WaitForSelectorState.HIDDEN).setTimeout(2000));
+                } catch (TimeoutError e) {
+                    return requireAttention("这份申请已确认，关闭智联的结果窗口后可继续投递。");
+                }
+            }
+        }
+        if (workflow.isVisible()) {
+            return requireAttention("这份申请已确认，关闭智联的结果窗口后可继续投递。");
+        }
+        return !shouldStop();
+    }
+
+    private boolean hasAppliedSplitState(Locator apply) {
+        if (apply.count() != 1) return false;
+        String state = apply.innerText().strip();
+        return state.equals("已投递") || state.equals("继续沟通");
+    }
+
+    private boolean submitSelectedResume(Locator workflow) {
+        if (preferredResumeName == null || preferredResumeName.isBlank()) {
+            return requireAttention("智联需要选择投递简历，请先指定本次使用的简历名称。");
+        }
+        Locator items = workflow.locator(".a-attachment-select__item");
+        Locator selected = null;
+        for (int i = 0; i < items.count(); i++) {
+            Locator item = items.nth(i);
+            if (item.locator(".attachment-name").innerText().strip().equals(preferredResumeName)) {
+                if (selected != null) return requireAttention("智联存在多份同名简历，请在网站确认本次材料。");
+                selected = item;
+            }
+        }
+        if (selected == null) return requireAttention("智联未找到指定简历：" + preferredResumeName);
+        selected.click(new Locator.ClickOptions().setTimeout(3000));
+        Locator target = selected;
+        page.waitForCondition(() -> target.getAttribute("class").contains("is-active"),
+                new Page.WaitForConditionOptions().setTimeout(3000));
+        if (shouldStop()) return false;
+        // 只选择本次材料，不操作“每次投递默认发送该简历”。
+        workflow.locator(".a-attachment-select__action-btn__delivery").click(new Locator.ClickOptions().setTimeout(4000));
+        sendProgress("智联本次投递使用：" + preferredResumeName, null, null);
+        return true;
+    }
+
+    private boolean selectSplitCard(Locator card, Locator summary, Locator apply, ZhilianJobDataEntity job) {
+        try {
+            if (!card.getAttribute("class").contains("job-card--active")) {
+                card.locator(".job-card__location").click(new Locator.ClickOptions().setTimeout(4000));
+            }
+            page.waitForCondition(() -> card.getAttribute("class").contains("job-card--active")
+                            && safeGetText(summary, ".job-detail-summary__title-text").strip().equals(job.getJobTitle())
+                            && matchesSplitDetailCompany(summary, job.getCompanyName())
+                            && matchesSplitDetailId(job.getJobId())
+                            && apply.count() == 1 && apply.isVisible(),
+                    new Page.WaitForConditionOptions().setTimeout(5000));
+        } catch (TimeoutError e) {
+            com.getjobs.worker.utils.PlatformPageDiagnostics.capture(page, "zhilian-selection");
+            return requireAttention("智联未能确认选中岗位的详情或投递按钮，已停止本轮。");
+        }
+        return true;
+    }
+
+    private boolean matchesSplitDetailCompany(Locator summary, String company) {
+        if (safeGetText(summary, ".job-detail-summary__company-name").strip().equals(company)) return true;
+        // Staffing jobs show the client in the summary. Verify the posting employer in this detail pane.
+        Locator detail = summary.locator("xpath=ancestor::*[contains(concat(' ', normalize-space(@class), ' '), ' job-detail-modules ')][1]");
+        return detail.count() == 1 && safeGetText(detail, ".job-company-info__name").strip().equals(company);
+    }
+
+    private boolean matchesSplitDetailId(String expectedId) {
+        if (expectedId == null) return true; // No-anchor cards obtain their ID only after selecting the detail.
+        Locator detailLink = page.locator("a.job-detail-view-more[href*='/jobdetail/']");
+        return detailLink.count() == 0 || (detailLink.count() == 1
+                && expectedId.equals(extractJobIdFromLink(detailLink.getAttribute("href"))));
+    }
+
+    private boolean requireAttention(String message) {
+        needsAttention = true;
+        stopReason = message;
+        log.warn(message);
+        sendProgress(message, null, null);
+        return false;
     }
 
     /**
@@ -285,6 +568,10 @@ public class ZhiLian {
                     log.warn("采集岗位数据失败: {}", ex.getMessage());
                 }
 
+                if (unifiedCriteria != null) {
+                    String excluded = unifiedCriteria.exclusion(jobTitle, location, salary);
+                    if (excluded != null) { log.info("统一条件跳过 | {} | {}", jobTitle, excluded); continue; }
+                }
                 jobs.add(new PageJob(i, jobId, jobTitle, companyName));
             }
 
@@ -301,6 +588,7 @@ public class ZhiLian {
             }
 
             for (PageJob pj : jobs) {
+                if(com.getjobs.worker.utils.DeliveryRoundBudget.reached())return true;
                 if (shouldStop()) {
                     sendProgress("用户取消投递或已达上限", null, null);
                     return false;
@@ -429,6 +717,10 @@ public class ZhiLian {
      * 投递相似职位
      */
     private void deliverSimilarJobs(Page dialogPage) {
+        if (unifiedCriteria != null) {
+            log.info("相似岗位未提供逐岗城市核验，跳过推荐批量投递。");
+            return;
+        }
         try {
             // 全选相似职位
             Locator selectAllCheckbox = dialogPage.locator("div.applied-select-all input");
@@ -515,14 +807,12 @@ public class ZhiLian {
     }
 
     /**
-     * 构建基础搜索URL（不含关键词，由搜索框触发）
+     * 构建带筛选的搜索地址
      */
-    private String buildBaseUrl(int pageNum) {
-        StringBuilder url = new StringBuilder(HOME_URL);
-        url.append("jl").append(config.getCityCode()).append("/");
-        url.append("p").append(pageNum).append("?");
-        url.append(JobUtils.appendParam("sl", config.getSalary()));
-        return url.toString();
+    private String buildSearchUrl(String keyword) {
+        return SEARCH_URL + config.getCityCode()
+                + "&kw=" + URLEncoder.encode(keyword, StandardCharsets.UTF_8)
+                + JobUtils.appendParam("sl", config.getSalary());
     }
 
     /**
@@ -636,6 +926,6 @@ public class ZhiLian {
      * 检查是否应该停止
      */
     private boolean shouldStop() {
-        return shouldStopCallback != null && shouldStopCallback.get();
+        return com.getjobs.worker.utils.JobUtils.reachedDeliveryLimit(resultList.size()) || (shouldStopCallback != null && shouldStopCallback.get());
     }
 }

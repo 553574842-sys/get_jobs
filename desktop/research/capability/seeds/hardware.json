@@ -1,0 +1,707 @@
+{
+ "family": "hardware",
+ "capabilities": [
+  {
+   "id": "cap-pcb-design",
+   "name": "原理图与PCB设计",
+   "jdKeywords": [
+    "原理图",
+    "PCB",
+    "电路",
+    "布线",
+    "schematic",
+    "PCB",
+    "layout"
+   ],
+   "roles": [
+    {
+     "roleId": "embedded-hardware-engineer",
+     "direction": "原理图/PCB 设计",
+     "priority": 1
+    },
+    {
+     "roleId": "hardware-engineer",
+     "direction": "电路设计",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "电路原理图、PCB布局布线、元器件封装库、设计规则检查DRC、Gerber制板文件、BOM清单。",
+    "method": "按功能需求设计原理图并选型元器件，做PCB布局布线考虑信号完整性、电源完整性与EMC，跑DRC与电气规则检查，输出Gerber与BOM供制板贴片。适用于硬件电路设计，工具为EDA工具（Altium或KiCad）、封装库与DRC。",
+    "judgment": "区分原理图错误（网络连接或选型错）、布线违规（间距或阻抗不符）、EMC隐患、封装不匹配；看DRC是否清零、关键信号是否满足约束。原理图网络正确、DRC清零、关键信号阻抗与间距达标、BOM与封装一致，才算通过。",
+    "internTask": "按需求设计原理图并选型，做PCB布局布线，跑DRC与电气规则检查并修复，核对封装与BOM，输出Gerber制板文件与设计检查报告。",
+    "deliverable": "电路原理图、PCB布局布线文件、DRC检查报告、Gerber与BOM清单。",
+    "metric": "原理图页数；DRC违规数应为0；关键信号约束达标率；BOM元器件数。原始记录为原理图、PCB文件与DRC输出。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2072.00",
+     "expect": [
+      "design",
+      "electronic"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2072.00",
+     "expect": [
+      "circuit",
+      "test"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-board-debug",
+   "name": "板级调试与信号完整性",
+   "jdKeywords": [
+    "板级调试",
+    "信号完整性",
+    "示波器",
+    "debug",
+    "signal integrity",
+    "oscilloscope"
+   ],
+   "roles": [
+    {
+     "roleId": "embedded-hardware-engineer",
+     "direction": "板级调试与信号完整性",
+     "priority": 1
+    },
+    {
+     "roleId": "hardware-engineer",
+     "direction": "电气测试",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "PCBA样板、示波器与逻辑分析仪波形、电源纹波、信号眼图、调试记录与故障定位报告。",
+    "method": "用示波器、逻辑分析仪与万用表测量板级电源、时钟与关键信号，分析纹波、时序与眼图，定位焊接、元器件或设计故障，做信号完整性与电源完整性验证。适用于板级调试，工具为示波器、逻辑分析仪与电源测试设备。",
+    "judgment": "区分焊接缺陷（虚焊短路）、元器件失效、设计缺陷（阻抗或去耦不足）、测量误差；看波形是否符合规格、故障是否可复现定位。电源纹波达标、信号时序与眼图符合规格、故障定位准确且可复现，才算通过。",
+    "internTask": "用示波器与逻辑分析仪测量板级电源与关键信号波形，分析纹波与时序，定位焊接或设计故障，做信号完整性验证，输出板级调试与故障定位报告。",
+    "deliverable": "板级调试记录、波形与眼图测量报告、故障定位报告、信号完整性验证记录。",
+    "metric": "调试板数；电源纹波实测值；信号时序达标率；故障定位数。原始记录为波形截图、测量数据与调试日志。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2072.00",
+     "expect": [
+      "test",
+      "electronic"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2072.00",
+     "expect": [
+      "equipment",
+      "diagnos"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-metrology-cal",
+   "name": "计量校准与量值溯源",
+   "jdKeywords": [
+    "计量",
+    "校准",
+    "量值溯源",
+    "不确定度",
+    "calibration",
+    "metrology",
+    "traceability"
+   ],
+   "roles": [
+    {
+     "roleId": "hardware-engineer",
+     "direction": "计量校准与证书",
+     "priority": 1
+    },
+    {
+     "roleId": "semiconductor-engineer",
+     "direction": "半导体器件计量表征",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "测量仪器与标准器、校准规程、校准证书、量值溯源链、测量不确定度评定记录。",
+    "method": "按校准规程用可溯源标准器对仪器校准，评定测量不确定度（A类与B类分量合成），出具校准证书并维护量值溯源链至国家基准，按周期复检。适用于计量校准，工具为标准器、校准规程与不确定度评定模板。",
+    "judgment": "区分仪器超差、标准器溯源失效、不确定度评定错误、校准环境不符；看示值误差是否在允差内、溯源链是否完整。示值误差在允差内、不确定度评定正确、溯源链完整有效、环境条件达标，才算通过。",
+    "internTask": "按校准规程用标准器校准仪器并记录示值误差，评定测量不确定度，核对量值溯源链有效性，出具校准证书，登记周期复检计划，输出校准记录。",
+    "deliverable": "校准证书、示值误差记录、测量不确定度评定报告、量值溯源链与复检计划。",
+    "metric": "校准仪器数；示值误差合格率；不确定度评定覆盖率；溯源链有效率为100%。原始记录为校准数据、标准器证书与不确定度评定。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "test",
+      "measure"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "equipment",
+      "calibrat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-mcu-firmware",
+   "name": "单片机选型与固件开发",
+   "jdKeywords": [
+    "单片机",
+    "MCU",
+    "固件",
+    "选型",
+    "microcontroller",
+    "firmware"
+   ],
+   "roles": [
+    {
+     "roleId": "mcu-engineer",
+     "direction": "单片机选型与固件开发",
+     "priority": 1
+    },
+    {
+     "roleId": "arm-engineer",
+     "direction": "ARM 平台固件",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "单片机选型对照、固件源码、外设配置、中断与低功耗模式、固件烧录与测试记录。",
+    "method": "按性能、外设、功耗与成本选型MCU，用HAL或寄存器开发固件，配置时钟、中断与低功耗模式，通过烧录器下载并做功能与功耗测试。适用于单片机开发，工具为IDE、HAL库、烧录器与功耗分析仪。",
+    "judgment": "区分选型不当（外设或算力不足）、时钟配置错、中断冲突、低功耗唤醒失败；看功能是否完整、功耗是否达标。选型满足需求、时钟与中断正确、低功耗模式可唤醒、功能与功耗测试通过，才算通过。",
+    "internTask": "做MCU选型对照，用HAL开发固件并配置时钟中断与低功耗，烧录测试功能与功耗，定位中断或唤醒问题，输出选型与固件测试报告。",
+    "deliverable": "MCU选型对照表、固件源码、功能与功耗测试报告、烧录与调试记录。",
+    "metric": "选型对照项数；固件功能通过率；低功耗电流实测值；中断冲突数应为0。原始记录为选型表、固件代码与功耗测量。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "software",
+      "electronic"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "design",
+      "program"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-driver-dev",
+   "name": "设备驱动开发与内核适配",
+   "jdKeywords": [
+    "驱动",
+    "内核",
+    "接口",
+    "driver",
+    "kernel",
+    "device driver"
+   ],
+   "roles": [
+    {
+     "roleId": "driver-development-engineer",
+     "direction": "设备驱动开发与调试",
+     "priority": 1
+    },
+    {
+     "roleId": "mcu-engineer",
+     "direction": "外设驱动与调试",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "设备 datasheet、驱动源码、内核接口适配、设备树配置、驱动调试与回归测试记录。",
+    "method": "按设备datasheet开发驱动（字符、块或网络设备），适配内核接口与设备树，用printk、ftrace与示波器调试，做驱动回归与稳定性测试。适用于驱动开发，工具为内核源码、调试工具与硬件平台。",
+    "judgment": "区分寄存器配置错、内核接口 misuse、中断或DMA错误、并发竞争；看驱动是否稳定、接口是否符合内核规范。寄存器配置正确、内核接口规范、无竞争与泄漏、回归与长稳测试通过，才算通过。",
+    "internTask": "按datasheet开发设备驱动并适配内核接口与设备树，用调试工具定位寄存器或中断问题，跑驱动回归与长时间稳定性测试，输出驱动开发与测试报告。",
+    "deliverable": "设备驱动源码、内核接口适配记录、驱动调试记录、回归与稳定性测试报告。",
+    "metric": "驱动模块数；回归测试通过率；长稳运行故障数；内核接口违规数应为0。原始记录为驱动代码、调试日志与测试输出。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1252.00",
+     "expect": [
+      "software",
+      "system"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1252.00",
+     "expect": [
+      "program",
+      "test"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-dsp-impl",
+   "name": "DSP算法实现与定点化",
+   "jdKeywords": [
+    "DSP",
+    "算法",
+    "定点化",
+    "信号处理",
+    "DSP",
+    "fixed-point",
+    "signal processing"
+   ],
+   "roles": [
+    {
+     "roleId": "dsp-engineer",
+     "direction": "DSP 算法实现与定点化",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "信号处理算法（滤波、FFT、编解码）、浮点参考模型、定点化实现、信噪比与误差分析、实时性能报告。",
+    "method": "先建浮点参考算法，再定点化（定标、截位、饱和处理）适配DSP架构，用信噪比与误差对照浮点验证精度，优化指令与内存满足实时性。适用于DSP算法实现，工具为DSP IDE、浮点参考与性能profiler。",
+    "judgment": "区分定点化精度损失（定标不当）、溢出、实时性不足（周期超标）、内存越界；看定点与浮点误差是否在阈值内、是否满足实时。定点误差在阈值内、无溢出、实时周期达标、内存安全，才算通过。",
+    "internTask": "建浮点参考算法并定点化实现，做定标与饱和处理，对照浮点算信噪比与误差，优化指令满足实时周期，输出定点化精度与性能报告。",
+    "deliverable": "浮点参考与定点化代码、精度误差分析报告、实时性能报告、信号链路调试记录。",
+    "metric": "算法模块数；定点与浮点信噪比差；实时周期达标率；溢出数应为0。原始记录为算法代码、误差分析与profiler输出。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2072.00",
+     "expect": [
+      "electronic",
+      "signal"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2072.00",
+     "expect": [
+      "design",
+      "analy"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-rtl-design",
+   "name": "RTL设计与仿真",
+   "jdKeywords": [
+    "RTL",
+    "Verilog",
+    "仿真",
+    "FPGA",
+    "RTL",
+    "Verilog",
+    "simulation"
+   ],
+   "roles": [
+    {
+     "roleId": "fpga-engineer",
+     "direction": "RTL 设计与仿真",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "RTL代码（Verilog/VHDL）、测试平台testbench、仿真波形、功能覆盖率、综合报告。",
+    "method": "按规格用Verilog/VHDL写RTL，建testbench做功能仿真与覆盖率分析，综合检查时序与资源，用形式验证或断言辅助。适用于FPGA/IC前端设计，工具为HDL、仿真器与综合工具。",
+    "judgment": "区分功能错误（状态机或时序逻辑错）、仿真覆盖盲区、综合与仿真不一致、锁存器推断；看功能覆盖率是否达标、综合是否无意外锁存。功能仿真正确、覆盖率达标、综合无锁存与警告、波形符合规格，才算通过。",
+    "internTask": "按规格写RTL与testbench，跑功能仿真分析波形，统计功能覆盖率并补用例，综合检查时序资源与锁存器，输出RTL仿真与综合报告。",
+    "deliverable": "RTL代码与testbench、仿真波形、功能覆盖率报告、综合报告。",
+    "metric": "RTL模块数；功能覆盖率；仿真用例通过率；综合锁存器数应为0。原始记录为RTL、testbench与仿真综合输出。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "design",
+      "electronic"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "test",
+      "software"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-timing-closure",
+   "name": "时序收敛与板级验证",
+   "jdKeywords": [
+    "时序",
+    "收敛",
+    "FPGA验证",
+    "timing",
+    "closure",
+    "timing analysis"
+   ],
+   "roles": [
+    {
+     "roleId": "fpga-engineer",
+     "direction": "时序收敛与板级验证",
+     "priority": 1
+    },
+    {
+     "roleId": "semiconductor-engineer",
+     "direction": "电子时序同步测量",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "时序约束（SDC）、静态时序分析STA报告、建立保持时间裕量、板级测试向量、时序收敛记录。",
+    "method": "写时序约束做静态时序分析，检查建立与保持时间裕量，通过布局布线优化或流水线插入收敛时序，板级用测试向量与示波器验证实际时序。适用于FPGA时序收敛，工具为STA工具、约束文件与板级测试设备。",
+    "judgment": "区分约束缺失（伪路径未设）、时序违例（负裕量）、板级与STA不符、时钟域交叉；看所有路径裕量是否为正、板级是否一致。时序约束完整、所有路径裕量为正、时钟域交叉正确处理、板级验证一致，才算通过。",
+    "internTask": "编写时序约束跑STA，分析建立保持裕量并优化违例路径，处理时钟域交叉，板级用测试向量验证时序，输出时序收敛与板级验证报告。",
+    "deliverable": "时序约束文件、STA报告、时序违例优化记录、板级时序验证报告。",
+    "metric": "约束路径数；时序违例数应为0；最小裕量；板级与STA一致率。原始记录为约束、STA报告与板级测量。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "electronic",
+      "test"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "design",
+      "analy"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-semi-char",
+   "name": "半导体器件表征与计量",
+   "jdKeywords": [
+    "半导体",
+    "器件",
+    "表征",
+    "晶圆",
+    "semiconductor",
+    "characterization",
+    "wafer"
+   ],
+   "roles": [
+    {
+     "roleId": "semiconductor-engineer",
+     "direction": "半导体器件计量表征",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "半导体器件与晶圆、参数测试（IV、CV、时序）、表征数据、良率分析、计量测试报告。",
+    "method": "用参数测试仪与探针台做器件IV/CV与时序表征，采集晶圆级测试数据，分析参数分布与良率，关联工艺偏差，用统计方法评估器件一致性。适用于半导体器件表征，工具为参数测试仪、探针台与统计分析。",
+    "judgment": "区分器件参数漂移、工艺偏差、测试接触不良、良率异常；看参数是否在规格内、分布是否一致。器件参数在规格内、分布一致、良率异常可归因工艺、测试接触可靠，才算通过。",
+    "internTask": "用参数测试仪做器件IV/CV与时序表征，采集晶圆测试数据，分析参数分布与良率，关联工艺偏差，输出器件表征与良率分析报告。",
+    "deliverable": "器件表征数据、参数分布与良率分析报告、工艺偏差关联记录、计量测试报告。",
+    "metric": "表征器件数；参数规格合格率；良率；参数分布一致性。原始记录为测试数据、晶圆图与统计分析。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "electronic",
+      "test"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "measure",
+      "analy"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-av-codec",
+   "name": "音视频编解码与管道",
+   "jdKeywords": [
+    "音视频",
+    "编解码",
+    "ffmpeg",
+    "codec",
+    "audio",
+    "video",
+    "pipeline"
+   ],
+   "roles": [
+    {
+     "roleId": "av-engineer",
+     "direction": "音视频编解码与管道",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "音视频流、编解码器（H.264/H.265/AAC）、处理管道、封装格式、质量评测与失败样本。",
+    "method": "用编解码库或ffmpeg构建采集-编码-传输-解码-渲染管道，配置码率、分辨率与延迟参数，做音视频同步与质量评测（VMAF/PSNR），分析失败样本。适用于音视频开发，工具为ffmpeg、编解码库与质量评测工具。",
+    "judgment": "区分编码质量损失、音视频不同步、延迟超标、解码失败；看质量指标是否达标、同步是否准确。质量指标达标、音视频同步误差在阈值内、延迟达标、失败样本可归因，才算通过。",
+    "internTask": "构建音视频编解码管道并配置参数，做音视频同步与质量评测（VMAF/PSNR），分析延迟与失败样本，优化编码参数，输出质量评测报告。",
+    "deliverable": "音视频处理管道、编解码参数配置、质量评测报告、失败样本分析。",
+    "metric": "管道数；VMAF或PSNR质量分；音视频同步误差；端到端延迟；失败样本数。原始记录为音视频流、评测输出与管道日志。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-4011.00",
+     "expect": [
+      "audio",
+      "video"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/27-4011.00",
+     "expect": [
+      "equipment",
+      "software"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-hardware-accept",
+   "name": "硬件验收与量产导入",
+   "jdKeywords": [
+    "硬件验收",
+    "量产",
+    "导入",
+    "DVT",
+    "hardware validation",
+    "mass production"
+   ],
+   "roles": [
+    {
+     "roleId": "embedded-hardware-engineer",
+     "direction": "硬件验收与量产导入",
+     "priority": 1
+    },
+    {
+     "roleId": "fpga-engineer",
+     "direction": "FPGA 回归与交付",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "硬件验证计划（EVT/DVT/PVT）、测试用例、可靠性测试（高低温、振动、寿命）、量产导入检查表、验收报告。",
+    "method": "按EVT/DVT/PVT阶段做硬件功能、性能与可靠性验证，跑高低温、振动与寿命测试，制定量产导入检查表与测试工装，验证良率与一致性。适用于硬件量产导入，工具为环境试验箱、测试工装与验证计划。",
+    "judgment": "区分设计缺陷、工艺一致性差、可靠性失效、测试覆盖不足；看各阶段验证是否通过、良率是否达标。功能性能验证通过、可靠性测试达标、量产良率达标、导入检查表完整，才算通过。",
+    "internTask": "按EVT/DVT/PVT计划跑硬件功能与可靠性测试，记录高低温振动寿命结果，制定量产导入检查表与测试工装，分析良率，输出硬件验收报告。",
+    "deliverable": "硬件验证计划与用例、可靠性测试报告、量产导入检查表、硬件验收报告。",
+    "metric": "验证用例数；可靠性测试通过率；量产良率；导入检查项完成率。原始记录为验证计划、测试数据与良率统计。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2072.00",
+     "expect": [
+      "test",
+      "electronic"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2072.00",
+     "expect": [
+      "quality",
+      "inspect"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-arm-bringup",
+   "name": "ARM平台bring-up与功耗优化",
+   "jdKeywords": [
+    "ARM",
+    "bring-up",
+    "电源管理",
+    "中断",
+    "ARM",
+    "bring-up",
+    "power management"
+   ],
+   "roles": [
+    {
+     "roleId": "arm-engineer",
+     "direction": "ARM 平台固件/bring-up",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "ARM SoC平台、bootloader与固件、外设中断、电源管理（DVFS、休眠）、性能功耗profiling。",
+    "method": "做ARM平台bring-up（bootloader、时钟、外设初始化），配置中断与电源管理（DVFS、休眠唤醒），用profiler优化性能与功耗，验证启动与稳定性。适用于ARM平台开发，工具为ARM IDE、调试器与功耗分析。",
+    "judgment": "区分启动失败、中断路由错、电源状态切换异常、功耗超标；看启动是否稳定、电源管理是否正确。bring-up启动稳定、中断路由正确、电源状态可切换、性能功耗达标，才算通过。",
+    "internTask": "做ARM平台bring-up初始化bootloader与时钟外设，配置中断与DVFS电源管理，用profiler优化性能功耗，验证启动与休眠唤醒稳定性，输出bring-up报告。",
+    "deliverable": "ARM bring-up固件、中断与电源管理配置、性能功耗profiling报告、启动稳定性测试记录。",
+    "metric": "bring-up外设数；启动成功率；功耗实测值；休眠唤醒成功率。原始记录为固件、profiler输出与启动日志。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "software",
+      "electronic"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "global"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/17-2061.00",
+     "expect": [
+      "design",
+      "test"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  }
+ ]
+}

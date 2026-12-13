@@ -1,0 +1,143 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs/promises')
+const path = require('node:path')
+const os = require('node:os')
+const http = require('node:http')
+const { once } = require('node:events')
+const root = path.resolve(__dirname, '../../..')
+const { startWeb, freePort } = require(path.join(root, 'desktop/web.cjs'))
+const { chromium } = require(path.join(root, 'build/patchright-driver/package/index.js'))
+const output = path.join(root, 'build/web-integrated-qa')
+const original = ['验收候选人（虚构测试）','求职意向：AI 应用产品经理','教育经历','测试大学 信息管理 本科 2024','项目经历','知识库原型｜个人项目','- 任务拆解：调整检索任务，完成率由 60% 到 80%。','- 证据引用：补充引用锚点，正确率由 70% 到 90%。','- 交付归档：保存原型、规则与回归用例。','订单分析台｜个人项目','- 口径核对：核对订单台账，匹配率由 71% 到 90%。','- 异常定位：优化异常排查，识别率由 50% 到 96%。','- 看板交付：交付看板与指标说明。','专业技能','需求分析、效果评估、SQL'].join('\n')
+const diagnosis = { summary:'根据测试材料核对岗位要求',strengths:['已有检索和分析项目'],gaps:[],questions:[],keywords:['需求分析','效果评估'],suggestions:[{line:7,before:original.split('\n')[6],after:'- 任务拆解：梳理检索任务并调整处理流程，完成率由 60% 到 80%。',reason:'在原工作范围内明确动作',evidenceLines:[7]}],requirements:[{text:'需求分析',evidenceLines:[7,11]},{text:'效果评估',evidenceLines:[8,12]}],projectLabels:[{line:7,label:'任务拆解'},{line:8,label:'证据引用'},{line:9,label:'交付归档'},{line:11,label:'口径核对'},{line:12,label:'异常定位'},{line:13,label:'看板交付'}] }
+
+async function main(){
+  await fs.mkdir(output,{recursive:true})
+  const directory=await fs.mkdtemp(path.join(os.tmpdir(),'getjobs-web-integration-'))
+  const checks=[],errors=[],modelCalls=[]
+  let browser,page,server
+  const model=http.createServer(async(request,response)=>{
+    let body='';for await(const chunk of request)body+=chunk
+    modelCalls.push({path:request.url})
+    response.writeHead(200,{'Content-Type':'application/json'})
+    response.end(JSON.stringify({id:'web-ui-contract',choices:[{message:{role:'assistant',content:JSON.stringify(diagnosis)}}]}))
+  })
+  model.listen(0,'127.0.0.1');await once(model,'listening')
+  async function check(name,action){await action();checks.push(name);console.log('PASS '+name)}
+  try{
+    server=await startWeb({dataDirectory:directory,backendPort:await freePort(),uiPort:0,smoke:true,research:false})
+    console.log('Isolated web backend ready: '+server.origin)
+    const json=async(url,body)=>{const response=await fetch(server.origin+url,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});assert.ok(response.ok,'API '+url+' '+response.status);return response.json()}
+    await json('/api/config',{BASE_URL:'http://127.0.0.1:'+model.address().port,MODEL:'web-ui-contract',API_KEY:'isolated-test-key'})
+    browser=await chromium.launch({channel:'msedge',headless:true})
+    page=await browser.newPage({viewport:{width:1536,height:1080},acceptDownloads:true})
+    page.on('pageerror',error=>errors.push(error.message))
+    page.on('dialog',dialog=>dialog.accept())
+    await check('Real workspace loads without demonstration records',async()=>{
+      await page.goto(server.origin);await page.getByRole('heading',{name:'你的求职工作台'}).waitFor()
+      await page.getByRole('heading',{name:'准备你的第一份简历'}).waitFor()
+    })
+    let master
+    await check('Text import is parsed and saved through the real database',async()=>{
+      await page.goto(server.origin+'/resume?area=materials')
+      await page.getByRole('heading',{name:'我的资料',exact:true}).waitFor()
+      await page.getByLabel('导入简历文件',{exact:true}).setInputFiles({name:'虚构验收资料.txt',mimeType:'text/plain',buffer:Buffer.from(original)})
+      await page.getByText('文字已提取。请核对姓名、时间、段落顺序和项目内容，再保存母版。',{exact:true}).waitFor()
+      await page.getByRole('button',{name:'保存母版',exact:true}).click()
+      await page.getByText('母版已保存到本机。',{exact:true}).waitFor()
+      const workspace=await json('/api/resumes');master=workspace.documents[0];assert.equal(master.content,original)
+    })
+    await check('JD diagnosis, selection and per-line acceptance use real business APIs',async()=>{
+      await page.getByRole('button',{name:'用这份资料制作简历',exact:true}).click()
+      await page.getByLabel('岗位分类',{exact:true}).selectOption('产品')
+      await page.getByLabel('岗位名称',{exact:true}).selectOption('软件产品经理')
+      await page.getByLabel('岗位描述',{exact:true}).fill('负责需求分析和效果评估，设计有依据的 AI 应用。')
+      await page.getByRole('button',{name:'开始岗位诊断',exact:true}).click()
+      await page.getByRole('button',{name:'确认内容，继续改写',exact:true}).waitFor({timeout:40000})
+      const education=page.getByLabel('教育经历优先放在工作与项目之前')
+      if(await education.count())await education.check()
+      await page.getByRole('button',{name:'确认内容，继续改写',exact:true}).click()
+      await page.getByRole('button',{name:'接受修改',exact:true}).click()
+      await page.getByRole('button',{name:'保存版本并排版',exact:true}).click()
+      await page.getByRole('button',{name:'选择模板',exact:true}).waitFor()
+      assert.ok(modelCalls.length>0,'Diagnosis must call the model transport')
+    })
+    await check('All 38 templates load; layout persists and actual PDF downloads',async()=>{
+      await page.getByRole('button',{name:'选择模板',exact:true}).click()
+      await page.getByRole('heading',{name:'选择简历模板',exact:true}).waitFor()
+      const radios=page.locator('input[name=resume-template-choice]');await radios.first().waitFor();assert.equal(await radios.count(),38)
+      await page.getByRole('radio',{name:/黑白细线/}).check()
+      await page.getByRole('button',{name:'应用模板',exact:true}).click()
+      await page.getByRole('button',{name:'生成排版预览',exact:true}).click()
+      await page.locator('img[alt^="PDF 第"]').first().waitFor({timeout:45000})
+      const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'导出 PDF',exact:true}).click()])
+      const file=path.join(output,'真实接口-岗位简历.pdf');await download.saveAs(file);assert.equal((await fs.readFile(file)).subarray(0,4).toString(),'%PDF')
+      const workspace=await json('/api/resumes');assert.equal(workspace.documents.find(item=>item.id===master.id).content,original)
+      await page.screenshot({path:path.join(output,'02-real-pdf-preview.png'),fullPage:true})
+    })
+    await check('Native PDF editor receives the generated original without re-upload',async()=>{
+      await page.getByRole('button',{name:'自由微调 PDF',exact:true}).click()
+      await page.locator('[data-kind=text]').first().waitFor({timeout:45000})
+      await page.screenshot({path:path.join(output,'03-native-pdf-editor.png'),fullPage:true})
+    })
+    await check('Experience generator loads existing source and preserves validation errors',async()=>{
+      await page.goto(server.origin+'/resume?area=experience')
+      await page.getByRole('heading',{name:'AI 经历生成',exact:true}).waitFor()
+      await page.getByLabel('岗位分类',{exact:true}).selectOption('产品')
+      await page.getByLabel('目标岗位',{exact:true}).selectOption('软件产品经理')
+      await page.getByLabel('岗位 JD',{exact:true}).fill('负责需求分析和效果评估。')
+      await page.getByLabel('你的实际经历',{exact:true}).fill('仅有一项工作，没有量化证据。')
+      await page.getByRole('button',{name:'生成并校验简历',exact:true}).click()
+      await page.getByText(/请提供至少两个项目/).waitFor()
+      assert.equal(await page.getByLabel('你的实际经历',{exact:true}).inputValue(),'仅有一项工作，没有量化证据。')
+      await page.getByLabel('选择资料母版',{exact:true}).selectOption(master.id)
+      await page.getByRole('button',{name:'带入资料',exact:true}).click()
+      assert.equal(await page.getByLabel('你的实际经历',{exact:true}).inputValue(),original)
+      await page.reload();await page.getByRole('heading',{name:'AI 经历生成',exact:true}).waitFor()
+      await page.waitForTimeout(200)
+      assert.equal(await page.getByLabel('你的实际经历',{exact:true}).inputValue(),original)
+      await page.screenshot({path:path.join(output,'04-experience-generator.png'),fullPage:true})
+    })
+    if(process.env.GETJOBS_TEST_LIVE_GPT==='1')await check('Live GPT generates the two-project fixture and exports the real validated PDF',async()=>{
+      const resultResponse=page.waitForResponse(response=>response.url().endsWith('/api/resumes/experience/draft'),{timeout:240000})
+      await page.getByRole('button',{name:'生成并校验简历',exact:true}).click()
+      const response=await resultResponse
+      assert.ok(response.ok(),'Live experience generation: '+response.status()+' '+(!response.ok()?await response.text():''))
+      await page.getByLabel('核对并编辑生成文本',{exact:true}).waitFor({timeout:240000})
+      const text=await page.getByLabel('核对并编辑生成文本',{exact:true}).inputValue();assert.match(text,/知识库原型/);assert.match(text,/订单分析台/)
+      await fs.writeFile(path.join(output,'GPT实测-虚构验收材料.md'),text)
+      const [download]=await Promise.all([page.waitForEvent('download',{timeout:45000}),page.getByRole('button',{name:'导出生成经历 PDF',exact:true}).click()])
+      await download.saveAs(path.join(output,'GPT实测-虚构验收材料.pdf'))
+      await page.getByRole('button',{name:'保存正文为新母版并排版',exact:true}).click()
+      await page.getByRole('button',{name:'选择模板',exact:true}).waitFor()
+      await page.screenshot({path:path.join(output,'05-generated-resume-saved.png'),fullPage:true})
+    })
+    await check('New navigation exposes actual platform, analysis, configuration and reference tools',async()=>{
+      for(const route of ['/jobs','/connections','/applications','/settings','/resume?area=reference','/resume?area=research']){
+        await page.goto(server.origin+route);await page.waitForTimeout(450)
+        assert.equal(await page.locator('text=404').count(),0,route)
+      }
+      await page.goto(server.origin+'/web-preview/index.html#compose')
+      await page.getByRole('heading',{name:'AI 经历生成',exact:true}).waitFor()
+      assert.ok(page.url().includes('/resume?area=experience'),'Old preview bookmark must open the actual generator')
+      await page.goto(server.origin);await page.getByRole('heading',{name:'你的求职工作台'}).waitFor()
+      await page.locator('.web-resume-card').first().waitFor()
+      await page.screenshot({path:path.join(output,'01-integrated-workspace.png'),fullPage:true})
+      await page.setViewportSize({width:390,height:844})
+      for(const route of ['/','/jobs','/applications','/settings','/resume?area=experience']){
+        await page.goto(server.origin+route);await page.waitForTimeout(350)
+        const width=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth}))
+        assert.ok(width.document<=width.viewport+1,route+' '+JSON.stringify(width))
+      }
+      await page.goto(server.origin);await page.getByRole('button',{name:'展开主导航'}).click();await page.getByRole('navigation',{name:'主导航'}).waitFor({state:'visible'})
+      await page.screenshot({path:path.join(output,'06-mobile-navigation.png'),fullPage:true})
+    })
+    assert.deepEqual(errors,[])
+    const result=JSON.stringify({checks,errors,modelTransport:'Diagnosis uses deterministic local model responses; experience generation uses real Codex only when enabled',liveGpt:process.env.GETJOBS_TEST_LIVE_GPT==='1',dataDirectory:directory},null,2)
+    await fs.writeFile(path.join(output,'results.json'),result)
+    await fs.writeFile(path.join(output,process.env.GETJOBS_TEST_LIVE_GPT==='1'?'results-live-gpt.json':'results-core.json'),result)
+    console.log(JSON.stringify({checks,errors,output},null,2))
+  }catch(error){if(page)await page.screenshot({path:path.join(output,'failure.png'),fullPage:true}).catch(()=>{});throw error}
+  finally{if(browser)await browser.close();if(server)await server.close();await new Promise(resolve=>model.close(resolve))}
+}
+main().catch(error=>{console.error(error);process.exitCode=1})

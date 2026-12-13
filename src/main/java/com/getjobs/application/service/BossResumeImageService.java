@@ -28,9 +28,15 @@ public class BossResumeImageService {
     public static final String PREVIEW_URL = "/api/boss/config/resume-image/content";
 
     private static final List<String> SUPPORTED_EXTENSIONS = List.of("png", "jpg", "gif");
-    private final Path storageDirectory = Paths.get(System.getProperty("user.dir"), "data", "boss", "resume")
-            .toAbsolutePath()
-            .normalize();
+    private final Path storageDirectory;
+
+    public BossResumeImageService() {
+        this(Paths.get(System.getProperty("user.dir"), "data", "boss", "resume"));
+    }
+
+    BossResumeImageService(Path storageDirectory) {
+        this.storageDirectory = storageDirectory.toAbsolutePath().normalize();
+    }
 
     public synchronized ResumeImageInfo save(MultipartFile file) throws IOException {
         if (file == null || file.isEmpty()) {
@@ -39,17 +45,33 @@ public class BossResumeImageService {
         if (file.getSize() > MAX_FILE_SIZE) {
             throw new IllegalArgumentException("图片大小不能超过 10MB");
         }
+        return saveImage(file.getBytes());
+    }
+
+    public synchronized ResumeImageInfo saveImage(byte[] image) throws IOException {
+        return saveImage(image, Map.of());
+    }
+
+    public synchronized ResumeImageInfo saveImage(byte[] image, Map<String, Object> source) throws IOException {
+        if (image == null || image.length == 0 || image.length > MAX_FILE_SIZE) {
+            throw new IllegalArgumentException("请选择 10MB 以内的有效图片");
+        }
 
         Files.createDirectories(storageDirectory);
         Path temporaryFile = Files.createTempFile(storageDirectory, "resume-upload-", ".tmp");
         try {
-            file.transferTo(temporaryFile);
-            if (Files.size(temporaryFile) > MAX_FILE_SIZE) {
-                throw new IllegalArgumentException("图片大小不能超过 10MB");
-            }
+            Files.write(temporaryFile, image);
 
             String extension = detectImageExtension(temporaryFile);
             Path target = storageDirectory.resolve("resume." + extension);
+            // Receipt is only valid for these exact bytes. Failed image replacement leaves the old receipt unmatched.
+            var receipt = new org.json.JSONObject(source);
+            receipt.put("sha256", sha256(image));
+            Path receiptFile = Files.createTempFile(storageDirectory, "receipt-", ".tmp");
+            try {
+                Files.writeString(receiptFile, receipt.toString());
+                moveReplacing(receiptFile, storageDirectory.resolve("receipt.json"));
+            } finally { Files.deleteIfExists(receiptFile); }
             moveReplacing(temporaryFile, target);
             deleteOtherResumeImages(target);
             return toInfo(target);
@@ -72,17 +94,34 @@ public class BossResumeImageService {
         return findCurrentImagePath();
     }
 
-    public Map<String, Object> getMetadata() {
+    public synchronized Map<String, Object> getMetadata() {
         return getCurrentImage()
-                .map(info -> Map.<String, Object>of(
+                .map(info -> {
+                    var metadata = new java.util.LinkedHashMap<String, Object>(Map.<String, Object>of(
                         "exists", true,
                         "fileName", info.fileName(),
                         "contentType", info.contentType(),
                         "size", info.size(),
                         "updatedAt", info.updatedAt(),
                         "previewUrl", PREVIEW_URL
-                ))
+                    ));
+                    Path receipt = storageDirectory.resolve("receipt.json");
+                    try {
+                        if (Files.isRegularFile(receipt)) {
+                            var saved = new org.json.JSONObject(Files.readString(receipt));
+                            if (sha256(Files.readAllBytes(info.path())).equals(saved.optString("sha256")))
+                                for (String key : List.of("title", "pages", "source", "documentId", "revision", "template", "fontSize", "lineHeight"))
+                                    if (saved.has(key)) metadata.put(key, saved.get(key));
+                        }
+                    } catch (IOException | org.json.JSONException ignored) { /* Legacy images remain usable without provenance. */ }
+                    return (Map<String, Object>) metadata;
+                })
                 .orElseGet(() -> Map.of("exists", false));
+    }
+
+    private static String sha256(byte[] image) {
+        try { return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(image)); }
+        catch (java.security.NoSuchAlgorithmException e) { throw new IllegalStateException(e); }
     }
 
     private Optional<Path> findCurrentImagePath() {

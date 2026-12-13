@@ -1,0 +1,687 @@
+{
+ "family": "ai",
+ "capabilities": [
+  {
+   "id": "cap-rag-retrieval-eval",
+   "name": "RAG召回与重排评测",
+   "jdKeywords": [
+    "RAG",
+    "召回",
+    "重排",
+    "检索",
+    "知识库",
+    "retrieval",
+    "rerank",
+    "recall"
+   ],
+   "roles": [
+    {
+     "roleId": "ai-product-manager",
+     "direction": "RAG 检索增强与知识集成",
+     "priority": 1
+    },
+    {
+     "roleId": "search-algorithm-engineer",
+     "direction": "召回与排序相关性",
+     "priority": 1
+    },
+    {
+     "roleId": "ai-product-operations",
+     "direction": "用户反馈与输出质量分层",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "知识库文档切片chunk、向量索引、召回候选集、重排模型、查询到文档的相关性标注集、检索评测报告。",
+    "method": "构建query到相关文档的标注集，用Recall@K衡量召回（正确文档是否进入前K），用MRR与NDCG衡量重排排序质量；分阶段评测先测纯检索召回再测重排后排序，定位是召回漏还是排序错。适用于知识库问答检索链路调优，工具为向量库、评测脚本与标注平台。",
+    "judgment": "区分正确文档没被找到（召回阶段漏，Recall低）与找到了但排得靠后（重排问题，Recall高但MRR低）；看切片粒度、embedding匹配、query改写是否影响召回。Recall@K与NDCG达到设定阈值且坏例可归因到具体阶段，才算通过。",
+    "internTask": "整理query与相关文档标注集，跑召回与重排评测脚本计算Recall@K、MRR、NDCG，按阶段标记坏例（漏召回或排序错），输出检索评测报告与切片及索引调整建议。",
+    "deliverable": "检索相关性标注集、召回与重排评测报告、坏例归因台账、切片与索引调优记录。",
+    "metric": "Recall@K等于前K候选含正确文档的query数除以总query数；MRR等于正确文档排名倒数的均值；NDCG@K；坏例阶段归因覆盖率。原始记录为标注集、检索日志与评测脚本输出。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-2051.00",
+     "expect": [
+      "data",
+      "models"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-enrichment-phase",
+     "expect": [
+      "chunk",
+      "retrieval"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-rag-citation-verify",
+   "name": "引用核验与坏例归因",
+   "jdKeywords": [
+    "引用",
+    "核验",
+    "RAG",
+    "幻觉",
+    "溯源",
+    "citation",
+    "grounding",
+    "hallucination"
+   ],
+   "roles": [
+    {
+     "roleId": "ai-product-manager",
+     "direction": "RAG 检索增强与知识集成",
+     "priority": 1
+    },
+    {
+     "roleId": "ai-product-operations",
+     "direction": "用户反馈与输出质量分层",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "生成回答、引用来源文档、引用标注、答案与证据一致性评测集、引用核验报告。",
+    "method": "对每条生成回答核验其引用：检查引用文档是否真实存在、是否支持答案论断（蕴含关系）、答案关键事实能否在引用中定位，用引用准确率与答案可溯源率衡量。适用于知识库问答可信度验收，工具为引用核验脚本、人工抽检标注与蕴含判定。",
+    "judgment": "区分正确文档没被找到（检索问题，答案无正确引用可引）与找到了但回答没引用（生成问题，检索命中但答案未引用或引错文档）；看答案论断与引用片段是否蕴含一致。引用准确率与可溯源率达标且坏例归因到检索或生成阶段，才算通过。",
+    "internTask": "抽样生成回答逐条核验引用真实性与支持关系，标记无引用、错引用、引用不支持论断三类坏例，归因到检索或生成阶段，编制引用核验评测集与报告。",
+    "deliverable": "引用核验评测集、答案与证据一致性标注、引用坏例归因台账、引用核验报告。",
+    "metric": "引用准确率等于引用支持论断的回答数除以抽检回答数；答案可溯源率等于关键事实可在引用定位的回答数除以抽检数；检索与生成坏例占比。原始记录为回答样本、引用文档与核验标注。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-2051.00",
+     "expect": [
+      "data",
+      "analyze"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://learn.microsoft.com/en-us/azure/search/semantic-search-overview",
+     "expect": [
+      "semantic",
+      "relevance"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-agent-tool-orchestration",
+   "name": "Agent工具调用编排与参数校验",
+   "jdKeywords": [
+    "Agent",
+    "工具调用",
+    "编排",
+    "function calling",
+    "tool",
+    "orchestration",
+    "参数"
+   ],
+   "roles": [
+    {
+     "roleId": "ai-product-manager",
+     "direction": "Agent 工作流与工具调用编排",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "Agent工作流定义、工具schema与参数、工具调用日志、参数校验规则、单步调用成功率统计。",
+    "method": "定义工具选择的决策路径与参数schema校验（必填、类型、枚举、范围），编排多步工具调用顺序与依赖，用单步调用成功率衡量工具层质量。适用于Agent平台工具集成，工具为Agent编排框架、function calling schema与调用日志分析。",
+    "judgment": "区分工具选错（该调A调了B）、参数错（缺必填、类型错、越界）、调用失败（超时或接口错）；看schema校验是否拦截非法参数、工具选择是否符合任务意图。单步调用成功率达标且参数校验覆盖所有必填与边界，才算通过。",
+    "internTask": "梳理工具schema并补全参数校验规则，跑工具调用测试集统计单步成功率，标记选错工具、参数错、调用失败三类坏例，输出工具编排与校验配置。",
+    "deliverable": "工具schema与参数校验规则表、工具调用测试集、单步调用成功率报告、工具坏例台账。",
+    "metric": "单步工具调用成功率等于成功调用次数除以总调用次数；参数校验拦截率等于被校验拦截的非法参数除以注入非法参数数；工具选择准确率。原始记录为调用日志、schema与测试集。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1252.00",
+     "expect": [
+      "software",
+      "design"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://learn.microsoft.com/en-us/semantic-kernel/concepts/ai-services/chat-completion/function-calling/",
+     "expect": [
+      "schema",
+      "parameter"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-agent-failure-recovery",
+   "name": "Agent失败恢复与转人工判准",
+   "jdKeywords": [
+    "Agent",
+    "失败恢复",
+    "转人工",
+    "完成率",
+    "重试",
+    "failure recovery",
+    "escalation"
+   ],
+   "roles": [
+    {
+     "roleId": "ai-product-manager",
+     "direction": "Agent 工作流与工具调用编排",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "Agent任务执行轨迹、超时重试策略、失败恢复流程、转人工触发规则、整任务完成率统计。",
+    "method": "设计超时重试（次数与退避）、失败降级与转人工触发判准（连续失败、低置信、高风险操作），用整任务完成率衡量端到端效果，区别于单步调用成功率。适用于Agent平台可靠性设计，工具为任务轨迹日志、重试与熔断配置、完成率看板。",
+    "judgment": "区分单步失败但任务可恢复（重试后成功）与任务整体失败（无法完成需转人工）；看转人工触发是否及时、重试是否避免死循环。整任务完成率达标且转人工判准覆盖高风险与连续失败场景，才算通过。",
+    "internTask": "分析Agent任务轨迹标记失败环节，配置超时重试与转人工规则，跑端到端任务测试集统计整任务完成率，对比单步成功率定位瓶颈，输出失败恢复策略。",
+    "deliverable": "失败恢复与转人工规则表、端到端任务测试集、整任务完成率报告、失败轨迹归因台账。",
+    "metric": "整任务完成率等于端到端成功任务数除以总任务数，区别于单步调用成功率；转人工触发率；重试恢复率等于重试后成功除以首次失败数。原始记录为任务轨迹、重试日志与完成率统计。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1252.00",
+     "expect": [
+      "software",
+      "testing"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://learn.microsoft.com/en-us/azure/ai-services/agents/concepts/agents",
+     "expect": [
+      "tool",
+      "orchestrat"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-llm-eval-set",
+   "name": "评测集与评分函数设计",
+   "jdKeywords": [
+    "评测",
+    "评分函数",
+    "评测集",
+    "基准",
+    "evaluation",
+    "benchmark",
+    "rubric"
+   ],
+   "roles": [
+    {
+     "roleId": "ai-product-manager",
+     "direction": "评测体系与评分函数设计",
+     "priority": 1
+    },
+    {
+     "roleId": "llm-algorithm-engineer",
+     "direction": "任务评测与基准",
+     "priority": 1
+    },
+    {
+     "roleId": "ml-engineer",
+     "direction": "训练流水线与可复现评估",
+     "priority": 2
+    },
+    {
+     "roleId": "vision-algorithm-engineer",
+     "direction": "失败样本分析与回归",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "评测任务集、评分函数与评分rubric、自动评测脚本、人工标注一致性、模型对照评测报告。",
+    "method": "按任务类型构建评测集（覆盖正常、边界、对抗样本），设计评分函数（精确匹配、语义相似、rubric打分、LLM-as-judge），做模型与提示对照评测并测评分者一致性。适用于大模型产品迭代验收，工具为评测框架、标注平台与对照实验脚本。",
+    "judgment": "区分评测集覆盖不足（漏边界场景）、评分函数失真（与人工判断不一致）、对照不公平（变量未控制）；看评分者一致性Kappa与评测集代表性。评测集覆盖关键场景、评分函数与人工一致性达标、对照可复现，才算通过。",
+    "internTask": "构建分场景评测集并标注golden答案，实现评分函数脚本，跑模型与提示对照评测，计算评分者一致性，输出评测报告与坏例分类。",
+    "deliverable": "分场景评测集、评分函数与rubric、对照评测报告、评分一致性分析、坏例分类台账。",
+    "metric": "评测集场景覆盖率；评分者一致性Kappa；模型对照胜率与分差；坏例分类覆盖率。原始记录为评测集、评分脚本、标注与对照输出。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-2051.00",
+     "expect": [
+      "model",
+      "analy"
+     ],
+     "supports": [
+      "object",
+      "internTask",
+      "method"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai",
+     "expect": [
+      "fair",
+      "safety"
+     ],
+     "supports": [
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-dialogue-acceptance",
+   "name": "生成式产品验收判准",
+   "jdKeywords": [
+    "生成式",
+    "验收",
+    "对话",
+    "灰度",
+    "generative",
+    "acceptance",
+    "launch"
+   ],
+   "roles": [
+    {
+     "roleId": "ai-product-manager",
+     "direction": "生成式产品工作流与验收判准",
+     "priority": 1
+    },
+    {
+     "roleId": "ai-product-operations",
+     "direction": "功能启用与发布运营",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "对话式产品交互流程、生成内容验收清单、安全合规过滤规则、上线验收报告、用户反馈分层。",
+    "method": "定义生成式产品验收判准（任务达成、内容准确、安全合规、体验流畅），设计上线前验收清单与灰度放量规则，按用户反馈分层（致命、严重、一般）驱动迭代。适用于对话式AI产品发布验收，工具为验收checklist、灰度发布平台与反馈分层看板。",
+    "judgment": "区分致命问题（安全、合规、事实错误，必须拦截）、严重问题（任务失败）、一般体验问题；看验收清单是否覆盖高风险场景、灰度指标是否达放量阈值。致命问题零放行、验收清单全过、灰度指标达标，才算通过。",
+    "internTask": "编制生成式产品验收清单并逐项测试，按致命、严重、一般分层标记问题，跑灰度验收指标，整理用户反馈分层与迭代建议，输出上线验收报告。",
+    "deliverable": "生成式产品验收清单、问题分层台账、灰度验收指标报告、上线验收报告。",
+    "metric": "验收项通过率；致命问题数应为0；灰度任务达成率；反馈分层各档占比。原始记录为验收测试、灰度指标与用户反馈。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1252.00",
+     "expect": [
+      "software",
+      "design"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai",
+     "expect": [
+      "safety",
+      "fair"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-model-offline-eval",
+   "name": "模型离线评测与回归",
+   "jdKeywords": [
+    "模型评测",
+    "离线",
+    "回归",
+    "基线",
+    "offline evaluation",
+    "baseline",
+    "regression"
+   ],
+   "roles": [
+    {
+     "roleId": "ml-engineer",
+     "direction": "训练流水线与可复现评估",
+     "priority": 1
+    },
+    {
+     "roleId": "algorithm-engineer",
+     "direction": "基线与对照算法",
+     "priority": 1
+    },
+    {
+     "roleId": "deep-learning-engineer",
+     "direction": "模型选型评估",
+     "priority": 2
+    },
+    {
+     "roleId": "nlp-engineer",
+     "direction": "模型评估与错误分析",
+     "priority": 2
+    },
+    {
+     "roleId": "data-mining-engineer",
+     "direction": "模型比较与误差分析",
+     "priority": 1
+    },
+    {
+     "roleId": "data-scientist",
+     "direction": "分析支撑决策",
+     "priority": 2
+    },
+    {
+     "roleId": "test-development-engineer",
+     "direction": "对照与盲测评估设计",
+     "priority": 2
+    },
+    {
+     "roleId": "risk-algorithm-engineer",
+     "direction": "模型审计与验证",
+     "priority": 2
+    },
+    {
+     "roleId": "vision-algorithm-engineer",
+     "direction": "视频/图像表示与生成质量指标",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "训练验证测试数据集、离线指标（AUC、F1、RMSE等）、基线模型、回归测试集、模型评测报告。",
+    "method": "固定数据划分与随机种子保证可复现，用任务对应指标（分类AUC与F1、回归RMSE与MAE）对照基线评测，建回归测试集防止迭代退化。适用于模型训练迭代验收，工具为训练流水线、评测脚本与实验跟踪。",
+    "judgment": "区分数据泄露（训练测试重叠）、过拟合（验证好测试差）、指标选错（与业务目标不符）；看可复现性与回归集是否退化。指标超基线且回归集不退化、结果可复现，才算通过。",
+    "internTask": "固定数据划分跑模型评测计算任务指标，对照基线，维护回归测试集并标记退化，记录实验配置保证可复现，输出离线评测报告。",
+    "deliverable": "离线评测报告、回归测试集、实验配置与可复现记录、基线对照表。",
+    "metric": "任务指标AUC或F1或RMSE；相对基线提升；回归集退化项数应为0；可复现率。原始记录为数据划分、评测脚本与实验配置。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-2051.00",
+     "expect": [
+      "model",
+      "data"
+     ],
+     "supports": [
+      "object",
+      "internTask",
+      "method"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1252.00",
+     "expect": [
+      "software",
+      "testing"
+     ],
+     "supports": [
+      "judgment"
+     ],
+     "region": "US"
+    }
+   ]
+  },
+  {
+   "id": "cap-feature-sample",
+   "name": "特征工程与样本构建",
+   "jdKeywords": [
+    "特征工程",
+    "样本",
+    "标签",
+    "feature engineering",
+    "sample",
+    "label"
+   ],
+   "roles": [
+    {
+     "roleId": "ml-engineer",
+     "direction": "训练流水线与可复现评估",
+     "priority": 2
+    },
+    {
+     "roleId": "recommendation-algorithm-engineer",
+     "direction": "离线指标与评测集",
+     "priority": 2
+    },
+    {
+     "roleId": "search-algorithm-engineer",
+     "direction": "查询日志分析",
+     "priority": 2
+    },
+    {
+     "roleId": "risk-algorithm-engineer",
+     "direction": "特征与样本",
+     "priority": 1
+    },
+    {
+     "roleId": "data-analyst",
+     "direction": "欺诈检测建模与特征工程",
+     "priority": 2
+    },
+    {
+     "roleId": "data-mining-engineer",
+     "direction": "数据清洗与特征工程",
+     "priority": 2
+    },
+    {
+     "roleId": "anti-fraud-algorithm-engineer",
+     "direction": "欺诈检测建模",
+     "priority": 2
+    },
+    {
+     "roleId": "quantitative-researcher",
+     "direction": "信号假设与特征工程",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "原始日志与业务数据、特征表、样本标签、特征一致性校验、训练样本集。",
+    "method": "从原始数据构建特征（聚合、编码、时间窗），做训练与serving特征一致性校验，按业务定义样本标签并处理样本不均衡。适用于推荐、搜索、风控模型样本准备，工具为特征平台、SQL或Spark与样本校验脚本。",
+    "judgment": "区分特征穿越（用了未来信息）、训练serving不一致、标签噪声、样本偏差；看特征时间戳是否早于标签、线上线下特征是否一致。无穿越、特征一致、标签可追溯，才算通过。",
+    "internTask": "用SQL或Spark构建特征表与样本标签，校验特征时间戳防穿越，比对训练与serving特征一致性，处理不均衡采样，输出样本集与校验报告。",
+    "deliverable": "特征表与样本集、特征一致性校验报告、标签定义与追溯记录、穿越检查记录。",
+    "metric": "特征数；训练serving特征一致率；穿越特征数应为0；样本标签覆盖率。原始记录为原始数据、特征脚本与标签定义。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-2051.00",
+     "expect": [
+      "data",
+      "analy"
+     ],
+     "supports": [
+      "object",
+      "internTask",
+      "method"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-enrichment-phase",
+     "expect": [
+      "embed",
+      "chunk"
+     ],
+     "supports": [
+      "method"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-recall-rank",
+   "name": "召回排序策略与线上验证",
+   "jdKeywords": [
+    "召回",
+    "排序",
+    "推荐",
+    "搜索",
+    "AB",
+    "recall",
+    "ranking",
+    "recommendation"
+   ],
+   "roles": [
+    {
+     "roleId": "recommendation-algorithm-engineer",
+     "direction": "候选召回与排序",
+     "priority": 1
+    },
+    {
+     "roleId": "search-algorithm-engineer",
+     "direction": "召回与排序相关性",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "候选召回通道、排序模型、离线指标（Recall、NDCG、AUC）、线上AB实验、点击与转化日志。",
+    "method": "多路召回合并候选，用排序模型打分排序，离线用Recall、NDCG、AUC评测，线上用AB实验对照点击率与转化率验证。适用于推荐与搜索排序迭代，工具为召回排序引擎、AB实验平台与指标看板。",
+    "judgment": "区分离线好线上差（离线线上不一致）、召回覆盖不足、排序偏差（位置偏置）；看AB实验是否显著且无负向护栏指标。离线指标提升且线上AB显著正向、护栏指标不恶化，才算通过。",
+    "internTask": "配置多路召回与排序策略，跑离线Recall与NDCG评测，搭建AB实验对照线上点击与转化，分析离线线上差异与位置偏置，输出策略验证报告。",
+    "deliverable": "召回排序策略配置、离线评测报告、AB实验报告、离线线上一致性分析。",
+    "metric": "离线Recall@K、NDCG、AUC；线上AB点击率与转化率提升及显著性p值；护栏指标变化。原始记录为候选日志、排序打分与AB实验数据。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1252.00",
+     "expect": [
+      "software",
+      "design"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://learn.microsoft.com/en-us/azure/search/semantic-search-overview",
+     "expect": [
+      "ranking",
+      "relevance"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  },
+  {
+   "id": "cap-query-log-analysis",
+   "name": "查询日志分析与相关性标注",
+   "jdKeywords": [
+    "查询日志",
+    "相关性",
+    "标注",
+    "搜索",
+    "query log",
+    "relevance",
+    "annotation"
+   ],
+   "roles": [
+    {
+     "roleId": "search-algorithm-engineer",
+     "direction": "相关性标注与评测集",
+     "priority": 1
+    },
+    {
+     "roleId": "search-algorithm-engineer",
+     "direction": "查询日志分析",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "搜索查询日志、点击日志、相关性标注集、badcase查询集、查询改写规则。",
+    "method": "从查询日志挖掘高频、零结果、低点击查询，构建相关性标注集（query-doc分级），分析查询意图与改写效果。适用于搜索相关性优化，工具为日志分析SQL、标注平台与查询改写评测。",
+    "judgment": "区分零结果（召回缺失）、低点击（排序或相关性问题）、意图误判；看标注一致性与badcase归因。相关性标注一致性达标且badcase可归因到召回、排序或意图，才算通过。",
+    "internTask": "用SQL分析查询日志筛零结果与低点击查询，构建相关性分级标注集，标记badcase并归因，评测查询改写效果，输出查询分析报告。",
+    "deliverable": "查询日志分析报告、相关性标注集、badcase归因台账、查询改写评测记录。",
+    "metric": "零结果率；低点击查询占比；相关性标注一致性Kappa；badcase归因覆盖率。原始记录为查询日志、点击日志与标注集。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/15-1252.00",
+     "expect": [
+      "software",
+      "analy"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
+     "expect": [
+      "query",
+      "relevance"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "global"
+    }
+   ]
+  }
+ ]
+}

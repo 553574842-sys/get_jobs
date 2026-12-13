@@ -23,6 +23,12 @@ public class StartupRunner implements ApplicationRunner {
     @Value("${server.port:9527}")
     private int backendPort;
 
+    @Value("${getjobs.open-browser:true}")
+    private boolean openBrowserOnStartup;
+
+    @Value("${getjobs.playwright-on-startup:true}")
+    private boolean initializePlaywrightOnStartup;
+
     private static final int FRONTEND_PORT = 6866;
     private static final String FRONTEND_URL = "http://localhost:" + FRONTEND_PORT;
     private static final String BACKEND_URL = "http://localhost:";
@@ -32,19 +38,23 @@ public class StartupRunner implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
-        String urlToOpen = determineUrlToOpen();
+        String urlToOpen = openBrowserOnStartup ? determineUrlToOpen() : null;
         if (urlToOpen != null) {
             openBrowser(urlToOpen);
         } else {
             log.info("未找到可用的管理页面，跳过自动打开浏览器");
         }
 
+        if (!initializePlaywrightOnStartup) {
+            return;
+        }
         // 在尝试打开管理页面之后，初始化 Playwright（满足“先打开管理页，再实例化”）
         try {
             playwrightManager.init();
         } catch (Exception e) {
-            log.error("Playwright 初始化失败: {}", e.getMessage());
-            throw e;
+            // The manager's ensureReady() already reopens a failed/closed connection on the
+            // next website operation. Keep the UI, saved sessions and task checkpoints alive.
+            log.error("浏览器初始化暂未完成，管理服务保留；下次网站操作将重新连接: {}", e.getMessage());
         }
     }
 

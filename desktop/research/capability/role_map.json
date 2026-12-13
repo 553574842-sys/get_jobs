@@ -1,0 +1,8850 @@
+{
+ "accountant": {
+  "roleId": "accountant",
+  "directions": {
+   "出纳与资金记录": {
+    "capabilities": [
+     {
+      "id": "cap-bank-recon",
+      "name": "银行对账与差异处理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "对账",
+     "银行",
+     "出纳",
+     "资金",
+     "reconciliation",
+     "bank"
+    ]
+   },
+   "财务核算与总账": {
+    "capabilities": [
+     {
+      "id": "cap-month-end-close",
+      "name": "月结关账与总账清理",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-ap-three-way",
+      "name": "应付三单匹配与付款审核",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "月结",
+     "关账",
+     "总账",
+     "结账",
+     "month-end",
+     "close",
+     "general ledger",
+     "应付",
+     "三单匹配",
+     "付款",
+     "发票",
+     "accounts payable",
+     "three-way match"
+    ]
+   },
+   "财务报表与核对": {
+    "capabilities": [
+     {
+      "id": "cap-ar-aging",
+      "name": "应收账款核对与账龄分析",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-statement-tieout",
+      "name": "财务报表勾稽与披露核对",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "应收",
+     "账龄",
+     "对账",
+     "催收",
+     "accounts receivable",
+     "aging",
+     "财务报表",
+     "勾稽",
+     "报表编制",
+     "附注",
+     "financial statements",
+     "tie-out"
+    ]
+   }
+  }
+ },
+ "accounting-finance": {
+  "roleId": "accounting-finance",
+  "directions": {
+   "结算与成本归集": {
+    "capabilities": [
+     {
+      "id": "cap-bank-recon",
+      "name": "银行对账与差异处理",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-ar-aging",
+      "name": "应收账款核对与账龄分析",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-ap-three-way",
+      "name": "应付三单匹配与付款审核",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-cost-allocation",
+      "name": "成本归集与分摊核算",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "对账",
+     "银行",
+     "出纳",
+     "资金",
+     "reconciliation",
+     "bank",
+     "应收",
+     "账龄",
+     "催收",
+     "accounts receivable",
+     "aging",
+     "应付",
+     "三单匹配",
+     "付款",
+     "发票",
+     "accounts payable",
+     "three-way match",
+     "成本核算",
+     "分摊",
+     "制造费用",
+     "成本会计",
+     "cost allocation",
+     "cost accounting"
+    ]
+   },
+   "财务核算与报表编制": {
+    "capabilities": [
+     {
+      "id": "cap-month-end-close",
+      "name": "月结关账与总账清理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "月结",
+     "关账",
+     "总账",
+     "结账",
+     "month-end",
+     "close",
+     "general ledger"
+    ]
+   },
+   "披露与税务合规": {
+    "capabilities": [
+     {
+      "id": "cap-statement-tieout",
+      "name": "财务报表勾稽与披露核对",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "财务报表",
+     "勾稽",
+     "报表编制",
+     "附注",
+     "financial statements",
+     "tie-out"
+    ]
+   }
+  }
+ },
+ "cost-management": {
+  "roleId": "cost-management",
+  "directions": {
+   "成本核算与控制": {
+    "capabilities": [
+     {
+      "id": "cap-cost-allocation",
+      "name": "成本归集与分摊核算",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "成本核算",
+     "分摊",
+     "制造费用",
+     "成本会计",
+     "cost allocation",
+     "cost accounting"
+    ]
+   },
+   "绩效与预算管理": {
+    "capabilities": [
+     {
+      "id": "cap-mgmt-accounting",
+      "name": "管理会计与预算分析",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "管理会计",
+     "预算",
+     "绩效",
+     "BP",
+     "management accounting",
+     "budget",
+     "FP&A"
+    ]
+   }
+  }
+ },
+ "production-operations-manager": {
+  "roleId": "production-operations-manager",
+  "directions": {
+   "质量/成本/交付复盘": {
+    "capabilities": [
+     {
+      "id": "cap-cost-allocation",
+      "name": "成本归集与分摊核算",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "成本核算",
+     "分摊",
+     "制造费用",
+     "成本会计",
+     "cost allocation",
+     "cost accounting"
+    ]
+   },
+   "现场运营": {
+    "capabilities": [
+     {
+      "id": "cap-process-selfcheck",
+      "name": "工艺参数执行与自检",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "工艺",
+     "参数",
+     "自检",
+     "process",
+     "parameters",
+     "self-check"
+    ]
+   },
+   "生产计划与物料控制": {
+    "capabilities": [
+     {
+      "id": "cap-production-plan",
+      "name": "生产计划与物料控制",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "生产计划",
+     "物料",
+     "PMC",
+     "排产",
+     "production planning",
+     "MRP",
+     "scheduling"
+    ]
+   },
+   "现场运营与人员协调": {
+    "capabilities": [
+     {
+      "id": "cap-production-floor",
+      "name": "现场运营与交付复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "现场",
+     "运营",
+     "人员",
+     "交付",
+     "floor operations",
+     "delivery",
+     "coordination"
+    ]
+   }
+  }
+ },
+ "packaging-engineer": {
+  "roleId": "packaging-engineer",
+  "directions": {
+   "包装材质与成本核算": {
+    "capabilities": [
+     {
+      "id": "cap-cost-allocation",
+      "name": "成本归集与分摊核算",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "成本核算",
+     "分摊",
+     "制造费用",
+     "成本会计",
+     "cost allocation",
+     "cost accounting"
+    ]
+   },
+   "包装结构设计与打样": {
+    "capabilities": [
+     {
+      "id": "cap-packaging",
+      "name": "包装结构设计与验收",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "包装",
+     "结构",
+     "打样",
+     "packaging",
+     "structure",
+     "testing"
+    ]
+   }
+  }
+ },
+ "quantity-surveyor": {
+  "roleId": "quantity-surveyor",
+  "directions": {
+   "成本复核与结算": {
+    "capabilities": [
+     {
+      "id": "cap-cost-allocation",
+      "name": "成本归集与分摊核算",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "成本核算",
+     "分摊",
+     "制造费用",
+     "成本会计",
+     "cost allocation",
+     "cost accounting"
+    ]
+   },
+   "工程量清单与造价": {
+    "capabilities": [
+     {
+      "id": "cap-quantity",
+      "name": "工程量清单与造价",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "工程量",
+     "造价",
+     "清单",
+     "quantity",
+     "cost",
+     "BOQ"
+    ]
+   },
+   "招投标与合同管理": {
+    "capabilities": [
+     {
+      "id": "cap-tender-contract",
+      "name": "招投标与合同管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "招投标",
+     "合同",
+     "tender",
+     "contract",
+     "bidding"
+    ]
+   }
+  }
+ },
+ "financial-analysis": {
+  "roleId": "financial-analysis",
+  "directions": {
+   "财务报表与经营分析": {
+    "capabilities": [
+     {
+      "id": "cap-statement-tieout",
+      "name": "财务报表勾稽与披露核对",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "财务报表",
+     "勾稽",
+     "报表编制",
+     "附注",
+     "financial statements",
+     "tie-out"
+    ]
+   },
+   "投资与估值分析": {
+    "capabilities": [
+     {
+      "id": "cap-valuation",
+      "name": "投资分析与估值建模",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "估值",
+     "投资",
+     "DCF",
+     "建模",
+     "valuation",
+     "investment"
+    ]
+   }
+  }
+ },
+ "ai-product-manager": {
+  "roleId": "ai-product-manager",
+  "directions": {
+   "RAG 检索增强与知识集成": {
+    "capabilities": [
+     {
+      "id": "cap-rag-retrieval-eval",
+      "name": "RAG召回与重排评测",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-rag-citation-verify",
+      "name": "引用核验与坏例归因",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "RAG",
+     "召回",
+     "重排",
+     "检索",
+     "知识库",
+     "retrieval",
+     "rerank",
+     "recall",
+     "引用",
+     "核验",
+     "幻觉",
+     "溯源",
+     "citation",
+     "grounding",
+     "hallucination"
+    ]
+   },
+   "Agent 工作流与工具调用编排": {
+    "capabilities": [
+     {
+      "id": "cap-agent-tool-orchestration",
+      "name": "Agent工具调用编排与参数校验",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-agent-failure-recovery",
+      "name": "Agent失败恢复与转人工判准",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "Agent",
+     "工具调用",
+     "编排",
+     "function calling",
+     "tool",
+     "orchestration",
+     "参数",
+     "失败恢复",
+     "转人工",
+     "完成率",
+     "重试",
+     "failure recovery",
+     "escalation"
+    ]
+   },
+   "评测体系与评分函数设计": {
+    "capabilities": [
+     {
+      "id": "cap-llm-eval-set",
+      "name": "评测集与评分函数设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "评测",
+     "评分函数",
+     "评测集",
+     "基准",
+     "evaluation",
+     "benchmark",
+     "rubric"
+    ]
+   },
+   "生成式产品工作流与验收判准": {
+    "capabilities": [
+     {
+      "id": "cap-dialogue-acceptance",
+      "name": "生成式产品验收判准",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "生成式",
+     "验收",
+     "对话",
+     "灰度",
+     "generative",
+     "acceptance",
+     "launch"
+    ]
+   }
+  }
+ },
+ "search-algorithm-engineer": {
+  "roleId": "search-algorithm-engineer",
+  "directions": {
+   "召回与排序相关性": {
+    "capabilities": [
+     {
+      "id": "cap-rag-retrieval-eval",
+      "name": "RAG召回与重排评测",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-recall-rank",
+      "name": "召回排序策略与线上验证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "RAG",
+     "召回",
+     "重排",
+     "检索",
+     "知识库",
+     "retrieval",
+     "rerank",
+     "recall",
+     "排序",
+     "推荐",
+     "搜索",
+     "AB",
+     "ranking",
+     "recommendation"
+    ]
+   },
+   "查询日志分析": {
+    "capabilities": [
+     {
+      "id": "cap-feature-sample",
+      "name": "特征工程与样本构建",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-query-log-analysis",
+      "name": "查询日志分析与相关性标注",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "特征工程",
+     "样本",
+     "标签",
+     "feature engineering",
+     "sample",
+     "label",
+     "查询日志",
+     "相关性",
+     "标注",
+     "搜索",
+     "query log",
+     "relevance",
+     "annotation"
+    ]
+   },
+   "相关性标注与评测集": {
+    "capabilities": [
+     {
+      "id": "cap-query-log-analysis",
+      "name": "查询日志分析与相关性标注",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "查询日志",
+     "相关性",
+     "标注",
+     "搜索",
+     "query log",
+     "relevance",
+     "annotation"
+    ]
+   }
+  }
+ },
+ "ai-product-operations": {
+  "roleId": "ai-product-operations",
+  "directions": {
+   "用户反馈与输出质量分层": {
+    "capabilities": [
+     {
+      "id": "cap-rag-retrieval-eval",
+      "name": "RAG召回与重排评测",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-rag-citation-verify",
+      "name": "引用核验与坏例归因",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "RAG",
+     "召回",
+     "重排",
+     "检索",
+     "知识库",
+     "retrieval",
+     "rerank",
+     "recall",
+     "引用",
+     "核验",
+     "幻觉",
+     "溯源",
+     "citation",
+     "grounding",
+     "hallucination"
+    ]
+   },
+   "功能启用与发布运营": {
+    "capabilities": [
+     {
+      "id": "cap-dialogue-acceptance",
+      "name": "生成式产品验收判准",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "生成式",
+     "验收",
+     "对话",
+     "灰度",
+     "generative",
+     "acceptance",
+     "launch"
+    ]
+   }
+  }
+ },
+ "llm-algorithm-engineer": {
+  "roleId": "llm-algorithm-engineer",
+  "directions": {
+   "任务评测与基准": {
+    "capabilities": [
+     {
+      "id": "cap-llm-eval-set",
+      "name": "评测集与评分函数设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "评测",
+     "评分函数",
+     "评测集",
+     "基准",
+     "evaluation",
+     "benchmark",
+     "rubric"
+    ]
+   }
+  }
+ },
+ "ml-engineer": {
+  "roleId": "ml-engineer",
+  "directions": {
+   "训练流水线与可复现评估": {
+    "capabilities": [
+     {
+      "id": "cap-llm-eval-set",
+      "name": "评测集与评分函数设计",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-model-offline-eval",
+      "name": "模型离线评测与回归",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-feature-sample",
+      "name": "特征工程与样本构建",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "评测",
+     "评分函数",
+     "评测集",
+     "基准",
+     "evaluation",
+     "benchmark",
+     "rubric",
+     "模型评测",
+     "离线",
+     "回归",
+     "基线",
+     "offline evaluation",
+     "baseline",
+     "regression",
+     "特征工程",
+     "样本",
+     "标签",
+     "feature engineering",
+     "sample",
+     "label"
+    ]
+   }
+  }
+ },
+ "vision-algorithm-engineer": {
+  "roleId": "vision-algorithm-engineer",
+  "directions": {
+   "失败样本分析与回归": {
+    "capabilities": [
+     {
+      "id": "cap-llm-eval-set",
+      "name": "评测集与评分函数设计",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "评测",
+     "评分函数",
+     "评测集",
+     "基准",
+     "evaluation",
+     "benchmark",
+     "rubric"
+    ]
+   },
+   "视频/图像表示与生成质量指标": {
+    "capabilities": [
+     {
+      "id": "cap-model-offline-eval",
+      "name": "模型离线评测与回归",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-vision-quality",
+      "name": "图像视频质量评测",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模型评测",
+     "离线",
+     "回归",
+     "基线",
+     "offline evaluation",
+     "baseline",
+     "regression",
+     "图像",
+     "视频",
+     "质量",
+     "生成",
+     "image",
+     "video",
+     "quality metrics"
+    ]
+   },
+   "感知质量盲测与多语言唇形同步评测": {
+    "capabilities": [
+     {
+      "id": "cap-vision-perception",
+      "name": "感知质量盲测与评测",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "感知",
+     "盲测",
+     "主观评测",
+     "perception",
+     "blind test",
+     "subjective"
+    ]
+   }
+  }
+ },
+ "algorithm-engineer": {
+  "roleId": "algorithm-engineer",
+  "directions": {
+   "基线与对照算法": {
+    "capabilities": [
+     {
+      "id": "cap-model-offline-eval",
+      "name": "模型离线评测与回归",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模型评测",
+     "离线",
+     "回归",
+     "基线",
+     "offline evaluation",
+     "baseline",
+     "regression"
+    ]
+   }
+  }
+ },
+ "deep-learning-engineer": {
+  "roleId": "deep-learning-engineer",
+  "directions": {
+   "模型选型评估": {
+    "capabilities": [
+     {
+      "id": "cap-model-offline-eval",
+      "name": "模型离线评测与回归",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模型评测",
+     "离线",
+     "回归",
+     "基线",
+     "offline evaluation",
+     "baseline",
+     "regression"
+    ]
+   }
+  }
+ },
+ "nlp-engineer": {
+  "roleId": "nlp-engineer",
+  "directions": {
+   "模型评估与错误分析": {
+    "capabilities": [
+     {
+      "id": "cap-model-offline-eval",
+      "name": "模型离线评测与回归",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模型评测",
+     "离线",
+     "回归",
+     "基线",
+     "offline evaluation",
+     "baseline",
+     "regression"
+    ]
+   }
+  }
+ },
+ "data-mining-engineer": {
+  "roleId": "data-mining-engineer",
+  "directions": {
+   "模型比较与误差分析": {
+    "capabilities": [
+     {
+      "id": "cap-model-offline-eval",
+      "name": "模型离线评测与回归",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模型评测",
+     "离线",
+     "回归",
+     "基线",
+     "offline evaluation",
+     "baseline",
+     "regression"
+    ]
+   },
+   "数据清洗与特征工程": {
+    "capabilities": [
+     {
+      "id": "cap-feature-sample",
+      "name": "特征工程与样本构建",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-data-clean",
+      "name": "数据清洗与预处理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "特征工程",
+     "样本",
+     "标签",
+     "feature engineering",
+     "sample",
+     "label",
+     "数据清洗",
+     "预处理",
+     "缺失值",
+     "去重",
+     "data cleaning",
+     "preprocessing"
+    ]
+   },
+   "因果/特征平台应用": {
+    "capabilities": [
+     {
+      "id": "cap-experiment-causal",
+      "name": "实验设计与因果归因",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "实验",
+     "AB",
+     "因果",
+     "归因",
+     "experiment",
+     "causal",
+     "attribution"
+    ]
+   }
+  }
+ },
+ "data-scientist": {
+  "roleId": "data-scientist",
+  "directions": {
+   "分析支撑决策": {
+    "capabilities": [
+     {
+      "id": "cap-model-offline-eval",
+      "name": "模型离线评测与回归",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-experiment-causal",
+      "name": "实验设计与因果归因",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模型评测",
+     "离线",
+     "回归",
+     "基线",
+     "offline evaluation",
+     "baseline",
+     "regression",
+     "实验",
+     "AB",
+     "因果",
+     "归因",
+     "experiment",
+     "causal",
+     "attribution"
+    ]
+   },
+   "数据探索与可视化": {
+    "capabilities": [
+     {
+      "id": "cap-data-explore-viz",
+      "name": "数据探索与可视化",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "探索",
+     "可视化",
+     "EDA",
+     "看板",
+     "visualization",
+     "exploratory",
+     "dashboard"
+    ]
+   },
+   "数据伦理与合规使用": {
+    "capabilities": [
+     {
+      "id": "cap-data-ethics",
+      "name": "数据伦理与合规使用",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据伦理",
+     "合规",
+     "隐私",
+     "脱敏",
+     "data ethics",
+     "privacy",
+     "GDPR"
+    ]
+   }
+  }
+ },
+ "test-development-engineer": {
+  "roleId": "test-development-engineer",
+  "directions": {
+   "对照与盲测评估设计": {
+    "capabilities": [
+     {
+      "id": "cap-model-offline-eval",
+      "name": "模型离线评测与回归",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模型评测",
+     "离线",
+     "回归",
+     "基线",
+     "offline evaluation",
+     "baseline",
+     "regression"
+    ]
+   },
+   "自动化测试套件与CI/CD维护": {
+    "capabilities": [
+     {
+      "id": "cap-test-automation",
+      "name": "自动化测试套件与CI维护",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "自动化测试",
+     "CI",
+     "测试套件",
+     "回归",
+     "automation",
+     "CI/CD",
+     "test suite"
+    ]
+   },
+   "缺陷复现与错误分类": {
+    "capabilities": [
+     {
+      "id": "cap-defect-triage",
+      "name": "缺陷复现与错误分类",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "缺陷",
+     "复现",
+     "分类",
+     "bug",
+     "defect",
+     "triage",
+     "reproduce"
+    ]
+   }
+  }
+ },
+ "risk-algorithm-engineer": {
+  "roleId": "risk-algorithm-engineer",
+  "directions": {
+   "模型审计与验证": {
+    "capabilities": [
+     {
+      "id": "cap-model-offline-eval",
+      "name": "模型离线评测与回归",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模型评测",
+     "离线",
+     "回归",
+     "基线",
+     "offline evaluation",
+     "baseline",
+     "regression"
+    ]
+   },
+   "特征与样本": {
+    "capabilities": [
+     {
+      "id": "cap-feature-sample",
+      "name": "特征工程与样本构建",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "特征工程",
+     "样本",
+     "标签",
+     "feature engineering",
+     "sample",
+     "label"
+    ]
+   }
+  }
+ },
+ "recommendation-algorithm-engineer": {
+  "roleId": "recommendation-algorithm-engineer",
+  "directions": {
+   "离线指标与评测集": {
+    "capabilities": [
+     {
+      "id": "cap-feature-sample",
+      "name": "特征工程与样本构建",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "特征工程",
+     "样本",
+     "标签",
+     "feature engineering",
+     "sample",
+     "label"
+    ]
+   },
+   "候选召回与排序": {
+    "capabilities": [
+     {
+      "id": "cap-recall-rank",
+      "name": "召回排序策略与线上验证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "召回",
+     "排序",
+     "推荐",
+     "搜索",
+     "AB",
+     "recall",
+     "ranking",
+     "recommendation"
+    ]
+   }
+  }
+ },
+ "data-analyst": {
+  "roleId": "data-analyst",
+  "directions": {
+   "欺诈检测建模与特征工程": {
+    "capabilities": [
+     {
+      "id": "cap-feature-sample",
+      "name": "特征工程与样本构建",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "特征工程",
+     "样本",
+     "标签",
+     "feature engineering",
+     "sample",
+     "label"
+    ]
+   },
+   "指标定义与语义层建模": {
+    "capabilities": [
+     {
+      "id": "cap-metric-semantic",
+      "name": "指标定义与语义层建模",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-funnel-cohort",
+      "name": "漏斗分群与业务复盘",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-data-explore-viz",
+      "name": "数据探索与可视化",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "指标",
+     "口径",
+     "语义层",
+     "metric",
+     "semantic",
+     "dimension",
+     "漏斗",
+     "分群",
+     "留存",
+     "复盘",
+     "funnel",
+     "cohort",
+     "retention",
+     "探索",
+     "可视化",
+     "EDA",
+     "看板",
+     "visualization",
+     "exploratory",
+     "dashboard"
+    ]
+   },
+   "数据质量与参考数据治理": {
+    "capabilities": [
+     {
+      "id": "cap-data-quality",
+      "name": "数据质量校验与治理",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-data-clean",
+      "name": "数据清洗与预处理",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据质量",
+     "校验",
+     "治理",
+     "data quality",
+     "validation",
+     "completeness",
+     "数据清洗",
+     "预处理",
+     "缺失值",
+     "去重",
+     "data cleaning",
+     "preprocessing"
+    ]
+   },
+   "实验设计与因果归因": {
+    "capabilities": [
+     {
+      "id": "cap-experiment-causal",
+      "name": "实验设计与因果归因",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "实验",
+     "AB",
+     "因果",
+     "归因",
+     "experiment",
+     "causal",
+     "attribution"
+    ]
+   }
+  }
+ },
+ "anti-fraud-algorithm-engineer": {
+  "roleId": "anti-fraud-algorithm-engineer",
+  "directions": {
+   "欺诈检测建模": {
+    "capabilities": [
+     {
+      "id": "cap-feature-sample",
+      "name": "特征工程与样本构建",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-fraud-detect",
+      "name": "欺诈检测建模与损失分析",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "特征工程",
+     "样本",
+     "标签",
+     "feature engineering",
+     "sample",
+     "label",
+     "欺诈",
+     "反欺诈",
+     "异常",
+     "损失",
+     "fraud",
+     "anomaly",
+     "loss"
+    ]
+   },
+   "审计式验证": {
+    "capabilities": [
+     {
+      "id": "cap-model-validation",
+      "name": "风控模型验证与审计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模型验证",
+     "审计",
+     "风控",
+     "model validation",
+     "audit",
+     "model risk"
+    ]
+   }
+  }
+ },
+ "quantitative-researcher": {
+  "roleId": "quantitative-researcher",
+  "directions": {
+   "信号假设与特征工程": {
+    "capabilities": [
+     {
+      "id": "cap-feature-sample",
+      "name": "特征工程与样本构建",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "特征工程",
+     "样本",
+     "标签",
+     "feature engineering",
+     "sample",
+     "label"
+    ]
+   },
+   "回测与样本外验证": {
+    "capabilities": [
+     {
+      "id": "cap-quant-backtest",
+      "name": "量化回测与样本外验证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "量化",
+     "回测",
+     "样本外",
+     "backtest",
+     "quant",
+     "out-of-sample"
+    ]
+   }
+  }
+ },
+ "data-product-manager": {
+  "roleId": "data-product-manager",
+  "directions": {
+   "指标体系与口径治理": {
+    "capabilities": [
+     {
+      "id": "cap-metric-semantic",
+      "name": "指标定义与语义层建模",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "指标",
+     "口径",
+     "语义层",
+     "metric",
+     "semantic",
+     "dimension"
+    ]
+   },
+   "数据产品需求与验收": {
+    "capabilities": [
+     {
+      "id": "cap-data-product-req",
+      "name": "数据产品需求与验收",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据产品",
+     "需求",
+     "验收",
+     "data product",
+     "requirements",
+     "acceptance"
+    ]
+   }
+  }
+ },
+ "business-data-analyst": {
+  "roleId": "business-data-analyst",
+  "directions": {
+   "指标口径与漏斗分群": {
+    "capabilities": [
+     {
+      "id": "cap-metric-semantic",
+      "name": "指标定义与语义层建模",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-funnel-cohort",
+      "name": "漏斗分群与业务复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "指标",
+     "口径",
+     "语义层",
+     "metric",
+     "semantic",
+     "dimension",
+     "漏斗",
+     "分群",
+     "留存",
+     "复盘",
+     "funnel",
+     "cohort",
+     "retention"
+    ]
+   },
+   "业务复盘与归因": {
+    "capabilities": [
+     {
+      "id": "cap-experiment-causal",
+      "name": "实验设计与因果归因",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-data-explore-viz",
+      "name": "数据探索与可视化",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "实验",
+     "AB",
+     "因果",
+     "归因",
+     "experiment",
+     "causal",
+     "attribution",
+     "探索",
+     "可视化",
+     "EDA",
+     "看板",
+     "visualization",
+     "exploratory",
+     "dashboard"
+    ]
+   }
+  }
+ },
+ "bi-engineer": {
+  "roleId": "bi-engineer",
+  "directions": {
+   "语义模型与可复用 BI 报表": {
+    "capabilities": [
+     {
+      "id": "cap-metric-semantic",
+      "name": "指标定义与语义层建模",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-dim-modeling",
+      "name": "事实维度建模",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "指标",
+     "口径",
+     "语义层",
+     "metric",
+     "semantic",
+     "dimension",
+     "维度建模",
+     "事实表",
+     "维度表",
+     "星型",
+     "dimensional",
+     "fact",
+     "star schema"
+    ]
+   },
+   "报表刷新与数据质量校验": {
+    "capabilities": [
+     {
+      "id": "cap-data-quality",
+      "name": "数据质量校验与治理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据质量",
+     "校验",
+     "治理",
+     "data quality",
+     "validation",
+     "completeness"
+    ]
+   },
+   "SQL 数据管道与源到目标映射": {
+    "capabilities": [
+     {
+      "id": "cap-sql-pipeline",
+      "name": "SQL数据管道与源到目标映射",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "SQL",
+     "数据管道",
+     "ETL",
+     "映射",
+     "pipeline",
+     "source-to-target"
+    ]
+   }
+  }
+ },
+ "data-governance-engineer": {
+  "roleId": "data-governance-engineer",
+  "directions": {
+   "数据质量规则与血缘/访问控制": {
+    "capabilities": [
+     {
+      "id": "cap-data-quality",
+      "name": "数据质量校验与治理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据质量",
+     "校验",
+     "治理",
+     "data quality",
+     "validation",
+     "completeness"
+    ]
+   },
+   "数据资产编目与所有权 RACI": {
+    "capabilities": [
+     {
+      "id": "cap-data-catalog",
+      "name": "数据资产编目与元数据治理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据资产",
+     "编目",
+     "元数据",
+     "数据字典",
+     "catalog",
+     "metadata",
+     "RACI"
+    ]
+   },
+   "数据字典与元数据/合规归档": {
+    "capabilities": [
+     {
+      "id": "cap-data-ethics",
+      "name": "数据伦理与合规使用",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据伦理",
+     "合规",
+     "隐私",
+     "脱敏",
+     "data ethics",
+     "privacy",
+     "GDPR"
+    ]
+   }
+  }
+ },
+ "financial-data-analyst": {
+  "roleId": "financial-data-analyst",
+  "directions": {
+   "市场与账户数据质量核对": {
+    "capabilities": [
+     {
+      "id": "cap-data-quality",
+      "name": "数据质量校验与治理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据质量",
+     "校验",
+     "治理",
+     "data quality",
+     "validation",
+     "completeness"
+    ]
+   },
+   "金融指标口径与解释": {
+    "capabilities": [
+     {
+      "id": "cap-fin-data-recon",
+      "name": "金融数据核对与区间归因",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "金融数据",
+     "核对",
+     "区间",
+     "归因",
+     "financial data",
+     "reconciliation",
+     "attribution"
+    ]
+   }
+  }
+ },
+ "warehouse-operations": {
+  "roleId": "warehouse-operations",
+  "directions": {
+   "库存准确与盘点校验": {
+    "capabilities": [
+     {
+      "id": "cap-data-quality",
+      "name": "数据质量校验与治理",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-inventory-accuracy",
+      "name": "库存准确与盘点校验",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据质量",
+     "校验",
+     "治理",
+     "data quality",
+     "validation",
+     "completeness",
+     "库存",
+     "盘点",
+     "准确",
+     "inventory",
+     "cycle count",
+     "accuracy"
+    ]
+   },
+   "入库/拣选/发货作业管理": {
+    "capabilities": [
+     {
+      "id": "cap-warehouse-op",
+      "name": "入库拣选发货作业管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "入库",
+     "拣选",
+     "发货",
+     "仓储",
+     "warehouse",
+     "picking",
+     "shipping"
+    ]
+   },
+   "仓内安全与设备操作规范": {
+    "capabilities": [
+     {
+      "id": "cap-warehouse-safety",
+      "name": "仓内安全与设备操作",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "仓内安全",
+     "设备",
+     "叉车",
+     "warehouse safety",
+     "equipment",
+     "forklift"
+    ]
+   }
+  }
+ },
+ "lab-science": {
+  "roleId": "lab-science",
+  "directions": {
+   "实验室质量控制": {
+    "capabilities": [
+     {
+      "id": "cap-data-quality",
+      "name": "数据质量校验与治理",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-lab-qc",
+      "name": "实验室质量控制",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据质量",
+     "校验",
+     "治理",
+     "data quality",
+     "validation",
+     "completeness",
+     "质量控制",
+     "实验室",
+     "质控",
+     "QC",
+     "quality control",
+     "calibration"
+    ]
+   },
+   "样品制备与检测": {
+    "capabilities": [
+     {
+      "id": "cap-lab-test",
+      "name": "样品制备检测与数据",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "检验",
+     "样品",
+     "检测",
+     "实验",
+     "laboratory",
+     "sample",
+     "assay"
+    ]
+   }
+  }
+ },
+ "data-annotation-specialist": {
+  "roleId": "data-annotation-specialist",
+  "directions": {
+   "标注质控": {
+    "capabilities": [
+     {
+      "id": "cap-data-quality",
+      "name": "数据质量校验与治理",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据质量",
+     "校验",
+     "治理",
+     "data quality",
+     "validation",
+     "completeness"
+    ]
+   },
+   "数据标注": {
+    "capabilities": [
+     {
+      "id": "cap-data-annotation",
+      "name": "数据标注与质控",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "标注",
+     "数据",
+     "质控",
+     "annotation",
+     "labeling",
+     "quality"
+    ]
+   },
+   "标注一致性评测": {
+    "capabilities": [
+     {
+      "id": "cap-annotation-quality",
+      "name": "标注一致性评测与迭代",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "标注一致性",
+     "评测",
+     "迭代",
+     "annotation consistency",
+     "evaluation",
+     "iteration"
+    ]
+   }
+  }
+ },
+ "big-data-developer": {
+  "roleId": "big-data-developer",
+  "directions": {
+   "数据产品与管道构建": {
+    "capabilities": [
+     {
+      "id": "cap-sql-pipeline",
+      "name": "SQL数据管道与源到目标映射",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-etl-incremental",
+      "name": "ETL增量加载与分区校验",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "SQL",
+     "数据管道",
+     "ETL",
+     "映射",
+     "pipeline",
+     "source-to-target",
+     "增量",
+     "分区",
+     "加载",
+     "incremental",
+     "partition",
+     "CDC"
+    ]
+   },
+   "数据服务质量与治理": {
+    "capabilities": [
+     {
+      "id": "cap-data-product-req",
+      "name": "数据产品需求与验收",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据产品",
+     "需求",
+     "验收",
+     "data product",
+     "requirements",
+     "acceptance"
+    ]
+   },
+   "数据系统集成": {
+    "capabilities": [
+     {
+      "id": "cap-warehouse-arch",
+      "name": "数据仓库架构与刷新校验",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-data-integration",
+      "name": "数据系统集成与接口",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数仓架构",
+     "分层",
+     "刷新",
+     "架构",
+     "warehouse architecture",
+     "layering",
+     "系统集成",
+     "接口",
+     "API",
+     "数据交换",
+     "integration",
+     "interface"
+    ]
+   }
+  }
+ },
+ "data-warehouse-engineer": {
+  "roleId": "data-warehouse-engineer",
+  "directions": {
+   "ETL 增量加载与分区": {
+    "capabilities": [
+     {
+      "id": "cap-sql-pipeline",
+      "name": "SQL数据管道与源到目标映射",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-etl-incremental",
+      "name": "ETL增量加载与分区校验",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "SQL",
+     "数据管道",
+     "ETL",
+     "映射",
+     "pipeline",
+     "source-to-target",
+     "增量",
+     "分区",
+     "加载",
+     "incremental",
+     "partition",
+     "CDC"
+    ]
+   },
+   "事实维度建模": {
+    "capabilities": [
+     {
+      "id": "cap-dim-modeling",
+      "name": "事实维度建模",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "维度建模",
+     "事实表",
+     "维度表",
+     "星型",
+     "dimensional",
+     "fact",
+     "star schema"
+    ]
+   },
+   "仓库架构与刷新校验": {
+    "capabilities": [
+     {
+      "id": "cap-warehouse-arch",
+      "name": "数据仓库架构与刷新校验",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数仓架构",
+     "分层",
+     "刷新",
+     "架构",
+     "warehouse architecture",
+     "layering"
+    ]
+   }
+  }
+ },
+ "data-architect": {
+  "roleId": "data-architect",
+  "directions": {
+   "数据架构建模": {
+    "capabilities": [
+     {
+      "id": "cap-dim-modeling",
+      "name": "事实维度建模",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-data-catalog",
+      "name": "数据资产编目与元数据治理",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-db-admin",
+      "name": "数据库管理与性能优化",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-warehouse-arch",
+      "name": "数据仓库架构与刷新校验",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-data-integration",
+      "name": "数据系统集成与接口",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "维度建模",
+     "事实表",
+     "维度表",
+     "星型",
+     "dimensional",
+     "fact",
+     "star schema",
+     "数据资产",
+     "编目",
+     "元数据",
+     "数据字典",
+     "catalog",
+     "metadata",
+     "RACI",
+     "数据库",
+     "DBA",
+     "索引",
+     "性能",
+     "database",
+     "index",
+     "performance",
+     "数仓架构",
+     "分层",
+     "刷新",
+     "架构",
+     "warehouse architecture",
+     "layering",
+     "系统集成",
+     "接口",
+     "API",
+     "数据交换",
+     "integration",
+     "interface"
+    ]
+   }
+  }
+ },
+ "user-operations": {
+  "roleId": "user-operations",
+  "directions": {
+   "用户分群与激活": {
+    "capabilities": [
+     {
+      "id": "cap-funnel-cohort",
+      "name": "漏斗分群与业务复盘",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-user-segment",
+      "name": "用户分群与激活",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "漏斗",
+     "分群",
+     "留存",
+     "复盘",
+     "funnel",
+     "cohort",
+     "retention",
+     "用户分群",
+     "激活",
+     "生命周期",
+     "user segmentation",
+     "activation",
+     "lifecycle"
+    ]
+   },
+   "留存与触达验证": {
+    "capabilities": [
+     {
+      "id": "cap-user-retention",
+      "name": "留存与触达验证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "留存",
+     "触达",
+     "召回",
+     "retention",
+     "engagement",
+     "recall"
+    ]
+   }
+  }
+ },
+ "ecommerce-specialist": {
+  "roleId": "ecommerce-specialist",
+  "directions": {
+   "销售分析与预测": {
+    "capabilities": [
+     {
+      "id": "cap-funnel-cohort",
+      "name": "漏斗分群与业务复盘",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "漏斗",
+     "分群",
+     "留存",
+     "复盘",
+     "funnel",
+     "cohort",
+     "retention"
+    ]
+   },
+   "库存与议价": {
+    "capabilities": [
+     {
+      "id": "cap-ecom-product",
+      "name": "货品规划与库存促销",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "货品",
+     "选品",
+     "库存",
+     "促销",
+     "merchandising",
+     "inventory",
+     "promotion"
+    ]
+   },
+   "促销与转化": {
+    "capabilities": [
+     {
+      "id": "cap-ecom-conversion",
+      "name": "渠道转化与跨境履约",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "转化",
+     "履约",
+     "跨境",
+     "GMV",
+     "conversion",
+     "fulfillment",
+     "cross-border"
+    ]
+   }
+  }
+ },
+ "dba": {
+  "roleId": "dba",
+  "directions": {
+   "数据库管理与性能": {
+    "capabilities": [
+     {
+      "id": "cap-db-admin",
+      "name": "数据库管理与性能优化",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据库",
+     "DBA",
+     "索引",
+     "性能",
+     "database",
+     "index",
+     "performance"
+    ]
+   }
+  }
+ },
+ "gis-engineer": {
+  "roleId": "gis-engineer",
+  "directions": {
+   "空间数据质控与服务发布": {
+    "capabilities": [
+     {
+      "id": "cap-gis-spatial",
+      "name": "GIS空间数据质控与服务发布",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "GIS",
+     "空间数据",
+     "坐标",
+     "地图",
+     "spatial",
+     "geospatial",
+     "coordinate"
+    ]
+   }
+  }
+ },
+ "clinical-data-analyst": {
+  "roleId": "clinical-data-analyst",
+  "directions": {
+   "临床数据方案核对与质控稽查": {
+    "capabilities": [
+     {
+      "id": "cap-clinical-data-qc",
+      "name": "临床数据方案核对与质控稽查",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "临床数据",
+     "方案核对",
+     "质控",
+     "稽查",
+     "clinical data",
+     "query",
+     "audit"
+    ]
+   }
+  }
+ },
+ "clinical-operations": {
+  "roleId": "clinical-operations",
+  "directions": {
+   "进度/质量/合规管理": {
+    "capabilities": [
+     {
+      "id": "cap-clinical-data-qc",
+      "name": "临床数据方案核对与质控稽查",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "临床数据",
+     "方案核对",
+     "质控",
+     "稽查",
+     "clinical data",
+     "query",
+     "audit"
+    ]
+   },
+   "试验方案执行与监查": {
+    "capabilities": [
+     {
+      "id": "cap-clinical-monitor",
+      "name": "临床试验监查与协调",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "临床监查",
+     "试验",
+     "CRA",
+     "clinical monitoring",
+     "trial",
+     "GCP"
+    ]
+   }
+  }
+ },
+ "software-developer": {
+  "roleId": "software-developer",
+  "directions": {
+   "编码实现与模块设计": {
+    "capabilities": [
+     {
+      "id": "cap-code-module",
+      "name": "编码实现与模块设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "编码",
+     "模块",
+     "开发",
+     "代码",
+     "coding",
+     "module",
+     "implementation"
+    ]
+   },
+   "测试调试与质量": {
+    "capabilities": [
+     {
+      "id": "cap-code-test-debug",
+      "name": "测试调试与缺陷修复",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "调试",
+     "测试",
+     "缺陷",
+     "修复",
+     "debugging",
+     "testing",
+     "bug fix"
+    ]
+   }
+  }
+ },
+ "mobile-developer": {
+  "roleId": "mobile-developer",
+  "directions": {
+   "满足用户需求的软件改进": {
+    "capabilities": [
+     {
+      "id": "cap-code-module",
+      "name": "编码实现与模块设计",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "编码",
+     "模块",
+     "开发",
+     "代码",
+     "coding",
+     "module",
+     "implementation"
+    ]
+   },
+   "测试驱动安全代码": {
+    "capabilities": [
+     {
+      "id": "cap-code-test-debug",
+      "name": "测试调试与缺陷修复",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "调试",
+     "测试",
+     "缺陷",
+     "修复",
+     "debugging",
+     "testing",
+     "bug fix"
+    ]
+   },
+   "可复用代码与组件": {
+    "capabilities": [
+     {
+      "id": "cap-frontend-reuse",
+      "name": "可复用组件与组件库",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "组件",
+     "复用",
+     "组件库",
+     "component",
+     "reusable",
+     "design system"
+    ]
+   }
+  }
+ },
+ "game-developer": {
+  "roleId": "game-developer",
+  "directions": {
+   "编码实现": {
+    "capabilities": [
+     {
+      "id": "cap-code-module",
+      "name": "编码实现与模块设计",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "编码",
+     "模块",
+     "开发",
+     "代码",
+     "coding",
+     "module",
+     "implementation"
+    ]
+   },
+   "服务端联调与性能 profiling": {
+    "capabilities": [
+     {
+      "id": "cap-game-server",
+      "name": "游戏服务端联调与性能",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "游戏",
+     "服务端",
+     "性能",
+     "profiling",
+     "game server",
+     "performance"
+    ]
+   }
+  }
+ },
+ "frontend-developer": {
+  "roleId": "frontend-developer",
+  "directions": {
+   "可访问前端代码": {
+    "capabilities": [
+     {
+      "id": "cap-frontend-a11y",
+      "name": "可访问前端实现",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "前端",
+     "可访问",
+     "无障碍",
+     "a11y",
+     "frontend",
+     "accessibility",
+     "WCAG"
+    ]
+   },
+   "可复用开放代码": {
+    "capabilities": [
+     {
+      "id": "cap-frontend-reuse",
+      "name": "可复用组件与组件库",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "组件",
+     "复用",
+     "组件库",
+     "component",
+     "reusable",
+     "design system"
+    ]
+   }
+  }
+ },
+ "test-manager": {
+  "roleId": "test-manager",
+  "directions": {
+   "测试管理": {
+    "capabilities": [
+     {
+      "id": "cap-test-automation",
+      "name": "自动化测试套件与CI维护",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-defect-triage",
+      "name": "缺陷复现与错误分类",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "自动化测试",
+     "CI",
+     "测试套件",
+     "回归",
+     "automation",
+     "CI/CD",
+     "test suite",
+     "缺陷",
+     "复现",
+     "分类",
+     "bug",
+     "defect",
+     "triage",
+     "reproduce"
+    ]
+   }
+  }
+ },
+ "devops-engineer": {
+  "roleId": "devops-engineer",
+  "directions": {
+   "部署流水线与灰度发布": {
+    "capabilities": [
+     {
+      "id": "cap-cicd-release",
+      "name": "部署流水线与灰度发布",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "部署",
+     "流水线",
+     "灰度",
+     "发布",
+     "deployment",
+     "pipeline",
+     "canary"
+    ]
+   },
+   "故障响应与无责复盘": {
+    "capabilities": [
+     {
+      "id": "cap-incident-review",
+      "name": "故障响应与无责复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "故障",
+     "响应",
+     "复盘",
+     "on-call",
+     "incident",
+     "postmortem",
+     "blameless"
+    ]
+   },
+   "服务可观测性与指标": {
+    "capabilities": [
+     {
+      "id": "cap-observability",
+      "name": "服务可观测性与指标",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "可观测",
+     "监控",
+     "指标",
+     "日志",
+     "observability",
+     "monitoring",
+     "metrics",
+     "tracing"
+    ]
+   }
+  }
+ },
+ "cloud-engineer": {
+  "roleId": "cloud-engineer",
+  "directions": {
+   "部署与发布": {
+    "capabilities": [
+     {
+      "id": "cap-cicd-release",
+      "name": "部署流水线与灰度发布",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "部署",
+     "流水线",
+     "灰度",
+     "发布",
+     "deployment",
+     "pipeline",
+     "canary"
+    ]
+   },
+   "可观测性": {
+    "capabilities": [
+     {
+      "id": "cap-observability",
+      "name": "服务可观测性与指标",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "可观测",
+     "监控",
+     "指标",
+     "日志",
+     "observability",
+     "monitoring",
+     "metrics",
+     "tracing"
+    ]
+   },
+   "基础设施维护": {
+    "capabilities": [
+     {
+      "id": "cap-infra-maintain",
+      "name": "基础设施维护与变更",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "基础设施",
+     "维护",
+     "变更",
+     "服务器",
+     "infrastructure",
+     "maintenance",
+     "change"
+    ]
+   },
+   "云网络架构": {
+    "capabilities": [
+     {
+      "id": "cap-network-design",
+      "name": "网络设计与云网络架构",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "网络",
+     "架构",
+     "路由",
+     "云网络",
+     "network",
+     "routing",
+     "VPC",
+     "topology"
+    ]
+   },
+   "算力调度与资源开销优化": {
+    "capabilities": [
+     {
+      "id": "cap-cloud-cost",
+      "name": "算力调度与资源开销优化",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "算力",
+     "调度",
+     "资源",
+     "成本",
+     "cloud",
+     "cost",
+     "resource",
+     "scheduling"
+    ]
+   }
+  }
+ },
+ "systems-administrator": {
+  "roleId": "systems-administrator",
+  "directions": {
+   "生产服务支持管理": {
+    "capabilities": [
+     {
+      "id": "cap-incident-review",
+      "name": "故障响应与无责复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "故障",
+     "响应",
+     "复盘",
+     "on-call",
+     "incident",
+     "postmortem",
+     "blameless"
+    ]
+   },
+   "核心基础设施维护": {
+    "capabilities": [
+     {
+      "id": "cap-infra-maintain",
+      "name": "基础设施维护与变更",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "基础设施",
+     "维护",
+     "变更",
+     "服务器",
+     "infrastructure",
+     "maintenance",
+     "change"
+    ]
+   }
+  }
+ },
+ "network-engineer": {
+  "roleId": "network-engineer",
+  "directions": {
+   "网络设计与规格": {
+    "capabilities": [
+     {
+      "id": "cap-network-design",
+      "name": "网络设计与云网络架构",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "网络",
+     "架构",
+     "路由",
+     "云网络",
+     "network",
+     "routing",
+     "VPC",
+     "topology"
+    ]
+   },
+   "网络可靠性与安全": {
+    "capabilities": [
+     {
+      "id": "cap-network-security",
+      "name": "网络可靠性与安全",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "网络安全",
+     "防火墙",
+     "可靠性",
+     "firewall",
+     "network security",
+     "reliability"
+    ]
+   }
+  }
+ },
+ "embedded-systems-engineer": {
+  "roleId": "embedded-systems-engineer",
+  "directions": {
+   "嵌入式固件开发": {
+    "capabilities": [
+     {
+      "id": "cap-embedded-firmware",
+      "name": "嵌入式固件开发与调试",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "嵌入式",
+     "固件",
+     "单片机",
+     "firmware",
+     "embedded",
+     "MCU",
+     "RTOS"
+    ]
+   }
+  }
+ },
+ "technical-support-engineer": {
+  "roleId": "technical-support-engineer",
+  "directions": {
+   "售后现场技术支持": {
+    "capabilities": [
+     {
+      "id": "cap-tech-support",
+      "name": "售后与现场技术支持",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "技术支持",
+     "售后",
+     "工单",
+     "现场",
+     "technical support",
+     "service desk",
+     "ticket"
+    ]
+   }
+  }
+ },
+ "solutions-architect": {
+  "roleId": "solutions-architect",
+  "directions": {
+   "解决方案售前架构": {
+    "capabilities": [
+     {
+      "id": "cap-solution-arch",
+      "name": "解决方案与售前架构",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "解决方案",
+     "售前",
+     "架构",
+     "solution",
+     "presales",
+     "architecture"
+    ]
+   }
+  }
+ },
+ "erp-consultant": {
+  "roleId": "erp-consultant",
+  "directions": {
+   "解决方案架构": {
+    "capabilities": [
+     {
+      "id": "cap-solution-arch",
+      "name": "解决方案与售前架构",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "解决方案",
+     "售前",
+     "架构",
+     "solution",
+     "presales",
+     "architecture"
+    ]
+   },
+   "ERP实施应用": {
+    "capabilities": [
+     {
+      "id": "cap-erp-impl",
+      "name": "ERP实施与应用配置",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "ERP",
+     "实施",
+     "配置",
+     "业务流程",
+     "implementation",
+     "configuration"
+    ]
+   }
+  }
+ },
+ "it-management": {
+  "roleId": "it-management",
+  "directions": {
+   "IT服务管理": {
+    "capabilities": [
+     {
+      "id": "cap-it-service",
+      "name": "IT服务与团队管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "IT管理",
+     "服务管理",
+     "ITIL",
+     "IT service",
+     "management",
+     "SLA"
+    ]
+   }
+  }
+ },
+ "systems-analyst": {
+  "roleId": "systems-analyst",
+  "directions": {
+   "需求 elicitation 与规格编写": {
+    "capabilities": [
+     {
+      "id": "cap-req-elicitation",
+      "name": "需求获取规格与验收判准",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "需求",
+     "规格",
+     "验收",
+     "建模",
+     "requirements",
+     "elicitation",
+     "specification"
+    ]
+   }
+  }
+ },
+ "requirements-engineer": {
+  "roleId": "requirements-engineer",
+  "directions": {
+   "需求 elicitation 与建模": {
+    "capabilities": [
+     {
+      "id": "cap-req-elicitation",
+      "name": "需求获取规格与验收判准",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "需求",
+     "规格",
+     "验收",
+     "建模",
+     "requirements",
+     "elicitation",
+     "specification"
+    ]
+   }
+  }
+ },
+ "technical-writer": {
+  "roleId": "technical-writer",
+  "directions": {
+   "技术文档写作": {
+    "capabilities": [
+     {
+      "id": "cap-tech-doc",
+      "name": "技术文档写作",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "技术文档",
+     "写作",
+     "API文档",
+     "technical writing",
+     "documentation",
+     "API docs"
+    ]
+   }
+  }
+ },
+ "embedded-hardware-engineer": {
+  "roleId": "embedded-hardware-engineer",
+  "directions": {
+   "原理图/PCB 设计": {
+    "capabilities": [
+     {
+      "id": "cap-pcb-design",
+      "name": "原理图与PCB设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "原理图",
+     "PCB",
+     "电路",
+     "布线",
+     "schematic",
+     "layout"
+    ]
+   },
+   "板级调试与信号完整性": {
+    "capabilities": [
+     {
+      "id": "cap-board-debug",
+      "name": "板级调试与信号完整性",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "板级调试",
+     "信号完整性",
+     "示波器",
+     "debug",
+     "signal integrity",
+     "oscilloscope"
+    ]
+   },
+   "硬件验收与量产导入": {
+    "capabilities": [
+     {
+      "id": "cap-hardware-accept",
+      "name": "硬件验收与量产导入",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "硬件验收",
+     "量产",
+     "导入",
+     "DVT",
+     "hardware validation",
+     "mass production"
+    ]
+   }
+  }
+ },
+ "hardware-engineer": {
+  "roleId": "hardware-engineer",
+  "directions": {
+   "电路设计": {
+    "capabilities": [
+     {
+      "id": "cap-pcb-design",
+      "name": "原理图与PCB设计",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "原理图",
+     "PCB",
+     "电路",
+     "布线",
+     "schematic",
+     "layout"
+    ]
+   },
+   "电气测试": {
+    "capabilities": [
+     {
+      "id": "cap-board-debug",
+      "name": "板级调试与信号完整性",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "板级调试",
+     "信号完整性",
+     "示波器",
+     "debug",
+     "signal integrity",
+     "oscilloscope"
+    ]
+   },
+   "计量校准与证书": {
+    "capabilities": [
+     {
+      "id": "cap-metrology-cal",
+      "name": "计量校准与量值溯源",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "计量",
+     "校准",
+     "量值溯源",
+     "不确定度",
+     "calibration",
+     "metrology",
+     "traceability"
+    ]
+   }
+  }
+ },
+ "semiconductor-engineer": {
+  "roleId": "semiconductor-engineer",
+  "directions": {
+   "半导体器件计量表征": {
+    "capabilities": [
+     {
+      "id": "cap-metrology-cal",
+      "name": "计量校准与量值溯源",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-semi-char",
+      "name": "半导体器件表征与计量",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "计量",
+     "校准",
+     "量值溯源",
+     "不确定度",
+     "calibration",
+     "metrology",
+     "traceability",
+     "半导体",
+     "器件",
+     "表征",
+     "晶圆",
+     "semiconductor",
+     "characterization",
+     "wafer"
+    ]
+   },
+   "电子时序同步测量": {
+    "capabilities": [
+     {
+      "id": "cap-timing-closure",
+      "name": "时序收敛与板级验证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "时序",
+     "收敛",
+     "FPGA验证",
+     "timing",
+     "closure",
+     "timing analysis"
+    ]
+   }
+  }
+ },
+ "mcu-engineer": {
+  "roleId": "mcu-engineer",
+  "directions": {
+   "单片机选型与固件开发": {
+    "capabilities": [
+     {
+      "id": "cap-mcu-firmware",
+      "name": "单片机选型与固件开发",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "单片机",
+     "MCU",
+     "固件",
+     "选型",
+     "microcontroller",
+     "firmware"
+    ]
+   },
+   "外设驱动与调试": {
+    "capabilities": [
+     {
+      "id": "cap-driver-dev",
+      "name": "设备驱动开发与内核适配",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "驱动",
+     "内核",
+     "接口",
+     "driver",
+     "kernel",
+     "device driver"
+    ]
+   }
+  }
+ },
+ "arm-engineer": {
+  "roleId": "arm-engineer",
+  "directions": {
+   "ARM 平台固件": {
+    "capabilities": [
+     {
+      "id": "cap-mcu-firmware",
+      "name": "单片机选型与固件开发",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "单片机",
+     "MCU",
+     "固件",
+     "选型",
+     "microcontroller",
+     "firmware"
+    ]
+   },
+   "ARM 平台固件/bring-up": {
+    "capabilities": [
+     {
+      "id": "cap-arm-bringup",
+      "name": "ARM平台bring-up与功耗优化",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "ARM",
+     "bring-up",
+     "电源管理",
+     "中断",
+     "power management"
+    ]
+   }
+  }
+ },
+ "driver-development-engineer": {
+  "roleId": "driver-development-engineer",
+  "directions": {
+   "设备驱动开发与调试": {
+    "capabilities": [
+     {
+      "id": "cap-driver-dev",
+      "name": "设备驱动开发与内核适配",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "驱动",
+     "内核",
+     "接口",
+     "driver",
+     "kernel",
+     "device driver"
+    ]
+   }
+  }
+ },
+ "dsp-engineer": {
+  "roleId": "dsp-engineer",
+  "directions": {
+   "DSP 算法实现与定点化": {
+    "capabilities": [
+     {
+      "id": "cap-dsp-impl",
+      "name": "DSP算法实现与定点化",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "DSP",
+     "算法",
+     "定点化",
+     "信号处理",
+     "fixed-point",
+     "signal processing"
+    ]
+   }
+  }
+ },
+ "fpga-engineer": {
+  "roleId": "fpga-engineer",
+  "directions": {
+   "RTL 设计与仿真": {
+    "capabilities": [
+     {
+      "id": "cap-rtl-design",
+      "name": "RTL设计与仿真",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "RTL",
+     "Verilog",
+     "仿真",
+     "FPGA",
+     "simulation"
+    ]
+   },
+   "时序收敛与板级验证": {
+    "capabilities": [
+     {
+      "id": "cap-timing-closure",
+      "name": "时序收敛与板级验证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "时序",
+     "收敛",
+     "FPGA验证",
+     "timing",
+     "closure",
+     "timing analysis"
+    ]
+   },
+   "FPGA 回归与交付": {
+    "capabilities": [
+     {
+      "id": "cap-hardware-accept",
+      "name": "硬件验收与量产导入",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "硬件验收",
+     "量产",
+     "导入",
+     "DVT",
+     "hardware validation",
+     "mass production"
+    ]
+   }
+  }
+ },
+ "av-engineer": {
+  "roleId": "av-engineer",
+  "directions": {
+   "音视频编解码与管道": {
+    "capabilities": [
+     {
+      "id": "cap-av-codec",
+      "name": "音视频编解码与管道",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "音视频",
+     "编解码",
+     "ffmpeg",
+     "codec",
+     "audio",
+     "video",
+     "pipeline"
+    ]
+   }
+  }
+ },
+ "security-engineer": {
+  "roleId": "security-engineer",
+  "directions": {
+   "安全架构与防护": {
+    "capabilities": [
+     {
+      "id": "cap-security-arch",
+      "name": "安全架构与防护体系",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "安全架构",
+     "防护",
+     "零信任",
+     "security architecture",
+     "zero trust",
+     "defense"
+    ]
+   },
+   "漏洞与渗透测试": {
+    "capabilities": [
+     {
+      "id": "cap-vuln-pentest",
+      "name": "漏洞挖掘与渗透测试",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "漏洞",
+     "渗透",
+     "安全测试",
+     "vulnerability",
+     "penetration",
+     "pentest"
+    ]
+   },
+   "安全事件响应": {
+    "capabilities": [
+     {
+      "id": "cap-incident-response",
+      "name": "安全事件响应与处置",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "安全事件",
+     "响应",
+     "处置",
+     "溯源",
+     "incident response",
+     "SOC",
+     "forensics"
+    ]
+   }
+  }
+ },
+ "security-forensics-analyst": {
+  "roleId": "security-forensics-analyst",
+  "directions": {
+   "电子数据取证": {
+    "capabilities": [
+     {
+      "id": "cap-forensics",
+      "name": "电子数据取证与分析",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "取证",
+     "电子数据",
+     "镜像",
+     "forensics",
+     "digital evidence",
+     "disk image"
+    ]
+   },
+   "证据链与司法鉴定": {
+    "capabilities": [
+     {
+      "id": "cap-evidence-chain",
+      "name": "证据链与司法鉴定",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "证据链",
+     "司法鉴定",
+     "保管",
+     "chain of custody",
+     "forensic report",
+     "admissibility"
+    ]
+   }
+  }
+ },
+ "content-moderation": {
+  "roleId": "content-moderation",
+  "directions": {
+   "风险分级审核": {
+    "capabilities": [
+     {
+      "id": "cap-content-risk",
+      "name": "内容风险分级审核",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "内容审核",
+     "风险分级",
+     "违规",
+     "content moderation",
+     "risk",
+     "policy"
+    ]
+   },
+   "策略迭代": {
+    "capabilities": [
+     {
+      "id": "cap-moderation-policy",
+      "name": "审核策略迭代与复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "审核策略",
+     "迭代",
+     "复盘",
+     "moderation policy",
+     "strategy",
+     "review"
+    ]
+   }
+  }
+ },
+ "credit-analysis": {
+  "roleId": "credit-analysis",
+  "directions": {
+   "信用评估与授信审批": {
+    "capabilities": [
+     {
+      "id": "cap-credit-assess",
+      "name": "信用评估与授信审批",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "信用",
+     "授信",
+     "信贷",
+     "审批",
+     "credit",
+     "underwriting",
+     "loan"
+    ]
+   },
+   "贷后监控与催收保全": {
+    "capabilities": [
+     {
+      "id": "cap-loan-monitor",
+      "name": "贷后监控与催收保全",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "贷后",
+     "催收",
+     "保全",
+     "逾期",
+     "post-loan",
+     "collection",
+     "monitoring"
+    ]
+   }
+  }
+ },
+ "investment-financing": {
+  "roleId": "investment-financing",
+  "directions": {
+   "投资分析与估值": {
+    "capabilities": [
+     {
+      "id": "cap-valuation",
+      "name": "投资分析与估值建模",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "估值",
+     "投资",
+     "DCF",
+     "建模",
+     "valuation",
+     "investment"
+    ]
+   },
+   "融资方案与尽调": {
+    "capabilities": [
+     {
+      "id": "cap-dd",
+      "name": "融资尽调与并购鉴证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "尽调",
+     "并购",
+     "鉴证",
+     "due diligence",
+     "M&A",
+     "audit"
+    ]
+   }
+  }
+ },
+ "investment-manager": {
+  "roleId": "investment-manager",
+  "directions": {
+   "组合与资产数据分析": {
+    "capabilities": [
+     {
+      "id": "cap-valuation",
+      "name": "投资分析与估值建模",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "估值",
+     "投资",
+     "DCF",
+     "建模",
+     "valuation",
+     "investment"
+    ]
+   },
+   "业绩与风险披露核对": {
+    "capabilities": [
+     {
+      "id": "cap-portfolio",
+      "name": "组合管理与风险披露",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "组合",
+     "资产",
+     "风险",
+     "披露",
+     "portfolio",
+     "asset",
+     "risk"
+    ]
+   }
+  }
+ },
+ "ma-analyst": {
+  "roleId": "ma-analyst",
+  "directions": {
+   "公司金融与估值": {
+    "capabilities": [
+     {
+      "id": "cap-valuation",
+      "name": "投资分析与估值建模",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "估值",
+     "投资",
+     "DCF",
+     "建模",
+     "valuation",
+     "investment"
+    ]
+   },
+   "并购鉴证与尽调": {
+    "capabilities": [
+     {
+      "id": "cap-dd",
+      "name": "融资尽调与并购鉴证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "尽调",
+     "并购",
+     "鉴证",
+     "due diligence",
+     "M&A",
+     "audit"
+    ]
+   }
+  }
+ },
+ "financial-advisor": {
+  "roleId": "financial-advisor",
+  "directions": {
+   "投资分析与组合": {
+    "capabilities": [
+     {
+      "id": "cap-portfolio",
+      "name": "组合管理与风险披露",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "组合",
+     "资产",
+     "风险",
+     "披露",
+     "portfolio",
+     "asset",
+     "risk"
+    ]
+   },
+   "客户财务数据沟通": {
+    "capabilities": [
+     {
+      "id": "cap-fin-sales",
+      "name": "金融产品合规销售",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "金融销售",
+     "合规",
+     "适当性",
+     "续期",
+     "financial sales",
+     "suitability",
+     "compliance"
+    ]
+   }
+  }
+ },
+ "risk-management-analyst": {
+  "roleId": "risk-management-analyst",
+  "directions": {
+   "风险指标与阈值监控": {
+    "capabilities": [
+     {
+      "id": "cap-risk-monitor",
+      "name": "风险指标与阈值监控",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "风险",
+     "指标",
+     "阈值",
+     "监控",
+     "risk",
+     "threshold",
+     "limit"
+    ]
+   },
+   "欺诈/违约模型验证": {
+    "capabilities": [
+     {
+      "id": "cap-model-validation",
+      "name": "风控模型验证与审计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模型验证",
+     "审计",
+     "风控",
+     "model validation",
+     "audit",
+     "model risk"
+    ]
+   }
+  }
+ },
+ "actuarial-analyst": {
+  "roleId": "actuarial-analyst",
+  "directions": {
+   "精算建模与风险定价": {
+    "capabilities": [
+     {
+      "id": "cap-actuarial",
+      "name": "精算建模与风险定价",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "精算",
+     "定价",
+     "准备金",
+     "actuarial",
+     "pricing",
+     "reserving"
+    ]
+   }
+  }
+ },
+ "insurance-assessor": {
+  "roleId": "insurance-assessor",
+  "directions": {
+   "损失理算与公估": {
+    "capabilities": [
+     {
+      "id": "cap-claim-assess",
+      "name": "损失理算与保险公估",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "理算",
+     "公估",
+     "理赔",
+     "损失",
+     "claims",
+     "adjustment",
+     "loss"
+    ]
+   }
+  }
+ },
+ "insurance-underwriter": {
+  "roleId": "insurance-underwriter",
+  "directions": {
+   "风险评估与承保决策": {
+    "capabilities": [
+     {
+      "id": "cap-underwrite",
+      "name": "风险评估与承保决策",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "核保",
+     "承保",
+     "条款",
+     "underwriting",
+     "insurance",
+     "risk assessment"
+    ]
+   }
+  }
+ },
+ "tax-specialist": {
+  "roleId": "tax-specialist",
+  "directions": {
+   "税务申报与合规": {
+    "capabilities": [
+     {
+      "id": "cap-tax-filing",
+      "name": "税务申报与计算核对",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "税务",
+     "申报",
+     "纳税",
+     "增值税",
+     "tax",
+     "filing",
+     "VAT"
+    ]
+   }
+  }
+ },
+ "settlement-operations": {
+  "roleId": "settlement-operations",
+  "directions": {
+   "交易结算与清算": {
+    "capabilities": [
+     {
+      "id": "cap-settlement",
+      "name": "交易结算清算与对账",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "结算",
+     "清算",
+     "对账",
+     "支付",
+     "settlement",
+     "clearing",
+     "reconciliation"
+    ]
+   }
+  }
+ },
+ "capital-markets-operations": {
+  "roleId": "capital-markets-operations",
+  "directions": {
+   "交易执行与记录": {
+    "capabilities": [
+     {
+      "id": "cap-capital-ops",
+      "name": "交易执行与估值核对",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "交易",
+     "执行",
+     "估值",
+     "资产服务",
+     "trading",
+     "execution",
+     "NAV"
+    ]
+   }
+  }
+ },
+ "compliance-officer": {
+  "roleId": "compliance-officer",
+  "directions": {
+   "合规稽查与监控": {
+    "capabilities": [
+     {
+      "id": "cap-compliance-audit",
+      "name": "合规稽查与法规核对",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "合规",
+     "稽查",
+     "法规",
+     "监控",
+     "compliance",
+     "audit",
+     "regulation"
+    ]
+   }
+  }
+ },
+ "legal-compliance": {
+  "roleId": "legal-compliance",
+  "directions": {
+   "合规监控与利益冲突管理": {
+    "capabilities": [
+     {
+      "id": "cap-compliance-audit",
+      "name": "合规稽查与法规核对",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-legal-compliance",
+      "name": "合规监控与利益冲突",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "合规",
+     "稽查",
+     "法规",
+     "监控",
+     "compliance",
+     "audit",
+     "regulation",
+     "利益冲突",
+     "保密",
+     "conflict",
+     "confidentiality"
+    ]
+   },
+   "合同与法律事务审核": {
+    "capabilities": [
+     {
+      "id": "cap-legal-contract",
+      "name": "合同与法律事务审核",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "合同",
+     "法律",
+     "审核",
+     "contract",
+     "legal",
+     "review"
+    ]
+   }
+  }
+ },
+ "finance-bp": {
+  "roleId": "finance-bp",
+  "directions": {
+   "管理会计与预算": {
+    "capabilities": [
+     {
+      "id": "cap-mgmt-accounting",
+      "name": "管理会计与预算分析",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "管理会计",
+     "预算",
+     "绩效",
+     "BP",
+     "management accounting",
+     "budget",
+     "FP&A"
+    ]
+   }
+  }
+ },
+ "industry-research-analyst": {
+  "roleId": "industry-research-analyst",
+  "directions": {
+   "行业指标与供需口径核对": {
+    "capabilities": [
+     {
+      "id": "cap-industry-research",
+      "name": "行业研究与可比基准",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "行业研究",
+     "供需",
+     "可比",
+     "基准",
+     "industry research",
+     "benchmark",
+     "supply demand"
+    ]
+   }
+  }
+ },
+ "banking-operations": {
+  "roleId": "banking-operations",
+  "directions": {
+   "柜面与业务办理": {
+    "capabilities": [
+     {
+      "id": "cap-bank-counter",
+      "name": "柜面业务与合规核对",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "柜面",
+     "银行",
+     "业务",
+     "合规",
+     "banking",
+     "counter",
+     "teller"
+    ]
+   }
+  }
+ },
+ "financial-product-manager": {
+  "roleId": "financial-product-manager",
+  "directions": {
+   "业务规则与风控约束建模": {
+    "capabilities": [
+     {
+      "id": "cap-fin-product",
+      "name": "金融产品规则与风控建模",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "金融产品",
+     "规则",
+     "风控",
+     "financial product",
+     "rules",
+     "risk control"
+    ]
+   }
+  }
+ },
+ "financial-sales": {
+  "roleId": "financial-sales",
+  "directions": {
+   "金融产品合规销售": {
+    "capabilities": [
+     {
+      "id": "cap-fin-sales",
+      "name": "金融产品合规销售",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "金融销售",
+     "合规",
+     "适当性",
+     "续期",
+     "financial sales",
+     "suitability",
+     "compliance"
+    ]
+   }
+  }
+ },
+ "insurance-operations": {
+  "roleId": "insurance-operations",
+  "directions": {
+   "保险业务流程运营": {
+    "capabilities": [
+     {
+      "id": "cap-insurance-ops",
+      "name": "保险业务流程运营",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "保险运营",
+     "契约",
+     "督导",
+     "insurance operations",
+     "policy",
+     "service"
+    ]
+   }
+  }
+ },
+ "marketing-specialist": {
+  "roleId": "marketing-specialist",
+  "directions": {
+   "整合营销活动规划与交付": {
+    "capabilities": [
+     {
+      "id": "cap-campaign-plan",
+      "name": "整合营销活动规划与交付",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "营销",
+     "活动",
+     "策划",
+     "整合",
+     "campaign",
+     "marketing",
+     "promotion"
+    ]
+   },
+   "活动效果评估与归因": {
+    "capabilities": [
+     {
+      "id": "cap-campaign-attribution",
+      "name": "活动效果评估与归因",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "效果",
+     "归因",
+     "ROI",
+     "获客成本",
+     "attribution",
+     "CAC"
+    ]
+   },
+   "受众研究与定位": {
+    "capabilities": [
+     {
+      "id": "cap-audience-research",
+      "name": "受众研究与定位",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "受众",
+     "定位",
+     "用户研究",
+     "细分",
+     "audience",
+     "segmentation",
+     "positioning"
+    ]
+   }
+  }
+ },
+ "marketing-pr-events-generalist": {
+  "roleId": "marketing-pr-events-generalist",
+  "directions": {
+   "市场/公关/广告综合执行": {
+    "capabilities": [
+     {
+      "id": "cap-campaign-plan",
+      "name": "整合营销活动规划与交付",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "营销",
+     "活动",
+     "策划",
+     "整合",
+     "campaign",
+     "marketing",
+     "promotion"
+    ]
+   },
+   "会展排期与资源协调": {
+    "capabilities": [
+     {
+      "id": "cap-event-plan",
+      "name": "活动场次排期与现场统筹",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "活动",
+     "排期",
+     "现场",
+     "会展",
+     "event",
+     "scheduling",
+     "coordination"
+    ]
+   }
+  }
+ },
+ "store-promotion": {
+  "roleId": "store-promotion",
+  "directions": {
+   "促销与店内活动": {
+    "capabilities": [
+     {
+      "id": "cap-campaign-plan",
+      "name": "整合营销活动规划与交付",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "营销",
+     "活动",
+     "策划",
+     "整合",
+     "campaign",
+     "marketing",
+     "promotion"
+    ]
+   }
+  }
+ },
+ "ad-placement-specialist": {
+  "roleId": "ad-placement-specialist",
+  "directions": {
+   "转化归因与获客成本": {
+    "capabilities": [
+     {
+      "id": "cap-campaign-attribution",
+      "name": "活动效果评估与归因",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "效果",
+     "归因",
+     "ROI",
+     "获客成本",
+     "attribution",
+     "CAC"
+    ]
+   },
+   "渠道预算与投放复盘": {
+    "capabilities": [
+     {
+      "id": "cap-media-budget",
+      "name": "媒介预算与投放复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "预算",
+     "投放",
+     "复盘",
+     "media budget",
+     "spend",
+     "review"
+    ]
+   },
+   "创意对照与投放优化": {
+    "capabilities": [
+     {
+      "id": "cap-ad-creative-test",
+      "name": "创意对照与投放优化",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "创意",
+     "对照",
+     "投放",
+     "AB",
+     "creative",
+     "A/B",
+     "optimization"
+    ]
+   }
+  }
+ },
+ "event-planner": {
+  "roleId": "event-planner",
+  "directions": {
+   "活动复盘与效果测量": {
+    "capabilities": [
+     {
+      "id": "cap-campaign-attribution",
+      "name": "活动效果评估与归因",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "效果",
+     "归因",
+     "ROI",
+     "获客成本",
+     "attribution",
+     "CAC"
+    ]
+   },
+   "场次与排期策划": {
+    "capabilities": [
+     {
+      "id": "cap-event-plan",
+      "name": "活动场次排期与现场统筹",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "活动",
+     "排期",
+     "现场",
+     "会展",
+     "event",
+     "scheduling",
+     "coordination"
+    ]
+   },
+   "报名转化与现场协调": {
+    "capabilities": [
+     {
+      "id": "cap-event-conversion",
+      "name": "活动报名转化与复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "报名",
+     "转化",
+     "活动复盘",
+     "registration",
+     "conversion",
+     "event review"
+    ]
+   }
+  }
+ },
+ "market-research-analyst": {
+  "roleId": "market-research-analyst",
+  "directions": {
+   "调研设计": {
+    "capabilities": [
+     {
+      "id": "cap-audience-research",
+      "name": "受众研究与定位",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-market-survey",
+      "name": "调研设计与数据质量",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "受众",
+     "定位",
+     "用户研究",
+     "细分",
+     "audience",
+     "segmentation",
+     "positioning",
+     "调研",
+     "问卷",
+     "数据质量",
+     "survey",
+     "questionnaire",
+     "research"
+    ]
+   },
+   "分析与分群": {
+    "capabilities": [
+     {
+      "id": "cap-market-segment",
+      "name": "市场分析与用户分群",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "市场分析",
+     "分群",
+     "洞察",
+     "market analysis",
+     "segmentation",
+     "insight"
+    ]
+   }
+  }
+ },
+ "brand-planner": {
+  "roleId": "brand-planner",
+  "directions": {
+   "品牌定位与一致性": {
+    "capabilities": [
+     {
+      "id": "cap-audience-research",
+      "name": "受众研究与定位",
+      "priority": 2,
+      "status": "verified"
+     },
+     {
+      "id": "cap-brand-position",
+      "name": "品牌定位与一致性管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "受众",
+     "定位",
+     "用户研究",
+     "细分",
+     "audience",
+     "segmentation",
+     "positioning",
+     "品牌",
+     "一致性",
+     "brand",
+     "identity"
+    ]
+   },
+   "品牌发布与跨渠道传播": {
+    "capabilities": [
+     {
+      "id": "cap-brand-launch",
+      "name": "品牌发布与跨渠道传播",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "品牌发布",
+     "传播",
+     "跨渠道",
+     "brand launch",
+     "communication",
+     "cross-channel"
+    ]
+   }
+  }
+ },
+ "media-planner": {
+  "roleId": "media-planner",
+  "directions": {
+   "媒介组合与渠道选择": {
+    "capabilities": [
+     {
+      "id": "cap-media-mix",
+      "name": "媒介组合与渠道选择",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "媒介",
+     "渠道",
+     "组合",
+     "投放",
+     "media",
+     "channel",
+     "mix"
+    ]
+   },
+   "媒介预算与投放复盘": {
+    "capabilities": [
+     {
+      "id": "cap-media-budget",
+      "name": "媒介预算与投放复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "预算",
+     "投放",
+     "复盘",
+     "media budget",
+     "spend",
+     "review"
+    ]
+   }
+  }
+ },
+ "ad-creative": {
+  "roleId": "ad-creative",
+  "directions": {
+   "创意效果复盘": {
+    "capabilities": [
+     {
+      "id": "cap-ad-creative-test",
+      "name": "创意对照与投放优化",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "创意",
+     "对照",
+     "投放",
+     "AB",
+     "creative",
+     "A/B",
+     "optimization"
+    ]
+   },
+   "创意与品牌口径": {
+    "capabilities": [
+     {
+      "id": "cap-ad-copy",
+      "name": "创意文案与素材制作",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "文案",
+     "创意",
+     "素材",
+     "copywriting",
+     "creative",
+     "content"
+    ]
+   }
+  }
+ },
+ "public-relations-specialist": {
+  "roleId": "public-relations-specialist",
+  "directions": {
+   "媒介沟通与素材审核": {
+    "capabilities": [
+     {
+      "id": "cap-pr-media",
+      "name": "媒介关系与发布稿",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "公关",
+     "媒介",
+     "发布稿",
+     "PR",
+     "media relations",
+     "press release"
+    ]
+   },
+   "议题研判与回应口径": {
+    "capabilities": [
+     {
+      "id": "cap-pr-monitor",
+      "name": "舆情监测与议题研判",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "舆情",
+     "监测",
+     "议题",
+     "危机",
+     "public opinion",
+     "monitoring",
+     "crisis"
+    ]
+   }
+  }
+ },
+ "pr-manager": {
+  "roleId": "pr-manager",
+  "directions": {
+   "媒介关系与发布稿": {
+    "capabilities": [
+     {
+      "id": "cap-pr-media",
+      "name": "媒介关系与发布稿",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "公关",
+     "媒介",
+     "发布稿",
+     "PR",
+     "media relations",
+     "press release"
+    ]
+   },
+   "舆情监测": {
+    "capabilities": [
+     {
+      "id": "cap-pr-monitor",
+      "name": "舆情监测与议题研判",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "舆情",
+     "监测",
+     "议题",
+     "危机",
+     "public opinion",
+     "monitoring",
+     "crisis"
+    ]
+   }
+  }
+ },
+ "cross-border-ecommerce-operations": {
+  "roleId": "cross-border-ecommerce-operations",
+  "directions": {
+   "货品与促销规划": {
+    "capabilities": [
+     {
+      "id": "cap-ecom-product",
+      "name": "货品规划与库存促销",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "货品",
+     "选品",
+     "库存",
+     "促销",
+     "merchandising",
+     "inventory",
+     "promotion"
+    ]
+   },
+   "渠道转化与跨境履约指标": {
+    "capabilities": [
+     {
+      "id": "cap-ecom-conversion",
+      "name": "渠道转化与跨境履约",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "转化",
+     "履约",
+     "跨境",
+     "GMV",
+     "conversion",
+     "fulfillment",
+     "cross-border"
+    ]
+   }
+  }
+ },
+ "retail-ecommerce-ops": {
+  "roleId": "retail-ecommerce-ops",
+  "directions": {
+   "库存协调": {
+    "capabilities": [
+     {
+      "id": "cap-ecom-product",
+      "name": "货品规划与库存促销",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "货品",
+     "选品",
+     "库存",
+     "促销",
+     "merchandising",
+     "inventory",
+     "promotion"
+    ]
+   },
+   "数据复盘": {
+    "capabilities": [
+     {
+      "id": "cap-ecom-data-review",
+      "name": "店铺数据复盘与预测",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "数据复盘",
+     "销售预测",
+     "店铺",
+     "data review",
+     "forecast",
+     "store"
+    ]
+   }
+  }
+ },
+ "platform-operations": {
+  "roleId": "platform-operations",
+  "directions": {
+   "平台日常运营": {
+    "capabilities": [
+     {
+      "id": "cap-platform-ops",
+      "name": "平台日常运营与可靠性",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "平台运营",
+     "可靠性",
+     "监控",
+     "platform operations",
+     "reliability",
+     "monitoring"
+    ]
+   },
+   "活动执行与用户支持": {
+    "capabilities": [
+     {
+      "id": "cap-platform-event",
+      "name": "平台活动执行与用户支持",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "活动执行",
+     "用户支持",
+     "运营",
+     "event execution",
+     "user support",
+     "operations"
+    ]
+   }
+  }
+ },
+ "operations-specialist": {
+  "roleId": "operations-specialist",
+  "directions": {
+   "服务运营与监控": {
+    "capabilities": [
+     {
+      "id": "cap-platform-ops",
+      "name": "平台日常运营与可靠性",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "平台运营",
+     "可靠性",
+     "监控",
+     "platform operations",
+     "reliability",
+     "monitoring"
+    ]
+   },
+   "活动交付与协调": {
+    "capabilities": [
+     {
+      "id": "cap-platform-event",
+      "name": "平台活动执行与用户支持",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "活动执行",
+     "用户支持",
+     "运营",
+     "event execution",
+     "user support",
+     "operations"
+    ]
+   }
+  }
+ },
+ "new-media-operations": {
+  "roleId": "new-media-operations",
+  "directions": {
+   "分平台内容改编与排期发布": {
+    "capabilities": [
+     {
+      "id": "cap-newmedia-content",
+      "name": "分平台内容改编与排期",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "新媒体",
+     "内容",
+     "排期",
+     "分发",
+     "new media",
+     "content",
+     "scheduling"
+    ]
+   },
+   "受众趋势监测与选题": {
+    "capabilities": [
+     {
+      "id": "cap-newmedia-audience",
+      "name": "受众趋势监测与选题",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "选题",
+     "受众",
+     "趋势",
+     "热点",
+     "topic",
+     "audience",
+     "trend"
+    ]
+   },
+   "触达互动与导流复盘": {
+    "capabilities": [
+     {
+      "id": "cap-newmedia-growth",
+      "name": "触达互动与导流复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "触达",
+     "互动",
+     "导流",
+     "涨粉",
+     "reach",
+     "engagement",
+     "growth"
+    ]
+   }
+  }
+ },
+ "media-content-ops": {
+  "roleId": "media-content-ops",
+  "directions": {
+   "分平台改编与分发策略": {
+    "capabilities": [
+     {
+      "id": "cap-newmedia-content",
+      "name": "分平台内容改编与排期",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "新媒体",
+     "内容",
+     "排期",
+     "分发",
+     "new media",
+     "content",
+     "scheduling"
+    ]
+   },
+   "选题筛查与受众研究": {
+    "capabilities": [
+     {
+      "id": "cap-newmedia-audience",
+      "name": "受众趋势监测与选题",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "选题",
+     "受众",
+     "趋势",
+     "热点",
+     "topic",
+     "audience",
+     "trend"
+    ]
+   }
+  }
+ },
+ "video-operations": {
+  "roleId": "video-operations",
+  "directions": {
+   "短视频选题与节目 clips 剪辑": {
+    "capabilities": [
+     {
+      "id": "cap-video-production",
+      "name": "短视频选题剪辑与发布",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "短视频",
+     "剪辑",
+     "选题",
+     "视频",
+     "short video",
+     "editing",
+     "clips"
+    ]
+   },
+   "视频制作发布与完播留存分析": {
+    "capabilities": [
+     {
+      "id": "cap-video-retention",
+      "name": "完播留存与跨渠道分发",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "完播",
+     "留存",
+     "分发",
+     "SEO",
+     "completion",
+     "retention",
+     "distribution"
+    ]
+   }
+  }
+ },
+ "live-streaming-operations": {
+  "roleId": "live-streaming-operations",
+  "directions": {
+   "带货直播运营": {
+    "capabilities": [
+     {
+      "id": "cap-live-commerce",
+      "name": "带货直播与转化运营",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "直播",
+     "带货",
+     "主播",
+     "转化",
+     "live streaming",
+     "commerce",
+     "conversion"
+    ]
+   }
+  }
+ },
+ "overseas-operations": {
+  "roleId": "overseas-operations",
+  "directions": {
+   "跨市场渠道与本地化": {
+    "capabilities": [
+     {
+      "id": "cap-overseas-local",
+      "name": "跨市场本地化与渠道",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "海外",
+     "本地化",
+     "跨境",
+     "overseas",
+     "localization",
+     "international"
+    ]
+   },
+   "国际受众分析": {
+    "capabilities": [
+     {
+      "id": "cap-overseas-audience",
+      "name": "国际受众分析与跨境活动",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "国际受众",
+     "跨境活动",
+     "导流",
+     "international audience",
+     "cross-border",
+     "campaign"
+    ]
+   }
+  }
+ },
+ "editor": {
+  "roleId": "editor",
+  "directions": {
+   "选题与稿件编辑": {
+    "capabilities": [
+     {
+      "id": "cap-editing",
+      "name": "选题与稿件编辑",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "编辑",
+     "选题",
+     "稿件",
+     "审校",
+     "editing",
+     "manuscript",
+     "proofreading"
+    ]
+   },
+   "合规与伦理审核": {
+    "capabilities": [
+     {
+      "id": "cap-content-compliance",
+      "name": "内容合规与伦理审核",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "合规",
+     "伦理",
+     "审核",
+     "事实核查",
+     "compliance",
+     "ethics",
+     "fact-check"
+    ]
+   },
+   "多平台发布与品牌口径": {
+    "capabilities": [
+     {
+      "id": "cap-multiplatform-publish",
+      "name": "多平台发布与品牌口径",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "多平台",
+     "发布",
+     "品牌口径",
+     "multi-platform",
+     "publishing",
+     "brand voice"
+    ]
+   }
+  }
+ },
+ "journalist": {
+  "roleId": "journalist",
+  "directions": {
+   "事实核查与信源": {
+    "capabilities": [
+     {
+      "id": "cap-content-compliance",
+      "name": "内容合规与伦理审核",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "合规",
+     "伦理",
+     "审核",
+     "事实核查",
+     "compliance",
+     "ethics",
+     "fact-check"
+    ]
+   },
+   "选题与采访": {
+    "capabilities": [
+     {
+      "id": "cap-journalism",
+      "name": "选题采访与事实核查",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "记者",
+     "采访",
+     "选题",
+     "信源",
+     "journalism",
+     "interview",
+     "reporting"
+    ]
+   }
+  }
+ },
+ "screenwriter": {
+  "roleId": "screenwriter",
+  "directions": {
+   "叙事结构与人物": {
+    "capabilities": [
+     {
+      "id": "cap-screenwriting",
+      "name": "叙事结构与人物创作",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "编剧",
+     "叙事",
+     "人物",
+     "剧本",
+     "screenwriting",
+     "narrative",
+     "character"
+    ]
+   },
+   "题材调研": {
+    "capabilities": [
+     {
+      "id": "cap-screen-research",
+      "name": "题材调研与素材积累",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "题材",
+     "调研",
+     "素材",
+     "research",
+     "subject",
+     "material"
+    ]
+   }
+  }
+ },
+ "director": {
+  "roleId": "director",
+  "directions": {
+   "镜头与叙事顺序": {
+    "capabilities": [
+     {
+      "id": "cap-directing",
+      "name": "镜头叙事与现场统筹",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "导演",
+     "镜头",
+     "叙事",
+     "现场",
+     "directing",
+     "shot",
+     "storyboard"
+    ]
+   }
+  }
+ },
+ "video-editor": {
+  "roleId": "video-editor",
+  "directions": {
+   "粗剪与素材整理": {
+    "capabilities": [
+     {
+      "id": "cap-video-edit",
+      "name": "剪辑叙事与素材整理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "剪辑",
+     "素材",
+     "叙事",
+     "粗剪",
+     "video editing",
+     "footage",
+     "assembly"
+    ]
+   }
+  }
+ },
+ "audio-production": {
+  "roleId": "audio-production",
+  "directions": {
+   "录音与混音": {
+    "capabilities": [
+     {
+      "id": "cap-audio-production",
+      "name": "录音混音与声音设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "录音",
+     "混音",
+     "声音",
+     "音频",
+     "audio",
+     "mixing",
+     "sound design"
+    ]
+   }
+  }
+ },
+ "production-crew": {
+  "roleId": "production-crew",
+  "directions": {
+   "灯光与现场设备": {
+    "capabilities": [
+     {
+      "id": "cap-production-crew",
+      "name": "灯光与现场设备操作",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "灯光",
+     "现场",
+     "设备",
+     "摄制",
+     "lighting",
+     "crew",
+     "equipment"
+    ]
+   }
+  }
+ },
+ "film-producer": {
+  "roleId": "film-producer",
+  "directions": {
+   "制片预算与进度管理": {
+    "capabilities": [
+     {
+      "id": "cap-film-produce",
+      "name": "制片预算进度与协调",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "制片",
+     "预算",
+     "进度",
+     "协调",
+     "producing",
+     "budget",
+     "schedule"
+    ]
+   }
+  }
+ },
+ "translator": {
+  "roleId": "translator",
+  "directions": {
+   "翻译与质控": {
+    "capabilities": [
+     {
+      "id": "cap-translation",
+      "name": "笔译口译与质量控制",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "翻译",
+     "笔译",
+     "口译",
+     "本地化",
+     "translation",
+     "interpreting",
+     "localization"
+    ]
+   }
+  }
+ },
+ "publishing-distribution": {
+  "roleId": "publishing-distribution",
+  "directions": {
+   "多渠道发行与排期": {
+    "capabilities": [
+     {
+      "id": "cap-publishing",
+      "name": "出版发行与读者增长",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "出版",
+     "发行",
+     "订阅",
+     "版权",
+     "publishing",
+     "distribution",
+     "subscription"
+    ]
+   }
+  }
+ },
+ "ux-designer": {
+  "roleId": "ux-designer",
+  "directions": {
+   "用户研究": {
+    "capabilities": [
+     {
+      "id": "cap-ux-research",
+      "name": "用户研究与需求洞察",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "用户研究",
+     "访谈",
+     "可用性",
+     "UX research",
+     "usability",
+     "interview"
+    ]
+   },
+   "交互原型": {
+    "capabilities": [
+     {
+      "id": "cap-ux-prototype",
+      "name": "交互原型与流程设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "交互",
+     "原型",
+     "流程",
+     "prototype",
+     "interaction",
+     "wireframe"
+    ]
+   }
+  }
+ },
+ "graphic-designer": {
+  "roleId": "graphic-designer",
+  "directions": {
+   "平面视觉设计": {
+    "capabilities": [
+     {
+      "id": "cap-graphic-design",
+      "name": "平面视觉与品牌设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "平面",
+     "视觉",
+     "品牌",
+     "graphic",
+     "visual",
+     "branding"
+    ]
+   }
+  }
+ },
+ "visual-3d-artist": {
+  "roleId": "visual-3d-artist",
+  "directions": {
+   "3D 建模与角色/场景资产制作": {
+    "capabilities": [
+     {
+      "id": "cap-3d-model",
+      "name": "3D建模与资产制作",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "3D",
+     "建模",
+     "资产",
+     "角色",
+     "3D modeling",
+     "asset",
+     "character"
+    ]
+   },
+   "动画/动作与特效制作": {
+    "capabilities": [
+     {
+      "id": "cap-animation",
+      "name": "动画动作与特效制作",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "动画",
+     "动作",
+     "特效",
+     "绑定",
+     "animation",
+     "motion",
+     "VFX"
+    ]
+   },
+   "视觉概念/原画与品牌视觉呈现": {
+    "capabilities": [
+     {
+      "id": "cap-concept-art",
+      "name": "视觉概念与原画",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "原画",
+     "概念",
+     "视觉",
+     "concept art",
+     "illustration",
+     "visual"
+    ]
+   }
+  }
+ },
+ "game-artist": {
+  "roleId": "game-artist",
+  "directions": {
+   "游戏美术资产": {
+    "capabilities": [
+     {
+      "id": "cap-3d-model",
+      "name": "3D建模与资产制作",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "3D",
+     "建模",
+     "资产",
+     "角色",
+     "3D modeling",
+     "asset",
+     "character"
+    ]
+   },
+   "动作设计": {
+    "capabilities": [
+     {
+      "id": "cap-animation",
+      "name": "动画动作与特效制作",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "动画",
+     "动作",
+     "特效",
+     "绑定",
+     "animation",
+     "motion",
+     "VFX"
+    ]
+   },
+   "界面美术": {
+    "capabilities": [
+     {
+      "id": "cap-concept-art",
+      "name": "视觉概念与原画",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "原画",
+     "概念",
+     "视觉",
+     "concept art",
+     "illustration",
+     "visual"
+    ]
+   }
+  }
+ },
+ "game-designer": {
+  "roleId": "game-designer",
+  "directions": {
+   "游戏系统与数值策划": {
+    "capabilities": [
+     {
+      "id": "cap-game-design",
+      "name": "游戏系统与数值策划",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "游戏策划",
+     "系统",
+     "数值",
+     "game design",
+     "systems",
+     "balance"
+    ]
+   },
+   "关卡与玩法设计": {
+    "capabilities": [
+     {
+      "id": "cap-game-level",
+      "name": "关卡与玩法设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "关卡",
+     "玩法",
+     "level",
+     "gameplay",
+     "level design"
+    ]
+   }
+  }
+ },
+ "industrial-designer": {
+  "roleId": "industrial-designer",
+  "directions": {
+   "产品概念与人机设计": {
+    "capabilities": [
+     {
+      "id": "cap-industrial-design",
+      "name": "产品概念与人机设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "工业设计",
+     "产品",
+     "人机",
+     "industrial design",
+     "ergonomics",
+     "concept"
+    ]
+   },
+   "设计验证与交付": {
+    "capabilities": [
+     {
+      "id": "cap-design-validation",
+      "name": "设计验证与工程交付",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "设计验证",
+     "交付",
+     "工程对接",
+     "design validation",
+     "handoff",
+     "engineering"
+    ]
+   }
+  }
+ },
+ "automotive-design-engineer": {
+  "roleId": "automotive-design-engineer",
+  "directions": {
+   "车身造型草图与曲面": {
+    "capabilities": [
+     {
+      "id": "cap-auto-styling",
+      "name": "车身造型与曲面设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "汽车造型",
+     "曲面",
+     "油泥",
+     "styling",
+     "surface",
+     "clay model"
+    ]
+   },
+   "设计交付与工程对接": {
+    "capabilities": [
+     {
+      "id": "cap-design-validation",
+      "name": "设计验证与工程交付",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "设计验证",
+     "交付",
+     "工程对接",
+     "design validation",
+     "handoff",
+     "engineering"
+    ]
+   }
+  }
+ },
+ "textile-apparel-designer": {
+  "roleId": "textile-apparel-designer",
+  "directions": {
+   "款式/版型设计": {
+    "capabilities": [
+     {
+      "id": "cap-fashion-design",
+      "name": "款式版型与工艺单",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "服装",
+     "款式",
+     "版型",
+     "工艺单",
+     "fashion",
+     "pattern",
+     "garment"
+    ]
+   }
+  }
+ },
+ "footwear-designer": {
+  "roleId": "footwear-designer",
+  "directions": {
+   "鞋款造型": {
+    "capabilities": [
+     {
+      "id": "cap-fashion-design",
+      "name": "款式版型与工艺单",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "服装",
+     "款式",
+     "版型",
+     "工艺单",
+     "fashion",
+     "pattern",
+     "garment"
+    ]
+   },
+   "鞋款造型与楦型设计": {
+    "capabilities": [
+     {
+      "id": "cap-footwear-design",
+      "name": "鞋款楦型与样鞋评审",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "鞋",
+     "楦型",
+     "样鞋",
+     "footwear",
+     "last",
+     "shoe design"
+    ]
+   }
+  }
+ },
+ "jewelry-designer": {
+  "roleId": "jewelry-designer",
+  "directions": {
+   "珠宝草图与系列规划": {
+    "capabilities": [
+     {
+      "id": "cap-jewelry-design",
+      "name": "珠宝设计与工艺质检",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "珠宝",
+     "宝石",
+     "贵金属",
+     "jewelry",
+     "gemstone",
+     "precious metal"
+    ]
+   }
+  }
+ },
+ "architectural-designer": {
+  "roleId": "architectural-designer",
+  "directions": {
+   "建筑设计方案与图纸": {
+    "capabilities": [
+     {
+      "id": "cap-arch-design",
+      "name": "建筑方案图纸与合规",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "建筑",
+     "方案",
+     "图纸",
+     "合规",
+     "architecture",
+     "drawing",
+     "code"
+    ]
+   }
+  }
+ },
+ "urban-landscape-designer": {
+  "roleId": "urban-landscape-designer",
+  "directions": {
+   "方案设计": {
+    "capabilities": [
+     {
+      "id": "cap-arch-design",
+      "name": "建筑方案图纸与合规",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "建筑",
+     "方案",
+     "图纸",
+     "合规",
+     "architecture",
+     "drawing",
+     "code"
+    ]
+   },
+   "城市/景观/室内方案设计": {
+    "capabilities": [
+     {
+      "id": "cap-urban-landscape",
+      "name": "城市景观与空间方案",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "景观",
+     "城市规划",
+     "室内",
+     "landscape",
+     "urban",
+     "spatial"
+    ]
+   }
+  }
+ },
+ "machine-operator": {
+  "roleId": "machine-operator",
+  "directions": {
+   "设备操作与安全规程": {
+    "capabilities": [
+     {
+      "id": "cap-machine-op",
+      "name": "设备操作与安全规程",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "设备操作",
+     "安全",
+     "规程",
+     "machine operation",
+     "safety",
+     "SOP"
+    ]
+   },
+   "工艺参数执行与自检": {
+    "capabilities": [
+     {
+      "id": "cap-process-selfcheck",
+      "name": "工艺参数执行与自检",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "工艺",
+     "参数",
+     "自检",
+     "process",
+     "parameters",
+     "self-check"
+    ]
+   },
+   "物料搬运与现场5S": {
+    "capabilities": [
+     {
+      "id": "cap-5s-material",
+      "name": "物料搬运与现场5S",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "物料",
+     "搬运",
+     "5S",
+     "现场",
+     "material handling",
+     "housekeeping"
+    ]
+   }
+  }
+ },
+ "quality-engineer": {
+  "roleId": "quality-engineer",
+  "directions": {
+   "检验/测试与判定": {
+    "capabilities": [
+     {
+      "id": "cap-quality-inspect",
+      "name": "检验测试与判定",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "检验",
+     "测试",
+     "判定",
+     "质检",
+     "inspection",
+     "testing",
+     "QC"
+    ]
+   },
+   "质量体系与审核": {
+    "capabilities": [
+     {
+      "id": "cap-quality-system",
+      "name": "质量体系与审核",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "质量体系",
+     "审核",
+     "ISO",
+     "quality system",
+     "audit",
+     "ISO 9001"
+    ]
+   },
+   "故障/可靠性分析": {
+    "capabilities": [
+     {
+      "id": "cap-failure-analysis",
+      "name": "故障与可靠性分析",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "故障",
+     "可靠性",
+     "失效分析",
+     "failure analysis",
+     "reliability",
+     "root cause"
+    ]
+   }
+  }
+ },
+ "mechanical-engineer": {
+  "roleId": "mechanical-engineer",
+  "directions": {
+   "仿真/试验与故障分析": {
+    "capabilities": [
+     {
+      "id": "cap-failure-analysis",
+      "name": "故障与可靠性分析",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "故障",
+     "可靠性",
+     "失效分析",
+     "failure analysis",
+     "reliability",
+     "root cause"
+    ]
+   },
+   "机械结构/零部件设计": {
+    "capabilities": [
+     {
+      "id": "cap-mech-design",
+      "name": "机械结构与零部件设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "机械",
+     "结构",
+     "零部件",
+     "mechanical",
+     "component",
+     "design"
+    ]
+   }
+  }
+ },
+ "industrial-lean-engineer": {
+  "roleId": "industrial-lean-engineer",
+  "directions": {
+   "精益/IE 改善": {
+    "capabilities": [
+     {
+      "id": "cap-lean-improve",
+      "name": "精益IE改善与产能规划",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "精益",
+     "IE",
+     "改善",
+     "产能",
+     "lean",
+     "industrial engineering",
+     "kaizen"
+    ]
+   }
+  }
+ },
+ "cad-cnc-technician": {
+  "roleId": "cad-cnc-technician",
+  "directions": {
+   "CAD 制图/建模": {
+    "capabilities": [
+     {
+      "id": "cap-cad-cnc",
+      "name": "CAD制图与CNC编程操机",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "CAD",
+     "CNC",
+     "数控",
+     "编程",
+     "G-code"
+    ]
+   }
+  }
+ },
+ "materials-chemical-environment-engineer": {
+  "roleId": "materials-chemical-environment-engineer",
+  "directions": {
+   "材料/配方研发": {
+    "capabilities": [
+     {
+      "id": "cap-materials-rd",
+      "name": "材料配方研发与化学分析",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "材料",
+     "配方",
+     "化学分析",
+     "materials",
+     "formulation",
+     "chemical analysis"
+    ]
+   },
+   "工艺放大与环保合规": {
+    "capabilities": [
+     {
+      "id": "cap-process-scaleup",
+      "name": "工艺放大与环保安全合规",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "工艺放大",
+     "环保",
+     "安全",
+     "scale-up",
+     "environmental",
+     "compliance"
+    ]
+   }
+  }
+ },
+ "automotive-engineer": {
+  "roleId": "automotive-engineer",
+  "directions": {
+   "车辆传动系统工程": {
+    "capabilities": [
+     {
+      "id": "cap-auto-engineer",
+      "name": "车辆传动系统工程",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "汽车",
+     "传动",
+     "变速箱",
+     "automotive",
+     "powertrain",
+     "transmission"
+    ]
+   }
+  }
+ },
+ "aerospace-marine-rail-engineer": {
+  "roleId": "aerospace-marine-rail-engineer",
+  "directions": {
+   "结构设计与强度校核": {
+    "capabilities": [
+     {
+      "id": "cap-aerospace",
+      "name": "航空船舶结构强度与可靠性",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "航空",
+     "船舶",
+     "结构",
+     "强度",
+     "aerospace",
+     "marine",
+     "structural"
+    ]
+   }
+  }
+ },
+ "textile-apparel-engineer": {
+  "roleId": "textile-apparel-engineer",
+  "directions": {
+   "版型/工艺开发": {
+    "capabilities": [
+     {
+      "id": "cap-textile-process",
+      "name": "纺织工艺与生产质量",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "纺织",
+     "工艺",
+     "面辅料",
+     "textile",
+     "fabric",
+     "production"
+    ]
+   }
+  }
+ },
+ "structural-civil-engineer": {
+  "roleId": "structural-civil-engineer",
+  "directions": {
+   "结构/土木设计与分析": {
+    "capabilities": [
+     {
+      "id": "cap-structural-design",
+      "name": "结构土木设计与分析",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "结构",
+     "土木",
+     "设计",
+     "structural",
+     "civil",
+     "analysis"
+    ]
+   },
+   "勘察与测量复核": {
+    "capabilities": [
+     {
+      "id": "cap-survey",
+      "name": "工程测量与勘察复核",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "测量",
+     "勘察",
+     "放线",
+     "surveying",
+     "geotechnical",
+     "setting out"
+    ]
+   }
+  }
+ },
+ "mep-building-services-engineer": {
+  "roleId": "mep-building-services-engineer",
+  "directions": {
+   "机电/给排水/暖通系统设计": {
+    "capabilities": [
+     {
+      "id": "cap-mep-design",
+      "name": "机电给排水暖通设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "机电",
+     "给排水",
+     "暖通",
+     "MEP",
+     "HVAC",
+     "plumbing"
+    ]
+   },
+   "消防与系统调试合规": {
+    "capabilities": [
+     {
+      "id": "cap-mep-fire",
+      "name": "消防与系统调试合规",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "消防",
+     "调试",
+     "合规",
+     "fire protection",
+     "commissioning",
+     "compliance"
+    ]
+   },
+   "电气/弱电/智能化与照明": {
+    "capabilities": [
+     {
+      "id": "cap-mep-electrical",
+      "name": "电气弱电智能化设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "电气",
+     "弱电",
+     "智能化",
+     "electrical",
+     "low voltage",
+     "smart building"
+    ]
+   }
+  }
+ },
+ "construction-project-manager": {
+  "roleId": "construction-project-manager",
+  "directions": {
+   "施工组织与进度管理": {
+    "capabilities": [
+     {
+      "id": "cap-construction-mgmt",
+      "name": "施工组织与进度管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "施工",
+     "组织",
+     "进度",
+     "construction",
+     "scheduling",
+     "site management"
+    ]
+   },
+   "质量/验收/资料管理": {
+    "capabilities": [
+     {
+      "id": "cap-construction-quality",
+      "name": "工程质量验收与资料",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "质量",
+     "验收",
+     "资料",
+     "quality",
+     "acceptance",
+     "documentation"
+    ]
+   }
+  }
+ },
+ "construction-safety-officer": {
+  "roleId": "construction-safety-officer",
+  "directions": {
+   "施工安全体系与检查": {
+    "capabilities": [
+     {
+      "id": "cap-safety-system",
+      "name": "施工安全体系与检查",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "施工安全",
+     "检查",
+     "隐患",
+     "construction safety",
+     "inspection",
+     "hazard"
+    ]
+   },
+   "风险识别与整改": {
+    "capabilities": [
+     {
+      "id": "cap-safety-risk",
+      "name": "安全风险识别与应急",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "风险",
+     "应急",
+     "整改",
+     "risk",
+     "emergency",
+     "rectification"
+    ]
+   }
+  }
+ },
+ "bim-engineer": {
+  "roleId": "bim-engineer",
+  "directions": {
+   "BIM 建模与协同": {
+    "capabilities": [
+     {
+      "id": "cap-bim",
+      "name": "BIM建模协同与碰撞检测",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "BIM",
+     "建模",
+     "碰撞",
+     "协同",
+     "clash detection",
+     "coordination"
+    ]
+   }
+  }
+ },
+ "real-estate-development": {
+  "roleId": "real-estate-development",
+  "directions": {
+   "开发报建与投资拓展": {
+    "capabilities": [
+     {
+      "id": "cap-real-estate",
+      "name": "地产开发报建与投资拓展",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "地产",
+     "报建",
+     "投资",
+     "real estate",
+     "development",
+     "investment"
+    ]
+   }
+  }
+ },
+ "property-facilities-manager": {
+  "roleId": "property-facilities-manager",
+  "directions": {
+   "物业工程与设施维护": {
+    "capabilities": [
+     {
+      "id": "cap-property",
+      "name": "物业设施维护与经营",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "物业",
+     "设施",
+     "维护",
+     "property",
+     "facilities",
+     "maintenance"
+    ]
+   }
+  }
+ },
+ "construction-trades": {
+  "roleId": "construction-trades",
+  "directions": {
+   "按图施工与工艺": {
+    "capabilities": [
+     {
+      "id": "cap-trades",
+      "name": "按图施工与工艺自检",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "施工",
+     "工艺",
+     "钢筋",
+     "trades",
+     "craft",
+     "rebar"
+    ]
+   }
+  }
+ },
+ "surveying-engineering": {
+  "roleId": "surveying-engineering",
+  "directions": {
+   "现场测量/设计计算": {
+    "capabilities": [
+     {
+      "id": "cap-survey",
+      "name": "工程测量与勘察复核",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "测量",
+     "勘察",
+     "放线",
+     "surveying",
+     "geotechnical",
+     "setting out"
+    ]
+   }
+  }
+ },
+ "energy-environment-engineer": {
+  "roleId": "energy-environment-engineer",
+  "directions": {
+   "地质能源环境工程": {
+    "capabilities": [
+     {
+      "id": "cap-geo-energy",
+      "name": "地质能源环境工程",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "地质",
+     "能源",
+     "环境",
+     "geological",
+     "energy",
+     "environmental"
+    ]
+   }
+  }
+ },
+ "supply-chain-management": {
+  "roleId": "supply-chain-management",
+  "directions": {
+   "供需与库存计划": {
+    "capabilities": [
+     {
+      "id": "cap-supply-plan",
+      "name": "供需与库存计划",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "供需",
+     "库存计划",
+     "需求预测",
+     "supply planning",
+     "inventory",
+     "forecast"
+    ]
+   },
+   "供应商与采购协同": {
+    "capabilities": [
+     {
+      "id": "cap-supplier-procure",
+      "name": "寻源比价与供应商协同",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "寻源",
+     "比价",
+     "供应商",
+     "采购",
+     "sourcing",
+     "procurement",
+     "supplier"
+    ]
+   },
+   "供应链绩效与风险复盘": {
+    "capabilities": [
+     {
+      "id": "cap-supply-performance",
+      "name": "供应链绩效与风险复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "供应链",
+     "绩效",
+     "风险",
+     "supply chain",
+     "performance",
+     "risk"
+    ]
+   }
+  }
+ },
+ "procurement-supply": {
+  "roleId": "procurement-supply",
+  "directions": {
+   "寻源与比价": {
+    "capabilities": [
+     {
+      "id": "cap-supplier-procure",
+      "name": "寻源比价与供应商协同",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "寻源",
+     "比价",
+     "供应商",
+     "采购",
+     "sourcing",
+     "procurement",
+     "supplier"
+    ]
+   },
+   "合同与订单管理": {
+    "capabilities": [
+     {
+      "id": "cap-procurement",
+      "name": "采购合同订单与绩效",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "采购",
+     "合同",
+     "订单",
+     "供应商绩效",
+     "procurement",
+     "contract",
+     "PO"
+    ]
+   }
+  }
+ },
+ "logistics-trade": {
+  "roleId": "logistics-trade",
+  "directions": {
+   "仓储分拣与装卸操作": {
+    "capabilities": [
+     {
+      "id": "cap-warehouse-op",
+      "name": "入库拣选发货作业管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "入库",
+     "拣选",
+     "发货",
+     "仓储",
+     "warehouse",
+     "picking",
+     "shipping"
+    ]
+   },
+   "贸易单证与跨境协调": {
+    "capabilities": [
+     {
+      "id": "cap-freight-forward",
+      "name": "多式联运操作与单证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "货运",
+     "多式联运",
+     "单证",
+     "报关",
+     "freight",
+     "multimodal",
+     "documentation"
+    ]
+   }
+  }
+ },
+ "logistics-management": {
+  "roleId": "logistics-management",
+  "directions": {
+   "运输与配送网络规划": {
+    "capabilities": [
+     {
+      "id": "cap-logistics-network",
+      "name": "运输配送网络规划",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "运输",
+     "配送",
+     "网络",
+     "路由",
+     "transport",
+     "network",
+     "routing"
+    ]
+   },
+   "物流成本与服务水平核算": {
+    "capabilities": [
+     {
+      "id": "cap-logistics-cost",
+      "name": "物流成本与服务水平核算",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "物流成本",
+     "服务水平",
+     "核算",
+     "logistics cost",
+     "service level",
+     "KPI"
+    ]
+   }
+  }
+ },
+ "delivery-operations": {
+  "roleId": "delivery-operations",
+  "directions": {
+   "末端配送路由与时效管理": {
+    "capabilities": [
+     {
+      "id": "cap-delivery-route",
+      "name": "末端配送路由与时效",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "末端",
+     "配送",
+     "路由",
+     "时效",
+     "last mile",
+     "delivery",
+     "routing"
+    ]
+   },
+   "配送服务与客户体验复盘": {
+    "capabilities": [
+     {
+      "id": "cap-delivery-service",
+      "name": "配送服务与绿色运力",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "配送服务",
+     "客户体验",
+     "运力",
+     "绿色",
+     "delivery service",
+     "experience",
+     "fleet"
+    ]
+   }
+  }
+ },
+ "transport-operations": {
+  "roleId": "transport-operations",
+  "directions": {
+   "干线/客运运输安全驾驶": {
+    "capabilities": [
+     {
+      "id": "cap-transport-safety",
+      "name": "运输安全驾驶与载荷合规",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "运输",
+     "安全驾驶",
+     "载荷",
+     "transport",
+     "safety",
+     "load compliance"
+    ]
+   }
+  }
+ },
+ "transport-crew": {
+  "roleId": "transport-crew",
+  "directions": {
+   "运行安全与检查单": {
+    "capabilities": [
+     {
+      "id": "cap-transport-safety",
+      "name": "运输安全驾驶与载荷合规",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "运输",
+     "安全驾驶",
+     "载荷",
+     "transport",
+     "safety",
+     "load compliance"
+    ]
+   },
+   "旅客/货物服务": {
+    "capabilities": [
+     {
+      "id": "cap-transport-service",
+      "name": "旅客货物服务与应急",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "乘务",
+     "旅客",
+     "服务",
+     "应急",
+     "passenger",
+     "service",
+     "emergency"
+    ]
+   }
+  }
+ },
+ "freight-forwarding": {
+  "roleId": "freight-forwarding",
+  "directions": {
+   "多式联运操作与单证": {
+    "capabilities": [
+     {
+      "id": "cap-freight-forward",
+      "name": "多式联运操作与单证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "货运",
+     "多式联运",
+     "单证",
+     "报关",
+     "freight",
+     "multimodal",
+     "documentation"
+    ]
+   },
+   "货运跟踪与异常处理": {
+    "capabilities": [
+     {
+      "id": "cap-freight-tracking",
+      "name": "货运跟踪与异常处理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "货运跟踪",
+     "异常",
+     "在途",
+     "tracking",
+     "exception",
+     "in-transit"
+    ]
+   }
+  }
+ },
+ "ground-operations": {
+  "roleId": "ground-operations",
+  "directions": {
+   "现场作业与安全": {
+    "capabilities": [
+     {
+      "id": "cap-ground-ops",
+      "name": "现场作业安全与巡检",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "现场",
+     "安检",
+     "巡检",
+     "ground operations",
+     "security",
+     "inspection"
+    ]
+   }
+  }
+ },
+ "sales-representative": {
+  "roleId": "sales-representative",
+  "directions": {
+   "线索开发与资格判定": {
+    "capabilities": [
+     {
+      "id": "cap-lead-qualify",
+      "name": "线索开发与资格判定",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "线索",
+     "开发",
+     "资格",
+     "销售",
+     "lead",
+     "prospecting",
+     "qualification"
+    ]
+   },
+   "产品演示与报价谈判": {
+    "capabilities": [
+     {
+      "id": "cap-demo-negotiate",
+      "name": "产品演示与报价谈判",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "演示",
+     "报价",
+     "谈判",
+     "方案",
+     "demo",
+     "proposal",
+     "negotiation"
+    ]
+   },
+   "成交跟进与回款协同": {
+    "capabilities": [
+     {
+      "id": "cap-close-collection",
+      "name": "成交跟进与回款协同",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "成交",
+     "回款",
+     "跟进",
+     "closing",
+     "collection",
+     "payment"
+    ]
+   }
+  }
+ },
+ "consultative-sales": {
+  "roleId": "consultative-sales",
+  "directions": {
+   "需求诊断与方案匹配": {
+    "capabilities": [
+     {
+      "id": "cap-demo-negotiate",
+      "name": "产品演示与报价谈判",
+      "priority": 1,
+      "status": "verified"
+     },
+     {
+      "id": "cap-consultative",
+      "name": "顾问式销售与关系经营",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "演示",
+     "报价",
+     "谈判",
+     "方案",
+     "demo",
+     "proposal",
+     "negotiation",
+     "顾问式",
+     "需求诊断",
+     "体验",
+     "转介绍",
+     "consultative",
+     "diagnosis",
+     "referral"
+    ]
+   }
+  }
+ },
+ "sales-management": {
+  "roleId": "sales-management",
+  "directions": {
+   "目标分解与_pipeline_预测": {
+    "capabilities": [
+     {
+      "id": "cap-sales-target",
+      "name": "目标分解与销售预测",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "目标",
+     "预测",
+     "pipeline",
+     "sales target",
+     "forecast",
+     "quota"
+    ]
+   },
+   "团队辅导与绩效复盘": {
+    "capabilities": [
+     {
+      "id": "cap-sales-coach",
+      "name": "销售团队辅导与绩效",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "团队",
+     "辅导",
+     "绩效",
+     "coaching",
+     "performance",
+     "team"
+    ]
+   }
+  }
+ },
+ "key-account-sales": {
+  "roleId": "key-account-sales",
+  "directions": {
+   "客户分层与账户计划": {
+    "capabilities": [
+     {
+      "id": "cap-key-account",
+      "name": "大客户分层与账户计划",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "大客户",
+     "账户",
+     "分层",
+     "key account",
+     "account plan",
+     "strategic"
+    ]
+   },
+   "续约/增购与流失预警": {
+    "capabilities": [
+     {
+      "id": "cap-renew-churn",
+      "name": "续约增购与流失预警",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "续约",
+     "增购",
+     "流失",
+     "renewal",
+     "upsell",
+     "churn"
+    ]
+   }
+  }
+ },
+ "channel-sales": {
+  "roleId": "channel-sales",
+  "directions": {
+   "伙伴招募与分级管理": {
+    "capabilities": [
+     {
+      "id": "cap-channel-partner",
+      "name": "渠道伙伴招募与赋能",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "渠道",
+     "伙伴",
+     "招募",
+     "channel",
+     "partner",
+     "enablement"
+    ]
+   }
+  }
+ },
+ "sales-support": {
+  "roleId": "sales-support",
+  "directions": {
+   "订单/合同与数据录入核对": {
+    "capabilities": [
+     {
+      "id": "cap-sales-support",
+      "name": "销售支持与订单核对",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "销售支持",
+     "订单",
+     "合同",
+     "报表",
+     "sales support",
+     "order",
+     "contract"
+    ]
+   },
+   "售前咨询与工单流转": {
+    "capabilities": [
+     {
+      "id": "cap-customer-service",
+      "name": "客户沟通与诉求处理",
+      "priority": 2,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "客服",
+     "客户",
+     "诉求",
+     "投诉",
+     "customer service",
+     "complaint",
+     "communication"
+    ]
+   }
+  }
+ },
+ "pharma-medical-sales": {
+  "roleId": "pharma-medical-sales",
+  "directions": {
+   "学术推广与合规拜访": {
+    "capabilities": [
+     {
+      "id": "cap-pharma-sales",
+      "name": "医药学术推广与合规拜访",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "医药",
+     "学术推广",
+     "合规",
+     "拜访",
+     "pharma",
+     "academic",
+     "compliance"
+    ]
+   }
+  }
+ },
+ "property-sales": {
+  "roleId": "property-sales",
+  "directions": {
+   "房源/客源匹配与带看": {
+    "capabilities": [
+     {
+      "id": "cap-property-sales",
+      "name": "房产销售与交易合规",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "房产",
+     "房源",
+     "带看",
+     "按揭",
+     "property",
+     "real estate sales",
+     "mortgage"
+    ]
+   }
+  }
+ },
+ "auto-sales": {
+  "roleId": "auto-sales",
+  "directions": {
+   "车型配置与试驾转化": {
+    "capabilities": [
+     {
+      "id": "cap-auto-sales",
+      "name": "汽车销售与金融方案",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "汽车",
+     "试驾",
+     "金融",
+     "保险",
+     "auto sales",
+     "test drive",
+     "finance"
+    ]
+   }
+  }
+ },
+ "sales-engineer": {
+  "roleId": "sales-engineer",
+  "directions": {
+   "技术方案销售": {
+    "capabilities": [
+     {
+      "id": "cap-sales-engineer",
+      "name": "技术方案销售与售前",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "销售工程师",
+     "技术方案",
+     "售前",
+     "sales engineer",
+     "technical",
+     "presales"
+    ]
+   }
+  }
+ },
+ "automotive-service": {
+  "roleId": "automotive-service",
+  "directions": {
+   "维修服务管理": {
+    "capabilities": [
+     {
+      "id": "cap-auto-service",
+      "name": "4S店维修服务管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "4S店",
+     "维修",
+     "服务",
+     "售后",
+     "automotive service",
+     "repair",
+     "workshop"
+    ]
+   }
+  }
+ },
+ "retail-store-operations": {
+  "roleId": "retail-store-operations",
+  "directions": {
+   "排班/陈列与库存周转": {
+    "capabilities": [
+     {
+      "id": "cap-retail-ops",
+      "name": "门店运营与陈列库存",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "门店",
+     "陈列",
+     "库存",
+     "排班",
+     "retail",
+     "display",
+     "inventory"
+    ]
+   },
+   "门店销售目标与促销执行": {
+    "capabilities": [
+     {
+      "id": "cap-retail-promo",
+      "name": "导购促销与收银防损",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "导购",
+     "促销",
+     "收银",
+     "防损",
+     "retail promo",
+     "cashier",
+     "loss prevention"
+    ]
+   },
+   "巡店检查与服务标准": {
+    "capabilities": [
+     {
+      "id": "cap-retail-inspect",
+      "name": "巡店检查与服务标准",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "巡店",
+     "检查",
+     "服务标准",
+     "store inspection",
+     "standards",
+     "audit"
+    ]
+   }
+  }
+ },
+ "retail-store": {
+  "roleId": "retail-store",
+  "directions": {
+   "门店运营与陈列理货": {
+    "capabilities": [
+     {
+      "id": "cap-retail-ops",
+      "name": "门店运营与陈列库存",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "门店",
+     "陈列",
+     "库存",
+     "排班",
+     "retail",
+     "display",
+     "inventory"
+    ]
+   },
+   "导购促销与收银防损": {
+    "capabilities": [
+     {
+      "id": "cap-retail-promo",
+      "name": "导购促销与收银防损",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "导购",
+     "促销",
+     "收银",
+     "防损",
+     "retail promo",
+     "cashier",
+     "loss prevention"
+    ]
+   }
+  }
+ },
+ "customer-service": {
+  "roleId": "customer-service",
+  "directions": {
+   "客户沟通与诉求处理": {
+    "capabilities": [
+     {
+      "id": "cap-customer-service",
+      "name": "客户沟通与诉求处理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "客服",
+     "客户",
+     "诉求",
+     "投诉",
+     "customer service",
+     "complaint",
+     "communication"
+    ]
+   },
+   "服务流程与质量管控": {
+    "capabilities": [
+     {
+      "id": "cap-service-quality",
+      "name": "服务流程与质量管控",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "服务流程",
+     "质量",
+     "管控",
+     "质检",
+     "service quality",
+     "QA",
+     "process"
+    ]
+   }
+  }
+ },
+ "customer-service-operations": {
+  "roleId": "customer-service-operations",
+  "directions": {
+   "客户沟通与诉求处理": {
+    "capabilities": [
+     {
+      "id": "cap-customer-service",
+      "name": "客户沟通与诉求处理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "客服",
+     "客户",
+     "诉求",
+     "投诉",
+     "customer service",
+     "complaint",
+     "communication"
+    ]
+   },
+   "服务流程与质量管控": {
+    "capabilities": [
+     {
+      "id": "cap-service-quality",
+      "name": "服务流程与质量管控",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "服务流程",
+     "质量",
+     "管控",
+     "质检",
+     "service quality",
+     "QA",
+     "process"
+    ]
+   }
+  }
+ },
+ "travel-tourism": {
+  "roleId": "travel-tourism",
+  "directions": {
+   "行程策划与计调操作": {
+    "capabilities": [
+     {
+      "id": "cap-travel-plan",
+      "name": "行程策划与计调操作",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "行程",
+     "计调",
+     "旅游",
+     "travel",
+     "itinerary",
+     "tour operation"
+    ]
+   },
+   "景区/民宿运营与接待": {
+    "capabilities": [
+     {
+      "id": "cap-tourism-service",
+      "name": "景区运营与讲解服务",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "景区",
+     "民宿",
+     "讲解",
+     "游客",
+     "scenic",
+     "guide",
+     "visitor"
+    ]
+   }
+  }
+ },
+ "hospitality-food": {
+  "roleId": "hospitality-food",
+  "directions": {
+   "烹饪与食品安全管理": {
+    "capabilities": [
+     {
+      "id": "cap-food-safety",
+      "name": "烹饪与食品安全管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "烹饪",
+     "食品安全",
+     "厨房",
+     "food safety",
+     "cooking",
+     "HACCP"
+    ]
+   },
+   "酒店/餐饮前厅与客房运营": {
+    "capabilities": [
+     {
+      "id": "cap-hotel-ops",
+      "name": "酒店前厅客房运营",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "酒店",
+     "前厅",
+     "客房",
+     "hotel",
+     "front desk",
+     "housekeeping"
+    ]
+   },
+   "宴会与活动服务交付": {
+    "capabilities": [
+     {
+      "id": "cap-banquet",
+      "name": "宴会与活动服务交付",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "宴会",
+     "活动",
+     "服务",
+     "banquet",
+     "event service",
+     "catering"
+    ]
+   }
+  }
+ },
+ "beauty-wellness": {
+  "roleId": "beauty-wellness",
+  "directions": {
+   "美容美体与健身指导服务": {
+    "capabilities": [
+     {
+      "id": "cap-beauty-service",
+      "name": "美容健身与照护服务",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "美容",
+     "健身",
+     "家政",
+     "照护",
+     "beauty",
+     "fitness",
+     "care"
+    ]
+   }
+  }
+ },
+ "maintenance-technician": {
+  "roleId": "maintenance-technician",
+  "directions": {
+   "设备故障诊断与维修": {
+    "capabilities": [
+     {
+      "id": "cap-maintenance",
+      "name": "设备故障诊断与维修",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "维修",
+     "故障",
+     "诊断",
+     "maintenance",
+     "repair",
+     "diagnosis"
+    ]
+   },
+   "保养计划与安全操作": {
+    "capabilities": [
+     {
+      "id": "cap-maintenance-plan",
+      "name": "保养计划与备件管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "保养",
+     "计划",
+     "备件",
+     "preventive maintenance",
+     "spare parts",
+     "planning"
+    ]
+   }
+  }
+ },
+ "security-safety": {
+  "roleId": "security-safety",
+  "directions": {
+   "安防巡查与风险识别": {
+    "capabilities": [
+     {
+      "id": "cap-security-patrol",
+      "name": "安防巡查与风险识别",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "安防",
+     "巡查",
+     "风险",
+     "security",
+     "patrol",
+     "risk"
+    ]
+   },
+   "出入与秩序管理": {
+    "capabilities": [
+     {
+      "id": "cap-security-order",
+      "name": "出入秩序与应急处置",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "出入",
+     "秩序",
+     "应急",
+     "押运",
+     "access control",
+     "order",
+     "emergency"
+    ]
+   }
+  }
+ },
+ "public-service": {
+  "roleId": "public-service",
+  "directions": {
+   "公共服务事务办理": {
+    "capabilities": [
+     {
+      "id": "cap-public-service",
+      "name": "公共服务事务办理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "公共服务",
+     "事务",
+     "办理",
+     "public service",
+     "administration",
+     "community"
+    ]
+   },
+   "社区/志愿活动组织": {
+    "capabilities": [
+     {
+      "id": "cap-community",
+      "name": "社区活动与政策执行",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "社区",
+     "志愿",
+     "活动",
+     "政策",
+     "community",
+     "volunteer",
+     "policy"
+    ]
+   }
+  }
+ },
+ "public-service-social-work": {
+  "roleId": "public-service-social-work",
+  "directions": {
+   "公共服务事务": {
+    "capabilities": [
+     {
+      "id": "cap-public-service",
+      "name": "公共服务事务办理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "公共服务",
+     "事务",
+     "办理",
+     "public service",
+     "administration",
+     "community"
+    ]
+   }
+  }
+ },
+ "public-health": {
+  "roleId": "public-health",
+  "directions": {
+   "疾病监测与防控操作": {
+    "capabilities": [
+     {
+      "id": "cap-public-health",
+      "name": "疾病监测与公共卫生宣教",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "公共卫生",
+     "疾病监测",
+     "防控",
+     "宣教",
+     "public health",
+     "surveillance",
+     "education"
+    ]
+   }
+  }
+ },
+ "human-resources": {
+  "roleId": "human-resources",
+  "directions": {
+   "招聘与人才配置": {
+    "capabilities": [
+     {
+      "id": "cap-recruitment",
+      "name": "招聘与人才配置",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "招聘",
+     "人才",
+     "配置",
+     "recruitment",
+     "talent",
+     "staffing"
+    ]
+   },
+   "绩效与薪酬管理": {
+    "capabilities": [
+     {
+      "id": "cap-performance-comp",
+      "name": "绩效与薪酬管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "绩效",
+     "薪酬",
+     "考核",
+     "performance",
+     "compensation",
+     "appraisal"
+    ]
+   },
+   "员工关系与组织发展": {
+    "capabilities": [
+     {
+      "id": "cap-employee-relations",
+      "name": "员工关系与组织发展",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "员工关系",
+     "组织发展",
+     "文化",
+     "employee relations",
+     "OD",
+     "culture"
+    ]
+   }
+  }
+ },
+ "administration": {
+  "roleId": "administration",
+  "directions": {
+   "行政事务与日程协调": {
+    "capabilities": [
+     {
+      "id": "cap-admin",
+      "name": "行政事务与日程协调",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "行政",
+     "日程",
+     "协调",
+     "administration",
+     "scheduling",
+     "coordination"
+    ]
+   },
+   "文书档案与信息管理": {
+    "capabilities": [
+     {
+      "id": "cap-doc-archive",
+      "name": "文书档案与信息管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "文书",
+     "档案",
+     "信息",
+     "documentation",
+     "archive",
+     "records"
+    ]
+   }
+  }
+ },
+ "project-manager": {
+  "roleId": "project-manager",
+  "directions": {
+   "项目计划与里程碑管理": {
+    "capabilities": [
+     {
+      "id": "cap-project-mgmt",
+      "name": "项目计划与交付治理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "项目",
+     "计划",
+     "里程碑",
+     "交付",
+     "project management",
+     "milestone",
+     "delivery"
+    ]
+   },
+   "风险与变更控制": {
+    "capabilities": [
+     {
+      "id": "cap-project-risk",
+      "name": "项目风险与变更控制",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "风险",
+     "变更",
+     "控制",
+     "risk",
+     "change control",
+     "issue"
+    ]
+   }
+  }
+ },
+ "management-consultant": {
+  "roleId": "management-consultant",
+  "directions": {
+   "管理咨询诊断": {
+    "capabilities": [
+     {
+      "id": "cap-consulting",
+      "name": "管理咨询诊断与方案",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "咨询",
+     "诊断",
+     "方案",
+     "consulting",
+     "diagnosis",
+     "strategy"
+    ]
+   }
+  }
+ },
+ "legal-counsel": {
+  "roleId": "legal-counsel",
+  "directions": {
+   "合同法律事务": {
+    "capabilities": [
+     {
+      "id": "cap-legal-contract",
+      "name": "合同与法律事务审核",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "合同",
+     "法律",
+     "审核",
+     "contract",
+     "legal",
+     "review"
+    ]
+   },
+   "法律纠纷与保密": {
+    "capabilities": [
+     {
+      "id": "cap-legal-dispute",
+      "name": "法律纠纷与保密服务",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "纠纷",
+     "诉讼",
+     "保密",
+     "dispute",
+     "litigation",
+     "confidential"
+    ]
+   }
+  }
+ },
+ "executive-management": {
+  "roleId": "executive-management",
+  "directions": {
+   "战略决策与资源配置": {
+    "capabilities": [
+     {
+      "id": "cap-exec-strategy",
+      "name": "战略决策与资源配置",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "战略",
+     "决策",
+     "资源",
+     "经营",
+     "strategy",
+     "decision",
+     "resource"
+    ]
+   }
+  }
+ },
+ "talent-management": {
+  "roleId": "talent-management",
+  "directions": {
+   "经纪人才管理": {
+    "capabilities": [
+     {
+      "id": "cap-talent-agent",
+      "name": "经纪与人才经营管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "经纪",
+     "人才",
+     "经营",
+     "talent agent",
+     "management",
+     "career"
+    ]
+   }
+  }
+ },
+ "management-trainee": {
+  "roleId": "management-trainee",
+  "directions": {
+   "轮岗学习与业务理解": {
+    "capabilities": [
+     {
+      "id": "cap-trainee",
+      "name": "轮岗学习与项目协助",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "管培",
+     "轮岗",
+     "学习",
+     "management trainee",
+     "rotation",
+     "development"
+    ]
+   }
+  }
+ },
+ "school-teacher": {
+  "roleId": "school-teacher",
+  "directions": {
+   "课程设计与学科教学法": {
+    "capabilities": [
+     {
+      "id": "cap-curriculum",
+      "name": "课程设计与学科教学法",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "课程",
+     "教学",
+     "教案",
+     "curriculum",
+     "teaching",
+     "lesson plan"
+    ]
+   },
+   "课堂评估与差异化教学": {
+    "capabilities": [
+     {
+      "id": "cap-classroom-assess",
+      "name": "课堂评估与差异化教学",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "评估",
+     "差异化",
+     "学情",
+     "assessment",
+     "differentiation",
+     "learning"
+    ]
+   },
+   "学生安全与家校沟通": {
+    "capabilities": [
+     {
+      "id": "cap-student-safety",
+      "name": "学生安全与家校沟通",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "学生安全",
+     "家校",
+     "沟通",
+     "student safety",
+     "parent",
+     "communication"
+    ]
+   }
+  }
+ },
+ "early-years-teacher": {
+  "roleId": "early-years-teacher",
+  "directions": {
+   "早期发展观察与游戏化学习": {
+    "capabilities": [
+     {
+      "id": "cap-early-years",
+      "name": "早期发展观察与游戏化学习",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "早教",
+     "幼儿",
+     "游戏",
+     "发展",
+     "early years",
+     "play",
+     "development"
+    ]
+   },
+   "保育与安全照护": {
+    "capabilities": [
+     {
+      "id": "cap-childcare",
+      "name": "保育安全与家园共育",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "保育",
+     "照护",
+     "家园",
+     "childcare",
+     "care",
+     "safety"
+    ]
+   }
+  }
+ },
+ "special-needs-teacher": {
+  "roleId": "special-needs-teacher",
+  "directions": {
+   "个别化教育计划与康复训练": {
+    "capabilities": [
+     {
+      "id": "cap-iep",
+      "name": "个别化教育计划与康复",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "特教",
+     "个别化",
+     "IEP",
+     "康复",
+     "special education",
+     "rehabilitation"
+    ]
+   },
+   "行为支持与无障碍教学": {
+    "capabilities": [
+     {
+      "id": "cap-behavior-support",
+      "name": "行为支持与无障碍教学",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "行为支持",
+     "无障碍",
+     "多专业",
+     "behavior support",
+     "accessibility",
+     "collaboration"
+    ]
+   }
+  }
+ },
+ "exam-prep-teacher": {
+  "roleId": "exam-prep-teacher",
+  "directions": {
+   "考纲拆解与备考课程设计": {
+    "capabilities": [
+     {
+      "id": "cap-exam-prep",
+      "name": "考纲拆解与备考课程",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "考纲",
+     "备考",
+     "升学",
+     "exam prep",
+     "syllabus",
+     "test prep"
+    ]
+   },
+   "模考诊断与提分反馈": {
+    "capabilities": [
+     {
+      "id": "cap-exam-diagnose",
+      "name": "模考诊断与提分反馈",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "模考",
+     "诊断",
+     "提分",
+     "mock exam",
+     "diagnosis",
+     "feedback"
+    ]
+   }
+  }
+ },
+ "instructional-designer": {
+  "roleId": "instructional-designer",
+  "directions": {
+   "课程目标与大纲设计": {
+    "capabilities": [
+     {
+      "id": "cap-instructional-design",
+      "name": "课程目标大纲与教材开发",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "教研",
+     "课程开发",
+     "大纲",
+     "教材",
+     "instructional design",
+     "curriculum development"
+    ]
+   }
+  }
+ },
+ "training-instructor": {
+  "roleId": "training-instructor",
+  "directions": {
+   "课程交付与演示": {
+    "capabilities": [
+     {
+      "id": "cap-training-delivery",
+      "name": "课程交付与实操辅导",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "培训",
+     "交付",
+     "实操",
+     "答疑",
+     "training",
+     "delivery",
+     "coaching"
+    ]
+   }
+  }
+ },
+ "education-management": {
+  "roleId": "education-management",
+  "directions": {
+   "教学运营与排期": {
+    "capabilities": [
+     {
+      "id": "cap-edu-management",
+      "name": "教学运营与师资质量",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "教学运营",
+     "师资",
+     "质量",
+     "education management",
+     "faculty",
+     "quality"
+    ]
+   }
+  }
+ },
+ "sports-coach": {
+  "roleId": "sports-coach",
+  "directions": {
+   "运动训练计划": {
+    "capabilities": [
+     {
+      "id": "cap-sports-coach",
+      "name": "运动训练与技术指导",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "教练",
+     "训练",
+     "运动",
+     "技术",
+     "coaching",
+     "training",
+     "technique"
+    ]
+   }
+  }
+ },
+ "counseling-psychology": {
+  "roleId": "counseling-psychology",
+  "directions": {
+   "心理咨询评估干预": {
+    "capabilities": [
+     {
+      "id": "cap-counseling",
+      "name": "心理咨询评估与干预",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "心理",
+     "咨询",
+     "评估",
+     "干预",
+     "counseling",
+     "psychology",
+     "intervention"
+    ]
+   }
+  }
+ },
+ "nursing-care": {
+  "roleId": "nursing-care",
+  "directions": {
+   "基础护理执行": {
+    "capabilities": [
+     {
+      "id": "cap-nursing",
+      "name": "基础护理与生命体征观察",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "护理",
+     "生命体征",
+     "护士",
+     "nursing",
+     "vital signs",
+     "patient care"
+    ]
+   },
+   "护理计划配合与上报": {
+    "capabilities": [
+     {
+      "id": "cap-nursing-plan",
+      "name": "护理计划与病情上报",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "护理计划",
+     "上报",
+     "交接班",
+     "nursing plan",
+     "handover",
+     "reporting"
+    ]
+   }
+  }
+ },
+ "clinical-practitioner": {
+  "roleId": "clinical-practitioner",
+  "directions": {
+   "诊断与鉴别": {
+    "capabilities": [
+     {
+      "id": "cap-clinical-diagnose",
+      "name": "诊断鉴别与治疗方案",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "诊断",
+     "鉴别",
+     "治疗",
+     "医嘱",
+     "diagnosis",
+     "treatment",
+     "clinical"
+    ]
+   },
+   "病历与随访": {
+    "capabilities": [
+     {
+      "id": "cap-medical-record",
+      "name": "病历管理与随访",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "病历",
+     "随访",
+     "病案",
+     "medical record",
+     "follow-up",
+     "documentation"
+    ]
+   }
+  }
+ },
+ "pharma-research": {
+  "roleId": "pharma-research",
+  "directions": {
+   "候选化合物设计/筛选": {
+    "capabilities": [
+     {
+      "id": "cap-drug-design",
+      "name": "候选化合物设计与筛选",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "药物",
+     "化合物",
+     "筛选",
+     "药效",
+     "drug design",
+     "compound",
+     "screening"
+    ]
+   },
+   "工艺与质量研究": {
+    "capabilities": [
+     {
+      "id": "cap-pharma-process",
+      "name": "药物工艺与质量研究",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "工艺",
+     "质量研究",
+     "制剂",
+     "pharmaceutical process",
+     "quality",
+     "formulation"
+    ]
+   }
+  }
+ },
+ "pharma-quality-reg": {
+  "roleId": "pharma-quality-reg",
+  "directions": {
+   "GMP 生产合规": {
+    "capabilities": [
+     {
+      "id": "cap-gmp",
+      "name": "GMP生产合规与注册",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "GMP",
+     "生产",
+     "注册",
+     "合规",
+     "manufacturing",
+     "regulatory"
+    ]
+   },
+   "警戒/不良事件监测": {
+    "capabilities": [
+     {
+      "id": "cap-pharmacovigilance",
+      "name": "药物警戒与不良事件",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "警戒",
+     "不良事件",
+     "药物安全",
+     "pharmacovigilance",
+     "adverse event",
+     "safety"
+    ]
+   }
+  }
+ },
+ "medical-affairs": {
+  "roleId": "medical-affairs",
+  "directions": {
+   "医学证据沟通": {
+    "capabilities": [
+     {
+      "id": "cap-medical-affairs",
+      "name": "医学证据沟通与学术",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "医学事务",
+     "学术",
+     "KOL",
+     "患教",
+     "medical affairs",
+     "evidence"
+    ]
+   }
+  }
+ },
+ "hospital-management": {
+  "roleId": "hospital-management",
+  "directions": {
+   "医疗质量与安全制度": {
+    "capabilities": [
+     {
+      "id": "cap-hospital-mgmt",
+      "name": "医疗质量与科室运营",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "医疗管理",
+     "质量",
+     "安全",
+     "科室",
+     "hospital management",
+     "quality",
+     "operations"
+    ]
+   }
+  }
+ },
+ "pharmacy-retail": {
+  "roleId": "pharmacy-retail",
+  "directions": {
+   "处方审核与调剂": {
+    "capabilities": [
+     {
+      "id": "cap-pharmacy",
+      "name": "处方审核调剂与用药咨询",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "处方",
+     "调剂",
+     "用药",
+     "药房",
+     "prescription",
+     "dispensing",
+     "pharmacy"
+    ]
+   }
+  }
+ },
+ "medical-device": {
+  "roleId": "medical-device",
+  "directions": {
+   "器械设计验证": {
+    "capabilities": [
+     {
+      "id": "cap-medical-device",
+      "name": "器械设计验证与维护",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "器械",
+     "设计验证",
+     "装机",
+     "注册",
+     "medical device",
+     "validation",
+     "maintenance"
+    ]
+   }
+  }
+ },
+ "allied-health": {
+  "roleId": "allied-health",
+  "directions": {
+   "康复/检验方案执行": {
+    "capabilities": [
+     {
+      "id": "cap-allied-health",
+      "name": "康复检验方案执行",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "康复",
+     "检验",
+     "治疗",
+     "allied health",
+     "rehabilitation",
+     "therapy"
+    ]
+   },
+   "患者沟通与记录": {
+    "capabilities": [
+     {
+      "id": "cap-patient-comm",
+      "name": "患者沟通与样本安全",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "患者沟通",
+     "样本",
+     "器械",
+     "patient communication",
+     "sample",
+     "safety"
+    ]
+   }
+  }
+ },
+ "aesthetic-practitioner": {
+  "roleId": "aesthetic-practitioner",
+  "directions": {
+   "术式评估与知情沟通": {
+    "capabilities": [
+     {
+      "id": "cap-aesthetic",
+      "name": "医美评估与无菌操作",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "医美",
+     "术式",
+     "无菌",
+     "知情",
+     "aesthetic",
+     "procedure",
+     "sterile"
+    ]
+   }
+  }
+ },
+ "product-manager": {
+  "roleId": "product-manager",
+  "directions": {
+   "需求与路线规划": {
+    "capabilities": [
+     {
+      "id": "cap-product-roadmap",
+      "name": "产品需求与路线规划",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "产品",
+     "需求",
+     "路线",
+     "product",
+     "roadmap",
+     "requirements"
+    ]
+   },
+   "交付协调与验收": {
+    "capabilities": [
+     {
+      "id": "cap-product-delivery",
+      "name": "产品交付协调与验收",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "交付",
+     "协调",
+     "验收",
+     "delivery",
+     "coordination",
+     "acceptance"
+    ]
+   },
+   "指标与效果复盘": {
+    "capabilities": [
+     {
+      "id": "cap-product-metrics",
+      "name": "产品指标与效果复盘",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "指标",
+     "效果",
+     "复盘",
+     "metrics",
+     "analytics",
+     "review"
+    ]
+   }
+  }
+ },
+ "auditor": {
+  "roleId": "auditor",
+  "directions": {
+   "审计准则与鉴证": {
+    "capabilities": [
+     {
+      "id": "cap-audit-standard",
+      "name": "审计准则与鉴证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "审计",
+     "鉴证",
+     "准则",
+     "audit",
+     "assurance",
+     "standards"
+    ]
+   },
+   "审计数据分析": {
+    "capabilities": [
+     {
+      "id": "cap-audit-analytics",
+      "name": "审计数据分析",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "审计数据",
+     "分析",
+     "抽样",
+     "audit analytics",
+     "sampling",
+     "CAAT"
+    ]
+   },
+   "风险评估与内控": {
+    "capabilities": [
+     {
+      "id": "cap-audit-risk",
+      "name": "风险评估与内控",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "风险",
+     "内控",
+     "评估",
+     "risk assessment",
+     "internal control",
+     "SOX"
+    ]
+   }
+  }
+ },
+ "electrical-power-energy-engineer": {
+  "roleId": "electrical-power-energy-engineer",
+  "directions": {
+   "电气/电力系统设计": {
+    "capabilities": [
+     {
+      "id": "cap-electrical-power",
+      "name": "电气电力系统设计",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "电气",
+     "电力",
+     "系统",
+     "electrical",
+     "power",
+     "system design"
+    ]
+   },
+   "能源/热管理分析": {
+    "capabilities": [
+     {
+      "id": "cap-energy-thermal",
+      "name": "能源热管理与设备调试",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "能源",
+     "热管理",
+     "调试",
+     "energy",
+     "thermal",
+     "commissioning"
+    ]
+   }
+  }
+ },
+ "esg-sustainability": {
+  "roleId": "esg-sustainability",
+  "directions": {
+   "ESG披露与可持续": {
+    "capabilities": [
+     {
+      "id": "cap-esg",
+      "name": "ESG披露与可持续发展",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "ESG",
+     "可持续",
+     "披露",
+     "碳",
+     "sustainability",
+     "carbon"
+    ]
+   }
+  }
+ },
+ "agri-forestry-fishery": {
+  "roleId": "agri-forestry-fishery",
+  "directions": {
+   "农林牧渔生产管理": {
+    "capabilities": [
+     {
+      "id": "cap-agri",
+      "name": "农林牧渔生产管理",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "农业",
+     "林业",
+     "畜牧",
+     "养殖",
+     "agriculture",
+     "farming",
+     "livestock"
+    ]
+   }
+  }
+ },
+ "standards-engineer": {
+  "roleId": "standards-engineer",
+  "directions": {
+   "标准化制定与验证": {
+    "capabilities": [
+     {
+      "id": "cap-standards",
+      "name": "标准化制定与验证",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "标准化",
+     "标准",
+     "验证",
+     "standardization",
+     "standards",
+     "validation"
+    ]
+   }
+  }
+ },
+ "other-specialist": {
+  "roleId": "other-specialist",
+  "directions": {
+   "安全研究": {
+    "capabilities": [
+     {
+      "id": "cap-safety-research",
+      "name": "安全研究与流程合规",
+      "priority": 1,
+      "status": "verified"
+     }
+    ],
+    "jdKeywords": [
+     "安全研究",
+     "流程",
+     "合规",
+     "safety research",
+     "process",
+     "compliance"
+    ]
+   }
+  }
+ }
+}

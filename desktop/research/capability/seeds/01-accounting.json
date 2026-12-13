@@ -1,0 +1,387 @@
+{
+ "family": "accounting",
+ "capabilities": [
+  {
+   "id": "cap-bank-recon",
+   "name": "银行对账与差异处理",
+   "jdKeywords": [
+    "对账",
+    "银行",
+    "出纳",
+    "资金",
+    "reconciliation",
+    "bank"
+   ],
+   "roles": [
+    {
+     "roleId": "accountant",
+     "direction": "出纳与资金记录",
+     "priority": 1
+    },
+    {
+     "roleId": "accounting-finance",
+     "direction": "结算与成本归集",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "银行对账单流水、企业银行存款日记账与总账银行存款科目、银行存款余额调节表、未达账项与差错明细。",
+    "method": "用余额调节表法加逐笔勾对：先按金额、日期、结算方式、摘要四要素把银行流水与账簿逐笔匹配，再对未匹配项按企业已收银行未收、企业已付银行未付、银行已收企业未收、银行已付企业未付四类未达账归集。适用于月度银行存款核对与多账户资金清查，工具为财务软件对账模块、网银流水导出与Excel勾对底稿。",
+    "judgment": "区分未达账与真实差错：未达账是收付时间差，看其是否在下期对账单出现并核销；真实差错是金额错、串户、重复入账或漏记，看记账凭证与原始单据是否一致。调节后银行对账单余额与企业账面余额相等、且每笔未达账有原始依据，才算通过。",
+    "internTask": "导出各账户银行流水与账簿，按四要素逐笔勾对并标记匹配或未匹配，编制银行存款余额调节表，把未匹配项登记到差异台账并附原始单据索引，跟进未达账在下期核销。",
+    "deliverable": "银行存款余额调节表、逐笔勾对底稿（含匹配规则与抽样记录）、未达账与差错差异台账。",
+    "metric": "核对笔数等于本期勾对的银行流水笔数；未匹配项关闭率等于已查明处理的未匹配项除以期初未匹配项总数乘100%；调节后差额等于调节后银行余额减企业账面余额，应为0。原始记录为银行流水、账簿与差异台账。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-2011.00",
+     "expect": [
+      "reconcile",
+      "records"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://corporatefinanceinstitute.com/resources/accounting/bank-reconciliation/",
+     "expect": [
+      "reconciliation",
+      "bank"
+     ],
+     "supports": [
+      "method",
+      "judgment",
+      "metric"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap-month-end-close",
+   "name": "月结关账与总账清理",
+   "jdKeywords": [
+    "月结",
+    "关账",
+    "总账",
+    "结账",
+    "month-end",
+    "close",
+    "general ledger"
+   ],
+   "roles": [
+    {
+     "roleId": "accountant",
+     "direction": "财务核算与总账",
+     "priority": 1
+    },
+    {
+     "roleId": "accounting-finance",
+     "direction": "财务核算与报表编制",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "总账各科目余额、试算平衡表、损益结转凭证、待摊预提费用明细、子模块账与关账检查清单。",
+    "method": "按关账清单顺序执行：先核对应收、应付、固定资产、存货等子模块与总账一致，再计提折旧摊销、预提待摊费用并做损益结转，最后跑试算平衡检查借贷合计相等。适用于月度与年度结账，工具为财务软件总账模块、关账checklist与Excel复核表。",
+    "judgment": "异常包括子账与总账不符、试算不平衡、跨期费用、科目余额方向异常（如资产类出现贷方余额）。区分是漏记凭证、科目用错还是会计期间错误，逐笔追溯到原始凭证。试算平衡、各科目余额方向正常、无未处理悬账，才算通过。",
+    "internTask": "按关账清单逐项核对子模块与总账余额，编制试算平衡表，标记异常科目并追查对应凭证，整理待摊预提计算表，归档关账检查记录。",
+    "deliverable": "月结关账检查清单、试算平衡表、科目异常追查记录、待摊预提计算底稿。",
+    "metric": "关账项完成率等于已完成关账检查项除以清单总项乘100%；异常科目数等于试算与方向检查发现的异常科目个数；子账总账差异笔数。原始记录为科目余额表、记账凭证与关账清单。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-2011.00",
+     "expect": [
+      "financial statements",
+      "analyze"
+     ],
+     "supports": [
+      "object",
+      "internTask",
+      "method"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "job-profile",
+     "url": "https://www.prospects.ac.uk/job-profiles/chartered-accountant",
+     "expect": [
+      "financial",
+      "reports"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "UK"
+    }
+   ]
+  },
+  {
+   "id": "cap-ar-aging",
+   "name": "应收账款核对与账龄分析",
+   "jdKeywords": [
+    "应收",
+    "账龄",
+    "对账",
+    "催收",
+    "accounts receivable",
+    "aging"
+   ],
+   "roles": [
+    {
+     "roleId": "accountant",
+     "direction": "财务报表与核对",
+     "priority": 2
+    },
+    {
+     "roleId": "accounting-finance",
+     "direction": "结算与成本归集",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "应收账款明细账、客户对账单、销售发票与回款记录、账龄分析表、坏账准备计算表。",
+    "method": "按客户逐笔核对应收明细与销售发票、回款核销，用账龄分析法按发票到期日把余额分桶（未到期、1-30、31-60、61-90、90天以上），再按各桶历史损失率计提坏账准备。适用于信用管理与催收，工具为ERP应收模块、Excel账龄模板与客户对账函。",
+    "judgment": "区分已回款未核销（银行已收但应收未冲）、争议扣款与真实逾期。逾期看是否超信用期且有催收记录，坏账看账龄桶与损失率是否匹配。客户对账回函一致、账龄分桶正确、坏账计提有依据，才算通过。",
+    "internTask": "导出应收明细按客户编制账龄分析表，逐笔核对发票与回款核销状态，发客户对账函并登记回函差异，按账龄桶计算坏账准备并附计算依据。",
+    "deliverable": "应收账款账龄分析表、客户对账差异台账、坏账准备计算底稿、催收记录表。",
+    "metric": "对账客户数等于本期发函或核对的客户数；逾期金额占比等于逾期应收除以应收总额乘100%；账龄90天以上余额；回函差异关闭率。原始记录为应收明细、发票、回款单与对账函。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-2011.00",
+     "expect": [
+      "receivable",
+      "records"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "job-profile",
+     "url": "https://www.prospects.ac.uk/job-profiles/chartered-accountant",
+     "expect": [
+      "financial",
+      "records"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "UK"
+    }
+   ]
+  },
+  {
+   "id": "cap-ap-three-way",
+   "name": "应付三单匹配与付款审核",
+   "jdKeywords": [
+    "应付",
+    "三单匹配",
+    "付款",
+    "发票",
+    "accounts payable",
+    "three-way match"
+   ],
+   "roles": [
+    {
+     "roleId": "accountant",
+     "direction": "财务核算与总账",
+     "priority": 2
+    },
+    {
+     "roleId": "accounting-finance",
+     "direction": "结算与成本归集",
+     "priority": 1
+    }
+   ],
+   "fields": {
+    "object": "采购订单PO、收货单GRN、供应商发票、应付账款明细账、付款申请单与容差规则。",
+    "method": "三单匹配：把供应商发票的数量、单价、金额与采购订单、收货单逐项核对，一致才挂账付款，差异按容差规则（金额容差、数量短装）处理。适用于采购付款内控，工具为ERP应付模块、三单匹配报表与付款审批流。",
+    "judgment": "区分价格差异（发票单价不等于订单价）、数量差异（发票量不等于收货量）、重复发票与未收货先开票。价格差查订单变更与合同，数量差查收货记录与短装索赔。三单一致或差异在容差内且有审批，才算通过。",
+    "internTask": "在ERP跑三单匹配报表，逐笔标记匹配或差异，对差异追查采购订单与收货单并登记差异台账，整理付款申请附件，跟进重复发票拦截。",
+    "deliverable": "三单匹配差异台账、付款审核底稿、重复发票拦截记录、容差处理审批单。",
+    "metric": "三单匹配笔数等于本期核对发票笔数；匹配通过率等于三单一致笔数除以核对总笔数乘100%；差异关闭率等于已处理差异除以发现差异乘100%；拦截重复发票张数。原始记录为PO、GRN、发票与匹配报表。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-2011.00",
+     "expect": [
+      "payable",
+      "records"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "job-profile",
+     "url": "https://www.prospects.ac.uk/job-profiles/chartered-accountant",
+     "expect": [
+      "financial",
+      "control"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "UK"
+    }
+   ]
+  },
+  {
+   "id": "cap-cost-allocation",
+   "name": "成本归集与分摊核算",
+   "jdKeywords": [
+    "成本核算",
+    "分摊",
+    "制造费用",
+    "成本会计",
+    "cost allocation",
+    "cost accounting"
+   ],
+   "roles": [
+    {
+     "roleId": "cost-management",
+     "direction": "成本核算与控制",
+     "priority": 1
+    },
+    {
+     "roleId": "accounting-finance",
+     "direction": "结算与成本归集",
+     "priority": 2
+    },
+    {
+     "roleId": "production-operations-manager",
+     "direction": "质量/成本/交付复盘",
+     "priority": 2
+    },
+    {
+     "roleId": "packaging-engineer",
+     "direction": "包装材质与成本核算",
+     "priority": 2
+    },
+    {
+     "roleId": "quantity-surveyor",
+     "direction": "成本复核与结算",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "生产成本明细（直接材料、直接人工、制造费用）、成本中心、分摊动因表、产品成本计算单、存货计价记录。",
+    "method": "先按成本中心归集直接材料与人工，再用分摊动因（生产工时、机器小时或产量）把制造费用分配到产品，用品种法、分批法或分步法计算单位成本。适用于制造业成本核算，工具为ERP成本模块、成本计算单与Excel分摊表。",
+    "judgment": "区分归集错误（费用记错成本中心）、动因失真（分摊基础与实际耗用不符）、在产品与完工产品划分错误。看分摊后各产品成本能否追溯到料工费原始记录、在产品约当产量是否合理。成本计算单料工费合计与总账生产成本一致，才算通过。",
+    "internTask": "按成本中心归集料工费原始数据，编制制造费用分摊表并核对动因数据，计算各产品单位成本，核对成本计算单与总账，标记异常分摊。",
+    "deliverable": "制造费用分摊表、产品成本计算单、成本中心归集底稿、料工费追溯记录。",
+    "metric": "归集成本中心数；分摊差异率等于分摊后制造费用减实际制造费用除以实际乘100%，应为0；单位成本核算产品数；成本与总账差异笔数。原始记录为领料单、工时记录、费用凭证与分摊表。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-2011.00",
+     "expect": [
+      "cost",
+      "analyze"
+     ],
+     "supports": [
+      "object",
+      "internTask",
+      "method"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "job-profile",
+     "url": "https://www.prospects.ac.uk/job-profiles/chartered-accountant",
+     "expect": [
+      "cost",
+      "management"
+     ],
+     "supports": [
+      "method",
+      "judgment"
+     ],
+     "region": "UK"
+    }
+   ]
+  },
+  {
+   "id": "cap-statement-tieout",
+   "name": "财务报表勾稽与披露核对",
+   "jdKeywords": [
+    "财务报表",
+    "勾稽",
+    "报表编制",
+    "附注",
+    "financial statements",
+    "tie-out"
+   ],
+   "roles": [
+    {
+     "roleId": "financial-analysis",
+     "direction": "财务报表与经营分析",
+     "priority": 1
+    },
+    {
+     "roleId": "accountant",
+     "direction": "财务报表与核对",
+     "priority": 1
+    },
+    {
+     "roleId": "accounting-finance",
+     "direction": "披露与税务合规",
+     "priority": 2
+    }
+   ],
+   "fields": {
+    "object": "资产负债表、利润表、现金流量表、科目余额表、报表附注、勾稽关系检查表与审定底稿。",
+    "method": "用勾稽关系核对三表：资产等于负债加权益、净利润结转未分配利润、现金流量表净增加额等于货币资金期末减期初、附表与主表对应；逐项把报表数追溯到科目余额表与审定底稿。适用于报表编制与审计复核，工具为报表系统、Excel勾稽模板与审定表。",
+    "judgment": "区分勾稽不平（公式或取数错）、科目重分类错误、披露遗漏与表间不一致。不平先查取数公式与科目映射，再查重分类调整。所有勾稽关系成立、报表数可追溯到审定余额、附注完整，才算通过。",
+    "internTask": "按勾稽检查表逐项核对三表关系，把报表项目追溯到科目余额表，标记不平项并查公式或重分类，整理附注披露核对记录。",
+    "deliverable": "报表勾稽检查表、报表项目追溯底稿、不平项追查记录、附注披露核对清单。",
+    "metric": "勾稽项通过率等于成立勾稽关系数除以检查总数乘100%；不平项数；追溯覆盖科目数。原始记录为科目余额表、审定底稿、报表与勾稽模板。"
+   },
+   "evidencePlan": [
+    {
+     "kind": "occupation-profile",
+     "url": "https://www.onetonline.org/link/summary/13-2011.00",
+     "expect": [
+      "financial statements",
+      "analyze"
+     ],
+     "supports": [
+      "object",
+      "internTask"
+     ],
+     "region": "US"
+    },
+    {
+     "kind": "doc",
+     "url": "https://corporatefinanceinstitute.com/resources/accounting/balance-sheet/",
+     "expect": [
+      "balance sheet",
+      "assets"
+     ],
+     "supports": [
+      "method",
+      "metric"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -69,6 +69,8 @@ public class BossController {
     /** POST - 启动Boss投递任务 */
     @PostMapping("/execute")
     public ResponseEntity<Map<String, Object>> executeBoss() {
+        String restriction = bossJobService.getStartRestriction();
+        if (restriction != null) return ResponseEntity.badRequest().body(Map.of("success", false, "status", "daily_policy_blocked", "message", restriction));
         if (bossJobService.isRunning()) {
             return ResponseEntity.ok(Map.of(
                     "status", "already_running",
@@ -89,6 +91,8 @@ public class BossController {
     public ResponseEntity<Map<String, Object>> startBoss() {
         Map<String, Object> response = new HashMap<>();
         try {
+            String restriction = bossJobService.getStartRestriction();
+            if (restriction != null) return ResponseEntity.badRequest().body(Map.of("success", false, "status", "daily_policy_blocked", "message", restriction));
             if (!playwrightManager.isLoggedIn("boss")) {
                 response.put("success", false);
                 response.put("message", "请先登录Boss直聘");
