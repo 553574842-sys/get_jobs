@@ -9,6 +9,7 @@ export type ResumeTemplate = {
 }
 
 export function templatePreviewImage(template: string) {
+  if (/^atlas-[0-9]{3}$/.test(template)) return publicPath(`/resume-template-previews/${template}.webp`)
   const files: Record<string, string> = templatePreviews
   const file = Object.hasOwn(files, template) ? files[template] : ''
   return file ? publicPath(`/resume-template-previews/${file}`) : null

@@ -76,3 +76,8 @@ button.option { text-align:start; }
 .optional { margin-left:7px; font-size:12px; color:hsl(var(--muted-foreground)); }
 .photoThumb { width:36px; height:48px; object-fit:cover; object-position:center 20%; border:1px solid hsl(var(--border)); border-radius:3px; }
 .photoError { margin-top:8px; color:hsl(var(--destructive)); font-size:13px; }
+
+.pickCard { display:flex; min-width:0; flex-direction:column; gap:6px }
+.pickCard > .option { flex:1; width:100% }
+.pickCard .name,.inline .option .name { overflow-wrap:anywhere; min-width:0; max-width:100% }
+.inline > label { margin-bottom:12px }

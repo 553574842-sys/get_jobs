@@ -1,0 +1,20 @@
+@page { margin:10mm 11mm; }
+body { font-size:10pt; line-height:1.2; }
+.image-template.reference-39 { font-family:'Times New Roman',SimSun,'Songti SC',serif; }
+.image-template.reference-39 p { line-height:1.2; margin-bottom:.7pt; }
+.image-template.reference-39 .project-point { margin-bottom:.7pt; }
+.image-template.reference-39 .resume-header p { font-family:'Times New Roman',SimSun,serif; line-height:1.25; font-size:9.3pt; }
+.image-template.reference-39 .resume-section h2 { margin:5pt 0 2pt; font-size:11.2pt; }
+.image-template.reference-39 .resume-section h3 { margin:3pt 0 1pt; line-height:1.2; }
+.image-template.reference-39 h4.experience-project { line-height:1.2; margin-bottom:1pt; }
+.image-template.reference-39 .entry-grid { grid-template-columns:minmax(0,1.25fr) minmax(0,1.3fr) auto; column-gap:7pt; }
+.image-template.reference-39 .entry-grid .entry-role { font-size:9.4pt; }
+.image-template.reference-39 .entry-grid .entry-date { font-size:9.3pt; }
+
+.image-template.reference-39 .project-point strong { font-size:1em; margin-right:0; }
+.image-template.reference-39 .resume-header p:last-of-type { font-size:9pt; }
+.image-template.reference-39 p.compact-section-label { font:700 11.2pt/1.2 'Microsoft YaHei',sans-serif; color:#425e77; border-bottom:1.1pt solid #425e77; margin:5pt 0 2pt; padding-bottom:2pt; break-after:avoid; }
+
+.image-template.reference-39 .resume-header p:last-of-type{margin-left:0;margin-right:24mm}
+
+.image-template.reference-39 .resume-header:not(.has-photo) p:last-of-type { margin-right:0; }

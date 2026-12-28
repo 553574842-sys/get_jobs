@@ -1,0 +1,77 @@
+.resume-document {
+    color: #222832;
+    --pale: color-mix(in srgb, var(--accent) 8%, white);
+}
+.resume-header { padding-bottom: 10pt; break-inside: avoid; }
+.resume-header h1 { color: inherit; margin: 0 0 6pt; }
+.resume-header p { font-size: .92em; margin-bottom: 2pt; }
+.resume-header.has-photo { position:relative; min-height:34mm; padding-right:29mm; }
+.resume-photo { position:absolute; right:0; top:0; width:24mm; height:32mm; object-fit:cover; object-position:center 20%; }
+.resume-section h2 {
+    color: var(--accent); margin: 13pt 0 6pt; font-size: 14pt; gap: 7pt;
+}
+.resume-section h2::after { border-color: color-mix(in srgb, var(--accent) 32%, white); }
+.resume-section .project-point strong { color: var(--accent); }
+.resume-section .project-meta { font-size: .83em; min-width: 0; }
+.resume-section .project-header > span:first-child { min-width: 0; }
+.header-center .resume-header, .header-center-top .resume-header,
+.header-curve .resume-header { text-align: center; }
+.header-top .resume-header, .header-center-top .resume-header {
+    border-top: 4pt solid var(--banner); padding-top: 10pt;
+}
+.header-band .resume-header, .header-curve .resume-header, .header-dark .resume-header {
+    background: var(--banner); color: white; padding: 13pt 15pt;
+}
+.header-curve .resume-header { border-radius: 0 0 50% 50% / 0 0 15% 15%; padding-bottom: 17pt; }
+.header-dark { background: #152235; color: #f0f3f9; }
+.header-dark .resume-content { padding: 0 13pt 12pt; }
+.header-dark .resume-section h3, .header-dark .project-meta { color: #e0e8f4; }
+.header-dark .resume-section h2::after { border-color: #74849c; }
+.heading-tint .resume-section h2 { background: var(--pale); border-left: 2pt solid var(--accent); padding: 2pt 6pt; }
+.heading-tint h2::after, .heading-simple h2::after { content: none; }
+.heading-under h2 { border-bottom: .5pt solid var(--accent); padding-bottom: 3pt; }
+.heading-under h2::after, .heading-center h2::after { content: none; }
+.heading-tag h2, .heading-arrow h2 { display: block; }
+.heading-tag h2 { width: fit-content; max-width: 100%; color: white; background: var(--accent); padding: 2pt 8pt; }
+.header-dark.heading-tag h2 { color: #152235; }
+.heading-arrow h2 { border-bottom: .5pt solid var(--accent); padding-bottom: 2pt; }
+.heading-arrow h2::before { content: '▸'; display: inline-block; margin-right: 5pt; }
+.heading-center h2 { display: block; text-align: center; border-bottom: .5pt solid var(--accent); padding-bottom: 3pt; }
+.heading-dot h2::before, .heading-ring h2::before {
+    content: ''; width: 6pt; height: 6pt; border: 1pt solid var(--accent); border-radius: 50%; flex: none;
+}
+.heading-dot h2::before { background: var(--accent); }
+.left, .right { display: grid; align-items: stretch; }
+.left { grid-template-columns: minmax(0, 24%) minmax(0, 1fr); }
+.right { grid-template-columns: minmax(0, 1fr) minmax(0, 24%); }
+.left .resume-header, .right .resume-header {
+    grid-row: 1; color: white; background: var(--banner); padding: 13pt 10pt; break-inside: auto;
+}
+.left .resume-header { grid-column: 1; }
+.right .resume-header { grid-column: 2; }
+.left .resume-header h1, .right .resume-header h1 { font-size: 22pt; }
+.left .resume-content, .right .resume-content { grid-row: 1; min-width: 0; }
+.left .resume-content { grid-column: 2; padding-left: 14pt; }
+.right .resume-content { grid-column: 1; padding-right: 14pt; }
+.left .resume-section:first-child h2, .right .resume-section:first-child h2 { margin-top: 0; }
+.timeline .resume-section { border-left: .55pt solid var(--accent); padding-left: 11pt; position: relative; }
+.timeline h3 { position: relative; }
+.timeline h3::before {
+    content: ''; position: absolute; top: .48em; left: -13.3pt; width: 4pt; height: 4pt;
+    background: var(--accent); border-radius: 50%;
+}
+.timeline .project-header { justify-content: start; }
+.timeline .project-meta { order: -1; text-align: left; flex: 0 1 27%; border-right: .5pt solid #ccd0d7; padding-right: 6pt; }
+.cards { background: var(--pale); }
+.cards .resume-content { padding: 0 8pt 8pt; }
+.cards .resume-section, .framed .resume-section {
+    background: white; margin-top: 6pt; padding: 5pt 8pt 4pt; box-decoration-break: clone;
+}
+.cards .resume-section { border-radius: 4pt; }
+.framed .resume-section { border: .6pt solid #808692; }
+.cards .resume-section h2, .framed .resume-section h2 { margin-top: 1pt; }
+.gutter .resume-section { position: relative; margin: 12pt 0 0; padding: 1pt 0 1pt 79pt; min-height: 22pt; }
+.gutter .resume-section h2 {
+    position: absolute; top: 0; left: 0; display: block; width: 72pt; margin: 0; padding: 0 5pt 0 0;
+    border: 0; border-right: .6pt solid var(--accent); font-size: 11pt;
+}

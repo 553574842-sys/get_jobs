@@ -179,7 +179,8 @@ public class ResumePdfService {
     private static String html(String title, String content, Layout layout, boolean formatDraftLists, String webActions) {
         if (layout == null) layout = DEFAULT_LAYOUT;
         var template = ResumeTemplates.find(layout.template());
-        boolean reference = template.reference() || layout.photo() != null;
+        var atlas = ResumeAtlas.find(layout.template());
+        boolean reference = atlas != null || template.reference() || layout.photo() != null;
         boolean imageTemplate = ResumeImageTemplates.supports(template.id());
         boolean web = webActions != null;
         boolean explicitHeadings = reference || web;
@@ -294,7 +295,7 @@ public class ResumePdfService {
                     .append("</").append(tag).append('>');
         }
         if (sectionOpen) body.append("</section>");
-        String page = reference
+        String page = atlas != null ? ResumeAtlas.page(atlas, header.toString(), body.toString(), layout.photo()) : reference
                 ? "<div class=\"resume-document " + template.layout() + " header-" + template.header()
                   + " heading-" + template.heading() + (imageTemplate ? " image-template " + template.id() : "")
                   + "\" style=\"--accent:" + template.accent() + ";--banner:"
@@ -329,6 +330,7 @@ public class ResumePdfService {
                 """ + layoutCss(layout) + (reference ? REFERENCE_CSS : "") + SECTION_CSS + (web ? WEB_CSS : "")
                 + (template.id().equals("reference-39") ? COMPACT_BLUE_CSS : "")
                 + (imageTemplate ? ResumeImageTemplates.css() : "")
+                + (atlas == null ? "" : ResumeAtlas.css(atlas))
                 + "</style></head><body>" + page + "</body></html>";
     }
 

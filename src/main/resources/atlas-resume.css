@@ -1,0 +1,351 @@
+.atlas {counter-reset:chapter; color:#232931; --soft:color-mix(in srgb,var(--accent) 8%,white); --edge:color-mix(in srgb,var(--accent) 37%,white); --rule:.65pt solid var(--edge); --air:calc(var(--gap)*.66); --ink:var(--accent)}
+.atlas * {box-sizing:border-box; min-width:0; overflow-wrap:anywhere}
+.atlas.f-serif {font-family:Georgia,SimSun,serif}
+.atlas .resume-header {position:relative; padding:3pt 0 7pt; border-bottom:1pt solid var(--ink); color:inherit; break-inside:avoid}
+.atlas .resume-header h1 {font-size:var(--name); line-height:1.1; margin:0 0 4pt; color:inherit}
+.atlas .role {font:600 11pt/1.2 Arial,'Microsoft Yahei',sans-serif; display:inline-block; vertical-align:middle; border-left:1px solid; padding-left:7pt; margin-left:7pt}
+.atlas .resume-header p {font-size:.88em; margin:0 0 1pt; line-height:1.34}
+.atlas .resume-header.has-photo {min-height:22mm; padding-right:21mm}
+.atlas .resume-photo {height:20mm;width:16mm;top:1mm;right:1mm;object-fit:cover;object-position:50% 20%}
+.atlas.photo-ring .resume-photo {border-radius:50%;height:17mm;width:17mm;outline:2pt solid var(--edge)}
+.atlas.photo-square .resume-photo {height:18mm;width:18mm}
+.atlas.photo-arch .resume-photo {border-radius:9mm 9mm 0 0;border:var(--rule);padding:2pt}
+.atlas:is(.m-left,.m-columns,.m-reverse) .resume-header.has-photo {padding-left:22mm;padding-right:4pt}
+.atlas:is(.m-left,.m-columns,.m-reverse) .resume-photo {left:1mm;right:auto}
+.atlas.m-reverse .resume-header {text-align:right}
+.atlas:is(.m-center,.m-portrait) .resume-header {text-align:center}
+.atlas.m-center .resume-header.has-photo {padding-left:21mm}
+.atlas.m-portrait .resume-header {display:flex;flex-direction:column;align-items:center;padding:0 0 4pt}
+.atlas.m-portrait .resume-photo {order:-1;position:static;width:14mm;height:15mm;margin-bottom:4pt}
+.atlas:is(.m-split,.m-columns) .resume-header {display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.3fr);column-gap:12pt;align-content:center}
+.atlas:is(.m-split,.m-columns) h1 {grid-row:span 4;border-right:var(--rule);align-self:center;color:var(--ink)}
+.atlas:is(.m-split,.m-columns,.m-poster,.m-rail) .role {display:block;margin:4pt 0 0;padding:0;border:none}
+.atlas.m-columns .resume-header p {text-align:right}
+.atlas:is(.m-wash,.m-band,.m-registry,.m-poster,.m-plate,.m-slice) .resume-header {padding-top:8pt;padding-left:10pt;padding-bottom:8pt}
+.atlas.m-wash .resume-header {background:var(--soft);border-left:3pt solid var(--ink);border-bottom:0}
+.atlas.m-plate h1 {border-left:4pt solid var(--ink);width:fit-content;max-width:100%;padding:3pt 20pt 3pt 7pt;background:var(--soft)}
+.atlas.m-slice .resume-header {background:linear-gradient(115deg,var(--soft) 54%,transparent 54%)}
+.atlas.m-band .resume-header {background:var(--banner);color:var(--on);border:0}
+.atlas.m-registry .resume-header {border:1px solid var(--ink);padding-bottom:0}
+.atlas.m-registry .resume-header p {padding:2pt 0;border-top:var(--rule)}
+.atlas.m-poster h1 {font-size:32pt;letter-spacing:-.03em}
+.atlas .resume-section h2 {margin:var(--air) 0 3pt;line-height:1.26;font-size:1.14em;color:var(--ink);gap:6pt;counter-increment:chapter;break-after:avoid}
+.atlas .resume-section h2:after {content:none}
+.atlas .resume-section h3 {margin:4pt 0 1pt;font-size:1.04em;line-height:1.29}
+.atlas .resume-section h4 {margin:2pt 0;font-size:1em;line-height:1.25}
+.atlas .resume-section p {margin-bottom:1pt}
+.atlas .resume-section>:last-child {margin-bottom:0}
+.atlas .resume-content>p:first-child {margin:5pt 0 3pt;line-height:1.38}
+.atlas .project-header {display:flex;align-items:baseline;gap:5pt;flex-wrap:wrap}
+.atlas .project-header .position {font-size:.92em;font-weight:500;flex:1 1 22%}
+.atlas .project-header .project-meta {font-size:.86em;font-weight:400;max-width:60%;color:inherit;margin-left:auto}
+.atlas .separator {display:none}
+.atlas.e-inline .project-header {justify-content:flex-start}
+.atlas.e-inline .position {flex:0 1 auto;border-left:var(--rule);padding-left:6pt}
+.atlas.e-split .project-header .position {text-align:center;font-weight:600}
+.atlas.e-dateFirst .project-header .project-meta {order:-1;flex:0 0 23%;text-align:left;margin-left:0;border-right:var(--rule);padding-right:5pt;color:var(--ink)}
+.atlas.e-stacked .project-header {row-gap:1pt}
+.atlas.e-stacked .project-header .position {order:3;flex:1 0 100%;font-style:italic;color:var(--ink)}
+.atlas.e-rule .project-header {border-bottom:var(--rule);padding-bottom:2pt}
+.atlas.e-rule .project-header .project-meta {font-family:Consolas,monospace}
+.atlas:is(.s-rule,.s-double) h2 {border-bottom:.8pt solid currentColor;padding-bottom:2pt}
+.atlas.s-double h2 {border-bottom:2.4pt double;justify-content:center}
+.atlas.s-line .resume-section h2:after {content:"";border-top:var(--rule);flex:1}
+.atlas.s-bracket h2 {border-left:2pt solid;border-bottom:var(--rule);padding-left:6pt}
+.atlas.s-dash h2:before {content:"";flex:none;width:14pt;border-top:2pt solid}
+.atlas:is(.s-number,.s-register) h2:before {content:counter(chapter,decimal-leading-zero);font:bold 10pt/1.3 Georgia;border-right:var(--rule);padding-right:6pt}
+.atlas:is(.s-tab,.s-label,.s-block) h2 {color:white;background:var(--accent);padding:2pt 6pt;font-size:1em}
+.atlas:is(.s-tab,.s-label) h2 {width:fit-content;max-width:100%}
+.atlas.s-tab h2 {border-radius:0 7pt 0 0}
+.atlas.s-tint h2 {padding:3pt 6pt;border-left:2pt solid;background:var(--soft)}
+.atlas.s-underline h2 {width:fit-content;max-width:100%;border-bottom:2pt solid}
+.atlas.s-caps h2 {justify-content:center;letter-spacing:.09em;font-variant:small-caps}
+.atlas:is(.s-dot,.s-marker,.s-icon) h2:before {content:"";width:6pt;height:6pt;background:currentColor;flex:none;border-radius:50%}
+.atlas.s-marker h2:before {border-radius:0;transform:rotate(45deg)}
+.atlas.s-icon h2:before {content:counter(chapter);font:600 8pt/14pt Arial;text-align:center;width:14pt;height:14pt;color:white;background:var(--accent)}
+.atlas.b-indent .resume-section p {padding-left:8pt}
+.atlas.b-cards .resume-section {margin:6pt 0;padding:1pt 8pt 5pt;border:var(--rule);border-radius:5pt;box-decoration-break:clone}
+.atlas.b-ruled .resume-section+.resume-section {margin-top:5pt;border-top:var(--rule)}
+.atlas.b-track .resume-section {border-left:var(--rule);padding-left:10pt}
+.atlas.b-track h3:before {content:"";width:5pt;height:5pt;display:inline-block;background:var(--ink);border-radius:50%;margin:0 5pt 0 -13pt;flex:none}
+.atlas.b-hang .resume-section p {margin-left:12pt;text-indent:-7pt}
+.atlas.b-lead .resume-section h3 {color:var(--ink);padding-left:6pt;border-left:2pt solid}
+.atlas.b-line .resume-section h3 {border-top:var(--rule);padding-top:3pt}
+.atlas.b-dots .resume-section h3 {border-bottom:1pt dotted var(--edge);padding-bottom:2pt}
+.atlas.b-shade .resume-section h3 {padding:2pt 4pt;background:var(--soft)}
+.atlas.b-marker .resume-section h3:before {content:"";display:inline-block;width:4pt;height:7pt;border-left:3pt solid var(--ink)}
+.atlas.a-axis .resume-section {border-left:1px solid var(--edge);padding-left:13pt}
+.atlas.a-axis.s-dot h2 {margin-left:-16.5pt}
+.atlas.a-index .resume-section {display:flow-root;padding:1pt 0 0 20%;margin-top:var(--air);border-top:var(--rule)}
+.atlas.a-index h2 {float:left;margin:4pt 0 0 -25%;width:22%;font-size:.95em;display:block}
+.atlas.a-mix aside {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172pt),1fr));gap:0 10pt;padding:0 7pt 5pt;margin-top:5pt;background:var(--soft)}
+.atlas.a-mix.mode-footer aside {background:transparent;border-top:1pt solid var(--accent);padding:0}
+.atlas.a-form .resume-section {border:var(--rule);margin-top:5pt}
+.atlas.a-form .resume-section>* {margin:0;padding:2pt 5pt;border-bottom:var(--rule)}
+.atlas.a-form h2 {background:var(--soft)}
+.atlas.b-grid h3 {background:linear-gradient(90deg,var(--soft) 0 30%,transparent 30%)}
+.atlas.side .rail .resume-header {display:flex;flex-direction:column;padding:2pt 0 8pt;min-height:0;color:inherit;background:none}
+.atlas.side .rail .resume-header h1 {font-size:min(20pt,var(--name));color:inherit;border:0}
+.atlas.side .rail .resume-photo {position:static;order:-1;margin-bottom:6pt;max-width:100%}
+.atlas.side.mode-profile .rail .resume-header {align-items:center;text-align:center}
+.atlas.side.solid .rail {background:var(--accent);color:white;--ink:white;--edge:#ffffff82;--soft:#ffffff18}
+.atlas.side.solid .rail :is(h2,h3,h4,p,strong,span){color:white}
+.atlas.side.solid .rail h2 {border-bottom:var(--rule);padding-bottom:3pt}
+.atlas.trim-paper {background:#fbf8ef;padding:8pt;border:var(--rule)}
+.atlas.trim-ledger .resume-header {border-top:1.4pt solid var(--ink);border-bottom:2pt double var(--ink)}
+.atlas.trim-copper .resume-section {border-left:1pt solid var(--edge);padding-left:9pt}
+.atlas.trim-duotone .rail {background:linear-gradient(165deg,var(--soft),color-mix(in srgb,var(--accent) 21%,white))}
+.atlas.trim-duotone.solid .rail {background:linear-gradient(160deg,var(--accent),#28243f)}
+.atlas.trim-notch .resume-header {border-left:5pt solid var(--ink);padding-left:10pt}
+.atlas.trim-notch.m-left .resume-header.has-photo {padding-left:24mm}
+.atlas.trim-stripe {border-top:3pt solid var(--accent)}
+.atlas.trim-slab .resume-header {border-bottom:3pt solid var(--ink)}
+.atlas.trim-wave,.atlas.trim-flora,.atlas.d-mist {padding:9pt;background:linear-gradient(140deg,var(--soft),white 43%,var(--soft))}
+.atlas.d-frame {border:var(--rule);padding:7pt}
+.atlas.atlas-008 h1 {border-radius:20pt}
+.atlas.atlas-012 .resume-header {border-bottom:1pt solid #222}
+.atlas.atlas-024 .rail {padding-top:28pt}
+.atlas.atlas-029 .rail h1 {background:var(--ink);color:white!important;padding:7pt}
+.atlas.atlas-036 .resume-header {border-block:2pt solid var(--ink)}
+.atlas.atlas-037 .resume-header {text-align:right}
+.atlas.atlas-044 h1 {font-size:32pt;letter-spacing:.1em}
+.atlas.atlas-047 .resume-section {border:none}
+.atlas.atlas-049 .rail {background:#dce9de}
+.atlas.atlas-089 .rail {background:linear-gradient(#ecd8f4,#dcc6f6)}
+.atlas.atlas-108 .project-header .project-meta {color:#006c70;font-weight:bold}
+.atlas.atlas-127 .rail {background:#258880}
+.atlas.atlas-140 .rail {border-right:1pt dashed var(--edge)}
+.atlas.atlas-170 .rail {background:#fff3d9;text-align:right}
+.atlas.atlas-192 .rail {background:#c6efbc}
+.atlas.atlas-206 {border-bottom:5pt solid var(--accent)}
+.atlas.atlas-213 .resume-header {text-align:center}
+.atlas.atlas-215 {border-bottom:5pt solid black}
+.atlas.atlas-264 .resume-header {background:linear-gradient(115deg,#490444,#8d1e76);color:white}
+.atlas.atlas-266 {background:radial-gradient(ellipse at left 15%,#f8e6dc,transparent 35%),radial-gradient(ellipse at right 50%,#faeadd,transparent 36%)}
+.atlas.atlas-278 .resume-header {background:#ffdf47;padding-left:24mm}
+.atlas.atlas-278 .resume-photo {left:0;top:0;width:21mm;height:100%}
+.atlas.atlas-281 {border-radius:18pt;background:radial-gradient(ellipse at 100% 0,#9bbede 0 6%,transparent 6.2%),radial-gradient(ellipse at 10% 100%,#e7d7df,transparent 27%)}
+.atlas.atlas-282 {background:linear-gradient(130deg,#e4f3f1,#fff5eb 50%,#f5eafa)}
+.atlas.atlas-283 {background:radial-gradient(ellipse at 4% 4%,#ead0b2 0 7%,transparent 7.2%),radial-gradient(ellipse at 91% 99%,#d8e3c2,transparent 30%),#f9f4e8}
+.atlas.atlas-284 {background:radial-gradient(ellipse at 55% 17%,#ffb8d4 0 12%,transparent 12.2%),radial-gradient(ellipse at 66% 30%,#b3ffd9 0 17%,transparent 17.2%),radial-gradient(ellipse at 39% 44%,#b0edff 0 16%,transparent 16.2%)}
+@media screen and (max-width:600px){
+ .atlas.side,.atlas.a-mix aside {display:block}
+ .atlas:is(.a-duo,.a-spread) main {columns:1}
+ .atlas.side main {padding:0}
+}
+
+/* Keep the index gutter independent of the frame; avoid splitting compact summaries at the page edge. */
+.atlas.trim-copper.a-index .resume-section {padding-left:20%;border-left:0}
+.atlas.trim-copper.a-index h2 {border-right:1pt solid var(--edge);padding-right:3pt}
+.atlas.a-mix aside {break-inside:avoid}
+.atlas.atlas-214 main section:last-child {break-inside:avoid}
+.atlas.atlas-214 h2:before {background:#12181c}
+.atlas.atlas-214 .resume-section+.resume-section {border-top:1pt solid #222}
+.atlas.atlas-047 h1 {font-family:Georgia,SimSun,serif}
+.atlas.atlas-047 .resume-section {padding-left:20pt}
+.atlas.atlas-047 h2:before {margin-left:-20pt}
+.atlas.atlas-108 .resume-section {border-left:0;padding-left:0}
+.atlas.atlas-108 .project-header .project-meta {flex-basis:18%;border-right:none}
+.atlas.atlas-108 .project-header:before {margin-left:0;order:0}
+.atlas.atlas-108 .project-header~:is(p,h4) {margin-left:20%;border-left:var(--rule);padding-left:6pt}
+.atlas.atlas-108 h2 {border-bottom:var(--rule);padding-bottom:3pt}
+.atlas.atlas-108 header {border:0}
+.atlas.atlas-108 h1 .role {display:inline-block;margin-left:7pt}
+.atlas.atlas-108 header p {border-left:var(--rule);padding-left:8pt}
+.atlas.atlas-108 h1 {border:0}
+.atlas.atlas-108 h2:before {display:none}
+.atlas.atlas-108 .education-school~p {margin-left:0}
+.atlas.atlas-050 .project-header .project-meta {background:var(--soft);padding:2pt 3pt}
+.atlas.atlas-050 .project-header~p {margin-left:12pt}
+.atlas.atlas-171 .resume-header {background:#20382d;color:white;border-bottom:3pt solid #c1b36b}
+.atlas.atlas-171 .resume-header h1 {color:#f7d770}
+.atlas.atlas-171 .resume-photo {width:24mm;height:24mm;top:2mm;right:2mm}
+.atlas.atlas-171 .has-photo {min-height:28mm;padding-right:29mm}
+.atlas.atlas-213 .resume-header {background:#35373a;color:white}
+.atlas.atlas-215 .resume-header {background:#141414;color:white;text-align:center}
+.atlas.atlas-215 .rail {background:#f2f2f2;color:#212121;--ink:#161616;--edge:#909090}
+.atlas.atlas-215 .rail :is(h2,h3,h4,p,strong,span){color:#212121}
+.atlas.atlas-215 .rail h2 {border-bottom:1.4pt solid black}
+.atlas.atlas-215 .resume-header .resume-photo {object-fit:cover;outline:3pt solid white}
+.atlas.atlas-062 .rail,.atlas.atlas-264 .rail {background:#f8f5f4;color:#292327;--ink:var(--accent);--edge:#cabecc;--soft:#eee7ed}
+.atlas:is(.atlas-062,.atlas-264).solid .rail :is(h2,h3,h4,p,strong,span){color:inherit}
+.atlas:is(.atlas-062,.atlas-264).solid .rail h2 {color:var(--accent);border-bottom:var(--rule)}
+.atlas.atlas-061 .rail {background:linear-gradient(#372154 0 35mm,#e1d8ee 35mm);color:#2b1636;--ink:#372154;--soft:white;--edge:#9e8dbb}
+.atlas.atlas-061 .rail :is(h2,h3,h4,p,strong,span) {color:inherit}
+.atlas.atlas-061 .rail .resume-header {background:#372154;color:white;padding:6pt;margin:-8pt -8pt 9pt}
+.atlas.atlas-061 .rail h2 {border-bottom:var(--rule)}
+.atlas.atlas-063 .rail {background:#f9e6ec;color:#4c2535;--ink:#9d284c;--soft:white;--edge:#cd9bab}
+.atlas.atlas-063 .rail :is(h2,h3,h4,p,strong,span) {color:inherit}
+.atlas.atlas-063 .rail .resume-header {background:#a32952;color:white;margin:-8pt -8pt 8pt;padding:8pt}
+.atlas.atlas-063 .rail h2 {border-bottom:var(--rule)}
+.atlas.atlas-064 .rail {background:#e3efe6}
+.atlas.atlas-071 .resume-header {background:linear-gradient(90deg,white 0 23mm,#8f4359 23mm);color:white;padding:6pt 8pt 6pt 26mm}
+.atlas.atlas-127 .resume-section h3 {background:none}
+.atlas.atlas-139 .resume-header,.atlas.atlas-141 .resume-header {background:#253a50;text-align:center;color:white}
+.atlas.atlas-140 .resume-header {border-top:3pt solid var(--ink)}
+.atlas.atlas-164 h2 {background:#bceceb;border-block:1pt solid #127876}
+.atlas.atlas-192 .rail {border-right:2pt solid #43964f}
+.atlas.atlas-244 .rail {background:#dbf1ef}
+.atlas.atlas-276 .resume-header {padding-left:25mm}
+.atlas.atlas-276 .resume-photo {right:auto;left:0;top:0;width:21mm;height:100%}
+.atlas.atlas-280 .resume-header {background:#b01f2d;color:white;padding-left:24mm}
+.atlas.atlas-280 .resume-photo {left:3mm;right:auto;top:2mm}
+.atlas.atlas-281 h1 {color:#123a69;font-size:30pt}
+.atlas.atlas-281 .resume-photo {width:30mm;height:30mm;object-position:center top;border-radius:0 0 50% 50%}
+.atlas.atlas-281 .has-photo {padding-right:34mm;min-height:33mm}
+.atlas.atlas-283 h1 {font-family:Georgia,SimSun,serif}
+.atlas.atlas-283 .resume-section h2 {text-align:center;border-bottom:1pt solid #ae623b}
+.atlas.atlas-284 {background-size:100% 250mm;background-repeat:repeat-y}
+.atlas.atlas-284 h1 {font-size:37pt;letter-spacing:.05em;font-weight:500}
+.atlas.atlas-284 .resume-header {border:none}
+.atlas.atlas-284 .resume-header p {text-align:right;font-size:1.14em}
+.atlas.a-form .project-header {display:grid;grid-template-columns:minmax(0,28%) 1fr minmax(0,23%);gap:0}
+.atlas.a-form .project-header span {max-width:100%;padding:2pt 3pt;margin:0}
+.atlas.a-form .project-header .position {border-inline:var(--rule)}
+.atlas.a-form .project-header .project-meta {grid-column:3;order:3}
+.atlas.a-form .resume-header h1 {font:600 19pt/1.5 SimSun,serif;letter-spacing:.12em}
+.atlas.a-form .resume-header p {display:block;border-top:var(--rule);padding:2pt 3pt}
+.atlas.a-form .resume-section h2 {justify-content:center;border-bottom:1pt solid var(--ink)}
+.atlas.atlas-099 .resume-photo,.atlas.atlas-154 .resume-photo {border:1pt dashed var(--ink);border-radius:0}
+.atlas.atlas-113 h1,.atlas.atlas-306 h1 {text-align:center}
+.atlas.atlas-154 .resume-header {padding-right:25mm}
+.atlas.atlas-156 h1 {grid-column:1/-1}
+.atlas.atlas-203 .resume-header {border-block:2pt solid var(--ink)}
+.atlas.atlas-247 h2 {color:#123e64;text-align:left}
+.atlas.atlas-306 .resume-section {border:1pt solid #353535}
+.atlas.atlas-306 .resume-section>p {padding-left:17%;background:linear-gradient(90deg,#fafafa 0 15%,#9a9a9a 15% calc(15% + .5pt),white calc(15% + .5pt))}
+
+@media print {
+ .atlas .resume-section p {break-inside:avoid}
+ .atlas .project-header,.atlas .resume-section h2 {break-inside:avoid;break-after:avoid}
+}
+.atlas.s-num h2:before {content:counter(chapter,decimal-leading-zero);font:bold 10pt Georgia}
+.atlas.side .rail .role {display:block;border:0;padding:0;margin:4pt 0}
+.atlas.a-form .project-header .project-meta {flex-basis:auto}
+.atlas.side .rail .project-header {display:block}
+.atlas.side .rail .project-header>span {display:block;max-width:100%;text-align:left}
+/* The tracks only cover paired sections. Later chapters recover the entire measure. */
+.atlas .pair {display:grid;grid-template-columns:var(--tracks);column-gap:14pt;align-items:start}
+.atlas:is(.a-right,.a-duo) .pair {grid-template-columns:var(--reverse)}
+.atlas .pair>.rail {grid-column:1;grid-row:1;font-size:.94em;padding:8pt}
+.atlas :where(.pair>.rail) {background:var(--soft)}
+.atlas .pair>main {grid-column:2;grid-row:1}
+.atlas:is(.a-right,.a-duo) .pair>.rail {grid-column:2}
+.atlas:is(.a-right,.a-duo) .pair>main {grid-column:1}
+.atlas .lead {margin:5pt 0 7pt}
+.atlas.side.panel-open .pair>.rail {background:transparent;color:inherit;padding:0}
+.atlas.side.panel-frame .rail {border:var(--rule);background:transparent}
+.atlas.side.panel-twin .pair>* {background:var(--soft);padding:7pt;align-self:stretch}
+.atlas.side:is(.divider-rule,.divider-axis) .pair>main {border-left:var(--rule);padding-left:9pt;margin-left:-7pt}
+.atlas.side.a-right.divider-rule .pair>main {border-left:none;border-right:var(--rule);padding:0 9pt 0 0;margin:0 -7pt 0 0}
+.atlas .pair .rail h2 {font-size:1.06em}
+.atlas .pair .rail .project-header>span {padding:0;border:none}
+.atlas.side .pair>.rail .resume-header {padding-left:0;padding-right:0}
+.atlas .pair>.rail>aside>.resume-section:first-child>h2 {margin-top:0}
+.atlas .pair>.rail>header+aside {margin-top:8pt}
+.atlas.side .pair>main>.resume-section:first-child h2 {margin-top:0}
+.atlas.long-copy {--air:4pt}
+.atlas.long-copy .resume-section p {margin-bottom:.5pt}
+.atlas.long-copy .resume-section p {break-inside:avoid}
+/* Keep a short closing pair together without pushing an entire project chapter to a new page. */
+.atlas.long-copy:not(.side) main>.resume-section:last-child,
+.atlas.long-copy:not(.side) main>.resume-section:nth-last-child(2):not(:has(.project-header)) {break-inside:avoid}
+.atlas.long-copy:not(.side) main>.resume-section:nth-last-child(2):not(:has(.project-header)) {break-after:avoid}
+.atlas.long-copy .continuation>.resume-section:last-child:has(.project-header) .project-header:last-of-type,
+.atlas.long-copy .continuation>.resume-section:last-child:has(.project-header) .project-header:last-of-type~p:not(:last-child) {break-after:avoid}
+.atlas.long-copy .continuation>.resume-section:not(:has(.project-header)) {break-inside:avoid}
+.atlas.long-copy .pair .resume-section:last-child {break-inside:auto}
+.atlas.long-copy .project-header {row-gap:0;column-gap:4pt}
+.atlas.long-copy .resume-section h2 {margin-bottom:2pt}
+.atlas.long-copy .resume-section h3 {margin-top:3pt}
+.atlas.long-copy .resume-section h2+h3 {margin-top:0}
+.atlas.long-copy .resume-section h3+p {break-before:avoid}
+.atlas:is(.atlas-008,.atlas-019,.atlas-032,.atlas-038,.atlas-039,.atlas-154,.atlas-156,.atlas-206) .resume-header {text-align:center}
+.atlas:is(.atlas-008,.atlas-019,.atlas-032) .resume-header h1 {width:auto;margin-right:10%}
+.atlas:is(.atlas-003,.atlas-007,.atlas-008,.atlas-015,.atlas-019,.atlas-021,.atlas-022,.atlas-032,.atlas-034,.atlas-035,.atlas-036,.atlas-038,.atlas-039,.atlas-040,.atlas-235,.atlas-265) .role {display:block;margin:4pt 0 0;border:0;padding:0}
+.atlas:is(.atlas-003,.atlas-015,.atlas-021,.atlas-022,.atlas-062,.atlas-067).m-center .resume-photo,.atlas.atlas-062.m-band .resume-photo {left:1mm;right:auto}
+.atlas.atlas-062.m-band .resume-header.has-photo {padding-left:24mm;padding-right:6pt}
+.atlas.atlas-003.s-tint h2 {background:#faf7f1;border:var(--rule);justify-content:center}
+.atlas.atlas-007 .rail {background:#f2eff7;border-top:2pt solid var(--ink)}
+.atlas.atlas-015 .pair .rail {padding:0;background:none}
+.atlas.atlas-015 .rail .resume-section {padding:5pt;background:var(--soft);margin-bottom:6pt}
+.atlas.atlas-034.s-rule h2:before {content:counter(chapter,decimal-leading-zero) " / ";font-size:.82em}
+.atlas.atlas-035 .pair {gap:7pt}
+.atlas.atlas-035.s-rule h2 {width:fit-content;border-bottom:1.1pt solid}
+.atlas.atlas-036.s-rule h2 {justify-content:center}
+.atlas.atlas-038.m-wash .resume-header {background:none;padding:0;border:0}
+.atlas.atlas-038.m-wash .resume-header h1 {background:var(--soft);border-left:3pt solid var(--accent);width:77%;padding:4pt 0}
+.atlas.atlas-038.m-wash .resume-header p {text-align:left}
+.atlas.atlas-040 .lead,.atlas.atlas-040 .continuation h2 {background:var(--soft);padding:5pt}
+.atlas:is(.atlas-043,.atlas-052,.atlas-054) .pair {margin-top:8pt}
+.atlas.atlas-046 .pair .rail {background:#f0f4f8;color:#233448;--ink:#174372}
+.atlas.atlas-046.side.solid .rail :is(h2,h3,h4,p,strong,span) {color:inherit}
+.atlas.atlas-048 .resume-header h1 {font-size:29pt}
+.atlas.atlas-056 .pair>main>.resume-section:first-of-type {background:var(--soft);padding:4pt}
+.atlas.atlas-067 .resume-header {background:#edf1fa;padding-top:4pt}
+.atlas.atlas-080 .lead {border-bottom:var(--rule);padding-bottom:5pt}
+.atlas.atlas-093 .resume-header {border-block:var(--rule)}
+.atlas.atlas-145 .rail {text-align:right}
+.atlas.atlas-145 .rail h2 {justify-content:flex-end}
+.atlas.atlas-184 .resume-header {border:none}
+.atlas.atlas-184 .resume-header p {background:#f9e5ae;color:#392d1d;padding:2pt 7pt;margin:0 auto;width:fit-content}
+.atlas:is(.atlas-190,.atlas-207).a-index .resume-section {padding-left:31%;border:0;margin:0;position:relative}
+.atlas:is(.atlas-190,.atlas-207).a-index .resume-section:before {content:"";position:absolute;top:0;bottom:0;left:28%;border-right:.75pt solid #555}
+.atlas:is(.atlas-190,.atlas-207).a-index .resume-section h2 {width:37%;margin-left:-45%;text-align:right}
+.atlas.atlas-207.a-index .resume-section {padding-left:40%}
+.atlas.atlas-207.a-index .resume-section:before {left:37%}
+.atlas.atlas-207.a-index .resume-section h2 {width:58%;margin-left:-66%}
+.atlas:is(.atlas-148,.atlas-205,.atlas-272).e-dateFirst .project-header {border-left:1pt solid var(--edge);padding-left:5pt;margin-left:24%}
+.atlas:is(.atlas-148,.atlas-205,.atlas-272).e-dateFirst .project-header .project-meta {margin-left:-32%;flex-basis:30%;border:none}
+.atlas:is(.atlas-148,.atlas-205,.atlas-272).e-dateFirst .project-header~p {margin-left:24%;border-left:1pt solid var(--edge);padding-left:5pt}
+.atlas:is(.atlas-132,.atlas-135,.atlas-176,.atlas-193,.atlas-194,.atlas-216).s-dash h2:before {width:19%;border-top-width:2pt}
+.atlas.atlas-235.divider-axis .pair>main {border-left:1pt dashed var(--accent);padding-left:12pt}
+.atlas.atlas-235.divider-axis .pair {gap:21pt}
+.atlas.atlas-235.divider-axis .rail h2:before {display:none}
+.atlas.atlas-235.divider-axis main h2:before {margin-left:-15.5pt}
+.atlas.atlas-235.divider-axis .lead {margin:10pt 0 15pt}
+.atlas.atlas-265 {color:#283e44;background:
+ radial-gradient(ellipse 68% 37% at 15% 7%,#cbe9ebce,transparent 94%),
+ radial-gradient(ellipse 65% 33% at 66% 19%,#d9eef0cc,transparent 94%),
+ radial-gradient(ellipse 65% 38% at 95% 81%,#fbefdcdf,transparent 92%),
+ radial-gradient(ellipse 52% 31% at 4% 48%,#e3f1efed,transparent 96%),
+ linear-gradient(152deg,#f5f4eb,#f1f7f6 49%,#fbfaf6 73%,#e1f2ee);background-size:100% 100%;background-repeat:no-repeat;padding:9pt 11pt;box-decoration-break:clone}
+.atlas.atlas-265.m-plain .resume-header {padding-top:5pt;padding-bottom:10pt;border:none}
+.atlas.atlas-265.m-plain .resume-header h1 {font-weight:500;letter-spacing:.04em;margin-bottom:6pt}
+.atlas.atlas-265.m-plain .role {color:var(--accent);font-weight:500;letter-spacing:.01em}
+.atlas.atlas-265 .pair {column-gap:5.8%}
+.atlas.atlas-265.s-rule .resume-section h2 {font-size:1em;font-weight:500;color:#465c5c;border-bottom:.8pt solid #889b98;padding:0 0 2pt;margin:12pt 0 6pt}
+.atlas.atlas-265 .pair .resume-section:first-child h2 {margin-top:0}
+.atlas.atlas-265 .resume-section h3 {margin:7pt 0 2pt;color:#203739}
+.atlas.atlas-265 .project-header .position {color:var(--accent);font-style:normal}
+.atlas.atlas-265 .pair .rail {font-size:.91em}
+.atlas.atlas-265.long-copy .resume-section h2 {margin:7pt 0 4pt}
+.atlas.atlas-265.long-copy .resume-section h3 {margin-top:4pt}
+.atlas.atlas-265.long-copy .pair .resume-section:first-child h2 {margin-top:0}
+.atlas.atlas-265 .rail .project-header .position {letter-spacing:-.03em}
+.atlas.atlas-267.m-body .resume-header {border:none}
+.atlas.atlas-267.m-body .role {background:#f1a8be;color:#502538;display:block;padding:4pt 6pt;border:0;border-radius:3pt;margin:4pt 0}
+.atlas.atlas-268 {background:linear-gradient(116deg,transparent 0 30%,#f69787 30% 35%,transparent 35% 40%,#e6bd75 40% 45%,transparent 45% 50%,#64c5b8 50% 55%,transparent 55% 60%,#a8a2de 60% 65%,transparent 65%) right top/41pt 32pt no-repeat,white}
+.atlas.atlas-273 {background:radial-gradient(circle at 82% 5%,transparent 0 19pt,#eef1ee 19pt 24pt,transparent 24pt),radial-gradient(circle at 3% 88%,transparent 0 14pt,#f0f3ee 14pt 19pt,transparent 19pt)}
+.atlas.atlas-276.m-left .resume-header {background:linear-gradient(to right,transparent 27%,#4dffc4 27%);color:#0e4432;padding:9pt 7pt 9pt 32%;border:0}
+.atlas.atlas-276.m-left .resume-photo {width:27%;height:100%;object-fit:contain;background:#e0f4eb;border-radius:0}
+.atlas.atlas-276 .pair {margin-top:12pt}
+.atlas.atlas-279 h1 {font-weight:400;font-size:30pt}
+.atlas.atlas-279 .resume-header {min-height:30mm}
+.atlas.atlas-279 .resume-photo {width:23mm;height:27mm}
+.atlas.atlas-284 .pair {column-gap:18pt}
+@media screen and (max-width:600px) {
+ .atlas.side .pair {display:block}
+ .atlas.side .pair>main {padding:0;margin:0;border:0}
+ .atlas.side .pair>.rail {margin-bottom:9pt}
+}
+
+.atlas .rail>.resume-photo {position:static;display:block;width:60%;height:auto;aspect-ratio:1;object-fit:cover;margin:0 auto 9pt}
+.atlas.atlas-215 .rail>.resume-photo {width:88%;aspect-ratio:4/5;border:0;border-radius:0}
+.atlas.atlas-275 .rail>.resume-photo {width:50%;aspect-ratio:4/5}
+.atlas.atlas-265 .rail .project-header .position {text-wrap:pretty;font-size:.88em}
+.atlas.atlas-265 .pair .rail h2 {font-size:1.1em}
+.atlas:is(.atlas-058,.atlas-114,.atlas-130,.atlas-198,.atlas-281) .continuation .project-header:nth-last-of-type(2),
+.atlas:is(.atlas-058,.atlas-114,.atlas-130,.atlas-198,.atlas-281) .continuation .project-header:nth-last-of-type(2)~p:not(:last-child) {break-after:avoid}
+.atlas.atlas-040 .continuation .resume-section:nth-last-child(2) {break-after:avoid}
+.atlas:is(.atlas-028,.atlas-284) .continuation>.resume-section:nth-last-child(2) {break-after:avoid;break-inside:avoid}

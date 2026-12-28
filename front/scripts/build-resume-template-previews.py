@@ -42,12 +42,15 @@ def main():
     resume = front / "app" / "resume"
     templates = front.parent / "src" / "main" / "resources" / "resume-templates.json"
     catalog = json.loads(templates.read_text(encoding="utf-8"))
+    catalog += json.loads(templates.with_name("atlas-resume.json").read_text(encoding="utf-8"))
     if args.templates:
         unknown = set(args.templates) - {template["id"] for template in catalog}
         if unknown:
             parser.error(f"Unknown template IDs: {sorted(unknown)}")
         catalog = [template for template in catalog if template["id"] in args.templates]
     sample = "\n".join(json.loads((resume / "resume-template-sample.json").read_text(encoding="utf-8")))
+    atlas_sample = "\n".join(json.loads((resume / "resume-image-style-sample.json").read_text(encoding="utf-8")))
+    atlas_sample = atlas_sample.replace("示例候选人", "林知远").replace("示例科技团队", "示例团队").replace("知识库问答助手", "公共数据看板")
     assets = front / "public" / "resume-template-previews"
     assets.mkdir(parents=True, exist_ok=True)
     manifest = resume / "resume-template-previews.json"
@@ -55,13 +58,16 @@ def main():
     for template in catalog:
         template_id = template["id"]
         image = ((args.png_dir / f"{template_id}.png").read_bytes() if args.png_dir
-                 else render_page(args.api, template, sample))
+                 else render_page(args.api, template, atlas_sample if template_id.startswith("atlas-") else sample))
         encoded = BytesIO()
         with Image.open(BytesIO(image)) as page:
             page.convert("RGB").resize((992, 1403), Image.Resampling.LANCZOS).save(
                 encoded, format="WEBP", lossless=True, method=4
             )
         contents = encoded.getvalue()
+        if template_id.startswith("atlas-"):
+            (assets / f"{template_id}.webp").write_bytes(contents)
+            continue
         filename = f"{template_id}-{sha256(contents).hexdigest()[:12]}.webp"
         (assets / filename).write_bytes(contents)
         files[template_id] = filename

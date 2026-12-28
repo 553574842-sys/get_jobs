@@ -23,11 +23,14 @@ public final class ResumeTemplates {
     private ResumeTemplates() {}
 
     public static List<Template> all() { return ALL; }
-    static Template find(String id) { return BY_ID.get(id); }
+    static Template find(String id) {
+        var atlas = ResumeAtlas.find(id);
+        return atlas == null ? BY_ID.get(id) : BY_ID.get(atlas.id()); }
 
     private static List<Template> load() {
         try (InputStream resource = ResumeTemplates.class.getResourceAsStream("/resume-templates.json")) {
-            return List.copyOf(new ObjectMapper().readValue(resource, new TypeReference<List<Template>>() {}));
+            var base = new ObjectMapper().readValue(resource, new TypeReference<List<Template>>() {});
+            return java.util.stream.Stream.concat(base.stream(), ResumeAtlas.templates().stream()).toList();
         } catch (IOException error) {
             throw new IllegalStateException("无法载入简历模板", error);
         }
