@@ -1,0 +1,55 @@
+/* E01. Dates occupy a narrow track. Products use a wider track for their names.
+   Leave page height unbounded: long content must flow to the next sheet. */
+@page {
+    margin: 8mm 9mm 11mm;
+    @bottom-right { content: counter(page, decimal-leading-zero) "   /   " counter(pages, decimal-leading-zero);
+        font: bold 10pt Arial; color: #ce321e; }
+}
+.swiss {
+    --red: #ce321e;
+    --rail: 22%;
+    color: #141414;
+    overflow-wrap: anywhere;
+    -webkit-print-color-adjust: exact;
+}
+.swiss h2, .swiss h3, .swiss h4 { margin:0 0 .25em; display:block; line-height:1.14; color:inherit }
+.swiss h2 { font-size:1em; overflow-wrap:anywhere }
+.swiss h2:after { display:none }
+.swiss h3 { font-size:1.58em; color:var(--red); letter-spacing:-.035em }
+.swiss h4 { font-size:1em }
+.swiss p { text-wrap:pretty; margin:0 0 .22em }
+.swiss p:empty { display:none }
+.swiss .project-point { padding:0; text-indent:0; margin-left:0 }
+.swiss strong, .swiss a { color:inherit }
+.swiss section, .swiss .intro, .swiss .supplement { margin-top:1em }
+.swiss .intro::before { content:"个人简介"; float:left; font-weight:bold; width:var(--rail) }
+.swiss .intro p { margin-left:var(--rail) }
+.swiss .entry { margin-top:.8em; break-inside:avoid }
+.swiss h2 + .entry { margin-top:.4em }
+.swiss .split { display:grid; grid-template-columns:var(--rail) minmax(0,1fr) }
+.swiss .facts { padding-right:1.2em; font-size:.91em; line-height:1.35 }
+.swiss time { display:block; font-weight:bold; margin-bottom:.45em }
+.swiss .projects .split { grid-template-columns:29% minmax(0,1fr) }
+.swiss .facts h3 { font-size:1.72em }
+.swiss .supplement { display:grid; grid-template-columns:repeat(auto-fit,minmax(28%,1fr)); gap:1.5em }
+.swiss .supplement section { margin:0; min-width:0; break-inside:avoid }
+.swiss .resume-section h2 { color:var(--red); font-size:1.18em }
+.swiss .resume-section .project-header { display:flex; gap:.45em; flex-wrap:wrap }
+.swiss .resume-section .project-meta { max-width:100%; font-size:.88em }
+.swiss .resume-section h3 { font-size:1.04em; color:inherit; margin-top:.6em }
+.swiss .facts h2 { margin:0 0 .7em; font-size:1.04em }
+@media screen and (max-width: 620px) {
+    .swiss .split, .swiss .supplement { display:block }
+    .swiss .facts, .swiss .supplement section { margin-bottom:.7em }
+}
+
+.swiss .facts p { font-size:.95em; margin-top:.5em }
+.swiss .facts a { display:block; text-wrap:balance }
+.swiss.dense { font-size:.87em; line-height:max(1.32, calc(var(--leading, 1.65) * .855)) }
+.swiss.dense .intro, .swiss.dense section { margin-top:.85em }
+.swiss.dense .supplement section { margin-top:0 }
+.swiss.dense .supplement:has(>section:nth-child(3):last-child) { grid-template-columns:1.22fr .83fr 1fr }
+.swiss.dense .supplement h2 { font-size:1.08em; line-height:1.2 }
+.swiss .topic { margin-top:.5em }
+.swiss .topic p { font-size:1em }
+.swiss .facts .topic h4 { font-weight:400 }

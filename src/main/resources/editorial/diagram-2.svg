@@ -1,0 +1,11 @@
+<svg aria-hidden="true" viewBox="0 0 220 78" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width=".65">
+<rect x="29" y="20" width="32" height="19" rx="3" fill="#fff7ea" stroke-width="1.5"/>
+<path d="M35 26h20m-20 6h10" stroke-width="1.5"/>
+<rect x="111" y="43" width="32" height="19" rx="3" fill="#fff7ea" stroke-width="1.5"/>
+<path d="M117 49h20m-20 6h10" stroke-width="1.5"/>
+<rect x="158" y="20" width="32" height="19" rx="3" fill="#fff7ea" stroke-width="1.5"/>
+<path d="M164 26h20m-20 6h10" stroke-width="1.5"/>
+<path d="M61.00 29.00 L86.00 29.00 L86.00 53.00 L110.00 53.00" fill="none" stroke-width="1.7"/>
+<path d="M128.00 43.00 L128.00 29.00 L158.00 29.00" fill="none" stroke-width="1.7"/>
+<circle cx="86" cy="29" r="5" fill="#cf4629"/>
+</svg>

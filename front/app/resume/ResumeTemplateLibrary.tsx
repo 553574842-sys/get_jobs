@@ -96,12 +96,83 @@ function TemplateDialog({ template, source, onApply, disabled, onClose }: {
       {applyError && <p className="web-notice" role="alert">{applyError}</p>}
       <Button type="button" disabled={disabled || applying || (Boolean(source) && !currentTrial)} onClick={() => void applyTemplate()}>{applying ? '正在应用…' : '应用到当前简历'}</Button>
     </> : undefined}>
+    {template.id === 'editorial-e01' && <details>
+      <summary>自定义能力矩阵和作品集</summary>
+      <p>在姓名之后、第一节之前，按需各写一行。用竖线分组，用顿号分隔每组能力。请换成自己的内容。</p>
+      <p>能力矩阵：资料整理、内容校对 | 信息设计、排版</p>
+      <p>作品集：https://example.org/portfolio/</p>
+    </details>}
     {error ? <div className="web-notice" role="alert">{error} <Button variant="outline" size="sm" onClick={() => { setError(''); setAttempt(value => value + 1) }}>重试预览</Button></div>
       : !images ? <p className="web-progress" role="status">{source ? '正在用当前简历试排…' : '正在生成模板样例…'}</p>
         : <>
           {currentTrial?.truncated && <p className="web-notice">共 {currentTrial.totalPages} 页，预览前 {images.length} 页。</p>}
           {images.map((src, index) => <Image key={index} className={styles.previewPage} src={src} width={992} height={1403} unoptimized alt={`${template.name}${previewLabel}第 ${index + 1} 页`} />)}
         </>}
+  </SidePanel>
+}
+
+function TemplateComparison({ templates, source, onClose, onApply }: {
+  templates: ResumeTemplate[]
+  source: TemplatePreviewSource
+  onClose: () => void
+  onApply: (template: ResumeTemplate, trial: TemplateTrial) => Promise<void>
+}) {
+  const [results, setResults] = useState<(TemplateTrial | string)[]>([])
+  const [page, setPage] = useState(0)
+  const [zoom, setZoom] = useState('')
+  const [applying, setApplying] = useState(false)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    const controller = new AbortController()
+    // The server serializes exports. Resolve the document layout once for the entire set.
+    async function render() {
+      const signal = controller.signal
+      const layout = source.layoutDocumentId
+        ? await workspaceRequest<ResumeLayout>('/api/resumes/documents/' + encodeURIComponent(source.layoutDocumentId) + '/layout', { signal })
+        : source.layout
+      for (const template of templates) {
+        if (signal.aborted) return
+        const trial = await generateTrial(template, { title: source.title, content: source.content, layout },
+          AbortSignal.any([signal, AbortSignal.timeout(60000)]))
+          .catch(reason => reason instanceof Error ? reason.message : '生成失败')
+        if (!signal.aborted) setResults(previous => [...previous, trial])
+      }
+    }
+    const start = window.setTimeout(() => {
+      void render().catch(() => { if (!controller.signal.aborted) setError('读取当前排版失败，请关闭后重试。') })
+    }, 0)
+    return () => { window.clearTimeout(start); controller.abort() }
+  }, [templates, source])
+  async function apply(template: ResumeTemplate, trial: TemplateTrial) {
+    setApplying(true)
+    setError('')
+    try { await onApply(template, trial); onClose() }
+    catch (reason) { setError(reason instanceof Error ? reason.message : '应用失败'); setApplying(false) }
+  }
+  const pages = Math.max(1, ...results.map(r => typeof r === 'string' ? 0 : r.images.length))
+  return <SidePanel open wide title="当前简历 · 同页对比" onClose={() => { if (!applying) onClose() }}>
+    <div className={styles.compareBar}>
+      {Array.from({ length: pages }, (_, i) => <button key={i} type="button" aria-pressed={page === i} onClick={() => setPage(i)}>第 {i + 1} 页</button>)}
+      {zoom && <button type="button" onClick={() => setZoom('')}>返回全部</button>}
+      <span role="status">已处理 {results.length} / {templates.length}</span>
+    </div>
+    {error && <p role="alert">{error}</p>}
+    <div className={styles.comparison}>
+      {templates.map((t, i) => {
+        if (zoom && zoom !== t.id) return null
+        const trial = results[i]
+        return <section key={t.id}>
+          <h3>{t.name}</h3>
+          {typeof trial === 'string' ? <p role="alert">{trial}</p> : !trial ? <p>{error ? '未生成' : '等待试排…'}</p> : <>
+            <p>共 {trial.totalPages} 页{trial.truncated && '，预览前 ' + trial.images.length + ' 页'}</p>
+            {trial.images[page] ? <button type="button" onClick={() => setZoom(zoom ? '' : t.id)} aria-label={(zoom ? '缩小 ' : '放大 ') + t.name}>
+              <Image className={styles.previewPage} src={trial.images[page]} alt={t.name + ' 第 ' + (page + 1) + ' 页'} width={992} height={1403} unoptimized />
+            </button> : <p>本版没有此页预览</p>}
+            <Button type="button" size="sm" disabled={applying} onClick={() => void apply(t,trial)}>应用此版</Button>
+          </>}
+        </section>
+      })}
+    </div>
   </SidePanel>
 }
 
@@ -130,6 +201,7 @@ export default function ResumeTemplateLibrary({ source, onApply, disabled = fals
       setGenerating('')
     }
   }
+  const [comparison, setComparison] = useState<{ templates: ResumeTemplate[]; source: TemplatePreviewSource } | null>(null)
   const [selection, setSelection] = useState<{ template: ResumeTemplate; source?: TemplatePreviewSource } | null>(null)
   return <section className={styles.catalog} aria-labelledby="resume-template-library">
     <header className={styles.catalogHeader}>
@@ -137,7 +209,10 @@ export default function ResumeTemplateLibrary({ source, onApply, disabled = fals
       {source && <p>缩略图展示模板样式。点击图片试排，或一键生成并应用到当前简历。</p>}
     </header>
     {failure && <p role="alert">{failure}</p>}
-    <ResumeTemplatePicker active generating={generating} generate={source && onApply && !disabled ? generate : undefined} onPreview={template => setSelection({ template, source })} />
+    {comparison && source && onApply && source.title === comparison.source.title &&
+      source.content === comparison.source.content && source.layoutDocumentId === comparison.source.layoutDocumentId &&
+      <TemplateComparison {...comparison} onApply={onApply} onClose={() => setComparison(null)} />}
+    <ResumeTemplatePicker active compare={source && onApply && !disabled ? templates => setComparison({ templates, source }) : undefined} generating={generating} generate={source && onApply && !disabled ? generate : undefined} onPreview={template => setSelection({ template, source })} />
     {selection && <TemplateDialog key={selection.template.id} {...selection} onApply={onApply} disabled={disabled} onClose={() => setSelection(null)} />}
   </section>
 }

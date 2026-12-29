@@ -121,13 +121,13 @@
 .atlas.atlas-213 .resume-header {text-align:center}
 .atlas.atlas-215 {border-bottom:5pt solid black}
 .atlas.atlas-264 .resume-header {background:linear-gradient(115deg,#490444,#8d1e76);color:white}
-.atlas.atlas-266 {background:radial-gradient(ellipse at left 15%,#f8e6dc,transparent 35%),radial-gradient(ellipse at right 50%,#faeadd,transparent 36%)}
+.atlas.atlas-266 {--paper:radial-gradient(ellipse at left 15%,#f8e6dc,transparent 35%),radial-gradient(ellipse at right 50%,#faeadd,transparent 36%);background:var(--paper)}
 .atlas.atlas-278 .resume-header {background:#ffdf47;padding-left:24mm}
 .atlas.atlas-278 .resume-photo {left:0;top:0;width:21mm;height:100%}
-.atlas.atlas-281 {border-radius:18pt;background:radial-gradient(ellipse at 100% 0,#9bbede 0 6%,transparent 6.2%),radial-gradient(ellipse at 10% 100%,#e7d7df,transparent 27%)}
+.atlas.atlas-281 {border-radius:18pt;--paper:radial-gradient(ellipse at 100% 0,#9bbede 0 6%,transparent 6.2%),radial-gradient(ellipse at 10% 100%,#e7d7df,transparent 27%);background:var(--paper)}
 .atlas.atlas-282 {background:linear-gradient(130deg,#e4f3f1,#fff5eb 50%,#f5eafa)}
-.atlas.atlas-283 {background:radial-gradient(ellipse at 4% 4%,#ead0b2 0 7%,transparent 7.2%),radial-gradient(ellipse at 91% 99%,#d8e3c2,transparent 30%),#f9f4e8}
-.atlas.atlas-284 {background:radial-gradient(ellipse at 55% 17%,#ffb8d4 0 12%,transparent 12.2%),radial-gradient(ellipse at 66% 30%,#b3ffd9 0 17%,transparent 17.2%),radial-gradient(ellipse at 39% 44%,#b0edff 0 16%,transparent 16.2%)}
+.atlas.atlas-283 {--paper:radial-gradient(ellipse at 4% 4%,#ead0b2 0 7%,transparent 7.2%),radial-gradient(ellipse at 91% 99%,#d8e3c2,transparent 30%),#f9f4e8;background:var(--paper)}
+.atlas.atlas-284 {--paper:radial-gradient(ellipse at 55% 17%,#ffb8d4 0 12%,transparent 12.2%),radial-gradient(ellipse at 66% 30%,#b3ffd9 0 17%,transparent 17.2%),radial-gradient(ellipse at 39% 44%,#b0edff 0 16%,transparent 16.2%);background:var(--paper)}
 @media screen and (max-width:600px){
  .atlas.side,.atlas.a-mix aside {display:block}
  .atlas:is(.a-duo,.a-spread) main {columns:1}
@@ -195,7 +195,7 @@
 .atlas.atlas-281 .has-photo {padding-right:34mm;min-height:33mm}
 .atlas.atlas-283 h1 {font-family:Georgia,SimSun,serif}
 .atlas.atlas-283 .resume-section h2 {text-align:center;border-bottom:1pt solid #ae623b}
-.atlas.atlas-284 {background-size:100% 250mm;background-repeat:repeat-y}
+.atlas.atlas-284 {--paper-size:100% 250mm;background-size:var(--paper-size);background-repeat:repeat-y}
 .atlas.atlas-284 h1 {font-size:37pt;letter-spacing:.05em;font-weight:500}
 .atlas.atlas-284 .resume-header {border:none}
 .atlas.atlas-284 .resume-header p {text-align:right;font-size:1.14em}
@@ -304,12 +304,12 @@
 .atlas.atlas-235.divider-axis .rail h2:before {display:none}
 .atlas.atlas-235.divider-axis main h2:before {margin-left:-15.5pt}
 .atlas.atlas-235.divider-axis .lead {margin:10pt 0 15pt}
-.atlas.atlas-265 {color:#283e44;background:
+.atlas.atlas-265 {color:#283e44;--paper:
  radial-gradient(ellipse 68% 37% at 15% 7%,#cbe9ebce,transparent 94%),
  radial-gradient(ellipse 65% 33% at 66% 19%,#d9eef0cc,transparent 94%),
  radial-gradient(ellipse 65% 38% at 95% 81%,#fbefdcdf,transparent 92%),
  radial-gradient(ellipse 52% 31% at 4% 48%,#e3f1efed,transparent 96%),
- linear-gradient(152deg,#f5f4eb,#f1f7f6 49%,#fbfaf6 73%,#e1f2ee);background-size:100% 100%;background-repeat:no-repeat;padding:9pt 11pt;box-decoration-break:clone}
+ linear-gradient(152deg,#f5f4eb,#f1f7f6 49%,#fbfaf6 73%,#e1f2ee);background:var(--paper);background-size:100% 100%;background-repeat:no-repeat;padding:9pt 11pt;box-decoration-break:clone}
 .atlas.atlas-265.m-plain .resume-header {padding-top:5pt;padding-bottom:10pt;border:none}
 .atlas.atlas-265.m-plain .resume-header h1 {font-weight:500;letter-spacing:.04em;margin-bottom:6pt}
 .atlas.atlas-265.m-plain .role {color:var(--accent);font-weight:500;letter-spacing:.01em}
@@ -326,7 +326,7 @@
 .atlas.atlas-267.m-body .resume-header {border:none}
 .atlas.atlas-267.m-body .role {background:#f1a8be;color:#502538;display:block;padding:4pt 6pt;border:0;border-radius:3pt;margin:4pt 0}
 .atlas.atlas-268 {background:linear-gradient(116deg,transparent 0 30%,#f69787 30% 35%,transparent 35% 40%,#e6bd75 40% 45%,transparent 45% 50%,#64c5b8 50% 55%,transparent 55% 60%,#a8a2de 60% 65%,transparent 65%) right top/41pt 32pt no-repeat,white}
-.atlas.atlas-273 {background:radial-gradient(circle at 82% 5%,transparent 0 19pt,#eef1ee 19pt 24pt,transparent 24pt),radial-gradient(circle at 3% 88%,transparent 0 14pt,#f0f3ee 14pt 19pt,transparent 19pt)}
+.atlas.atlas-273 {--paper:radial-gradient(circle at 82% 5%,transparent 0 19pt,#eef1ee 19pt 24pt,transparent 24pt),radial-gradient(circle at 3% 88%,transparent 0 14pt,#f0f3ee 14pt 19pt,transparent 19pt);background:var(--paper)}
 .atlas.atlas-276.m-left .resume-header {background:linear-gradient(to right,transparent 27%,#4dffc4 27%);color:#0e4432;padding:9pt 7pt 9pt 32%;border:0}
 .atlas.atlas-276.m-left .resume-photo {width:27%;height:100%;object-fit:contain;background:#e0f4eb;border-radius:0}
 .atlas.atlas-276 .pair {margin-top:12pt}
@@ -349,3 +349,15 @@
 .atlas:is(.atlas-058,.atlas-114,.atlas-130,.atlas-198,.atlas-281) .continuation .project-header:nth-last-of-type(2)~p:not(:last-child) {break-after:avoid}
 .atlas.atlas-040 .continuation .resume-section:nth-last-child(2) {break-after:avoid}
 .atlas:is(.atlas-028,.atlas-284) .continuation>.resume-section:nth-last-child(2) {break-after:avoid;break-inside:avoid}
+/* PDFBox can paint transparent radial stops black. Flatten only the paper
+   layer in Chromium's print output, keeping text, links and rules vector. */
+@media print {
+  .atlas:is(.atlas-265,.atlas-266,.atlas-273,.atlas-281,.atlas-283,.atlas-284) {
+    position:relative; isolation:isolate; background:none
+  }
+  .atlas:is(.atlas-265,.atlas-266,.atlas-273,.atlas-281,.atlas-283,.atlas-284)::before {
+    content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+    background:var(--paper); background-size:var(--paper-size,100% 100%);
+    background-repeat:repeat-y; filter:blur(.12px)
+  }
+}

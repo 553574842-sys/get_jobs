@@ -180,7 +180,9 @@ public class ResumePdfService {
         if (layout == null) layout = DEFAULT_LAYOUT;
         var template = ResumeTemplates.find(layout.template());
         var atlas = ResumeAtlas.find(layout.template());
-        boolean reference = atlas != null || template.reference() || layout.photo() != null;
+        boolean editorial = template.id().startsWith("editorial-");
+        var extras = new ResumeSwiss.Header();
+        boolean reference = editorial || atlas != null || template.reference() || layout.photo() != null;
         boolean imageTemplate = ResumeImageTemplates.supports(template.id());
         boolean web = webActions != null;
         boolean explicitHeadings = reference || web;
@@ -203,6 +205,7 @@ public class ResumePdfService {
         boolean experienceSection = false;
         for (int index = 0; index < lines.length; index++) {
             String line = lines[index];
+            if (editorial && !first && !sectionOpen && body.isEmpty() && extras.read(line.strip())) continue;
             LineStyle style = styles[index];
             int number = index + 1;
             String heading = ResumeProjectPlan.headingText(line);
@@ -223,6 +226,8 @@ public class ResumePdfService {
             }
             if (reference && !sectionOpen && (tag.equals("h1")
                     || body.isEmpty() && !line.isBlank() && line.length() <= 85 && headerLines < 3
+                    && (!editorial || line.length() <= 42 || line.contains("@") || line.startsWith("http")
+                            || !line.matches(".*[。！？]$"))
                     && !ResumeProjectPlan.BULLET.matcher(line).matches())) {
                 var simulationName = java.util.regex.Pattern.compile("^(.+?)[（(]([^（）()]*?(?:模拟|合成|虚构)[^（）()]*)[）)]$").matcher(heading);
                 if (tag.equals("h1") && simulationName.matches()) {
@@ -279,7 +284,7 @@ public class ResumePdfService {
                 String[] parts = text.strip().split("\\s+[|｜]\\s+");
                 if (parts.length >= 2 && INLINE_DATE.matcher(parts[parts.length - 1]).matches()) tag = "h3";
             }
-            if (!education && tag.equals("h3") && !web && (!inferredTitle || reference && INLINE_DATE.matcher(text).matches())) {
+            if (!education && tag.equals("h3") && (!web || editorial) && (!inferredTitle || reference && INLINE_DATE.matcher(text).matches())) {
                 String[] parts = text.split("\\s+[|｜]\\s+", 2);
                 if (parts.length == 2 && !parts[1].isBlank()) {
                     body.append(style == LineStyle.EXPERIENCE_ENTRY ? "<h3 class=\"project-header experience-entry\"><span>" : "<h3 class=project-header><span>")
@@ -295,7 +300,8 @@ public class ResumePdfService {
                     .append("</").append(tag).append('>');
         }
         if (sectionOpen) body.append("</section>");
-        String page = atlas != null ? ResumeAtlas.page(atlas, header.toString(), body.toString(), layout.photo()) : reference
+        String page = editorial ? ResumeEditions.page(template.id(), header.toString(), body.toString(), layout.photo(), extras)
+                : atlas != null ? ResumeAtlas.page(atlas, header.toString(), body.toString(), layout.photo()) : reference
                 ? "<div class=\"resume-document " + template.layout() + " header-" + template.header()
                   + " heading-" + template.heading() + (imageTemplate ? " image-template " + template.id() : "")
                   + "\" style=\"--accent:" + template.accent() + ";--banner:"
@@ -327,10 +333,11 @@ public class ResumePdfService {
                 .project-header { display:flex; justify-content:space-between; align-items:baseline; gap:12pt; }
                 .project-meta { font-size:9.3pt; font-weight:400; color:#53646a; text-align:right; max-width:40%; }
                 h1,h2,h3,p { white-space:pre-wrap; overflow-wrap:anywhere; }
-                """ + layoutCss(layout) + (reference ? REFERENCE_CSS : "") + SECTION_CSS + (web ? WEB_CSS : "")
+                """ + layoutCss(layout) + (reference && !editorial ? REFERENCE_CSS : "") + SECTION_CSS + (web ? WEB_CSS : "")
                 + (template.id().equals("reference-39") ? COMPACT_BLUE_CSS : "")
                 + (imageTemplate ? ResumeImageTemplates.css() : "")
                 + (atlas == null ? "" : ResumeAtlas.css(atlas))
+                + (editorial ? EDITORIAL_CSS + ".editorial{--leading:" + layout.lineHeight() + "}" : "")
                 + "</style></head><body>" + page + "</body></html>";
     }
 
@@ -454,6 +461,7 @@ public class ResumePdfService {
 
     private static final Pattern WEB_INLINE = Pattern.compile("\\*\\*([^*]+)\\*\\*|\\[([^\\]]+)\\]\\((https?://[^\\s)]+)\\)");
     private static final Pattern BILINGUAL_HEADING = Pattern.compile("^(.+?)\\s+[A-Z][A-Z &/]+$");
+    private static final String EDITORIAL_CSS = resourceCss("/editorial-e01.css") + resourceCss("/editorial-editions.css");
     private static final String SECTION_CSS = """
             h2.experience-section-title, h2.education-section-title { font-size:14pt; font-weight:700; }
             h3.experience-entry, h3.education-school { font-size:calc(1em + 1.3pt); font-weight:700; }
@@ -528,7 +536,7 @@ public class ResumePdfService {
                 || heading.matches("(?i)(个人简介|个人优势|职业概述|求职意向|工作经历|实习经历|实践经历|工作与实习经历|项目经历|个人项目|项目经验|项目实践|校园经历|在校经历|技能|专业技能|个人技能|技能特长|技能证书|技能清单|技能与语言|技能[与&]爱好|荣誉奖项|证书|自我评价|summary|profile|experience|work experience|projects|personal projects|skills|languages|certifications)[:：]?");
     }
 
-    private static String escape(String text) {
+    static String escape(String text) {
         return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;");
     }
 }

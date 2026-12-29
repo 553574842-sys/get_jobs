@@ -81,3 +81,14 @@ button.option { text-align:start; }
 .pickCard > .option { flex:1; width:100% }
 .pickCard .name,.inline .option .name { overflow-wrap:anywhere; min-width:0; max-width:100% }
 .inline > label { margin-bottom:12px }
+
+.compareChoice,.compareBar { display:flex; align-items:center; gap:7px; font-size:13px }
+.compareChoice { cursor:pointer; padding:4px 0 }
+.compareBar { flex-wrap:wrap; margin:12px 0 18px }
+.compareBar button { border:1px solid hsl(var(--border)); border-radius:6px; padding:5px 9px }
+.compareBar button[aria-pressed=true] { background:hsl(var(--primary)); color:hsl(var(--primary-foreground)) }
+.comparison { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 14px; font-size:14px }
+.comparison section:only-child { grid-column:1/-1 }
+.comparison section > button[aria-label] { display:block; width:100%; margin-top:7px; cursor:zoom-in }
+.comparison section:only-child > button[aria-label] { cursor:zoom-out }
+@media (max-width:600px) { .comparison { grid-template-columns:1fr } }

@@ -234,7 +234,11 @@ class ResumePdfLayoutTest {
             String html = ResumePdfService.html("示例", content, layout);
             assertTrue(html.contains("可达性评估与参数化建模。</p>"), template.name());
             assertTrue(html.contains("报告的可读性。</p><p class=education-detail>课程说明：这是独立一行。"), template.name());
-            assertTrue(html.contains("学院来源，</p><h3 class=education-school>第二示例大学"), template.name());
+            String boundary = switch (template.id()) {
+                case "editorial-a01", "editorial-a03", "editorial-c02", "editorial-d02" -> "</div><div class=item>";
+                default -> "";
+            };
+            assertTrue(html.contains("学院来源，</p>" + boundary + "<h3 class=education-school>第二示例大学"), template.name());
             assertTrue(html.contains("完成财务差异核对。</p><p>• 保持原本分点。"), template.name());
             assertTrue(html.contains("独立换行边界。</p><p>独立正文。"), template.name());
             assertTrue(html.contains("保留另起一段，</p><p>　　正文用两个全角空格标记独立段落。"), template.name());

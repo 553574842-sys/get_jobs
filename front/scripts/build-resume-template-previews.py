@@ -51,14 +51,21 @@ def main():
     sample = "\n".join(json.loads((resume / "resume-template-sample.json").read_text(encoding="utf-8")))
     atlas_sample = "\n".join(json.loads((resume / "resume-image-style-sample.json").read_text(encoding="utf-8")))
     atlas_sample = atlas_sample.replace("示例候选人", "林知远").replace("示例科技团队", "示例团队").replace("知识库问答助手", "公共数据看板")
+    editorial = json.loads((resume / "resume-editorial-sample.json").read_text(encoding="utf-8"))
     assets = front / "public" / "resume-template-previews"
     assets.mkdir(parents=True, exist_ok=True)
     manifest = resume / "resume-template-previews.json"
     files = json.loads(manifest.read_text(encoding="utf-8")) if args.templates and manifest.exists() else {}
     for template in catalog:
         template_id = template["id"]
+        content = atlas_sample if template_id.startswith("atlas-") else sample
+        if template_id.startswith("editorial-"):
+            lines = editorial["lines"].copy()
+            if template_id == "editorial-e01":
+                lines[2:2] = editorial["swissHeader"]
+            content = "\n".join(lines)
         image = ((args.png_dir / f"{template_id}.png").read_bytes() if args.png_dir
-                 else render_page(args.api, template, atlas_sample if template_id.startswith("atlas-") else sample))
+                 else render_page(args.api, template, content))
         encoded = BytesIO()
         with Image.open(BytesIO(image)) as page:
             page.convert("RGB").resize((992, 1403), Image.Resampling.LANCZOS).save(

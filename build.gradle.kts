@@ -44,6 +44,7 @@ dependencies {
     implementation("org.freemarker:freemarker:2.3.32")
     implementation("org.json:json:20231013")
     implementation("org.apache.pdfbox:pdfbox:3.0.8")
+    implementation("com.google.zxing:core:3.5.3")
     implementation("io.github.cdimascio:dotenv-java:2.2.0")
     implementation("jakarta.annotation:jakarta.annotation-api:2.1.1")
     implementation("org.springframework.boot:spring-boot-starter-actuator")

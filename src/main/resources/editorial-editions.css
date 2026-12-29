@@ -1,0 +1,146 @@
+/* The six editions share data and print controls, not a single column arrangement. */
+.editorial { color:#202020; overflow-wrap:anywhere; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+.editorial * { box-sizing:border-box }
+.editorial header { display:flex; gap:1.3em; align-items:center; margin-bottom:1.1em; break-inside:avoid; break-after:avoid }
+.editorial .identity { flex:0 1 auto; max-width:44% }
+.editorial .profile { flex:1; min-width:0 }
+.editorial h1 { font-size:3.25em; line-height:1.12; margin:0; color:inherit; letter-spacing:-.035em }
+.editorial .wide-name { font-size:2.35em }
+.editorial .role { font-weight:700; font-size:1.28em; line-height:1.3; margin-top:.25em }
+.editorial header p { margin:0; color:inherit; font-size:1em }
+.editorial .resume-photo { display:block; width:20mm; height:26mm; object-fit:cover; flex:none }
+.editorial .contacts { display:flex; gap:.15em .7em; flex-wrap:wrap; font-size:.88em }
+.editorial .contacts:empty,.editorial .profile:empty { display:none }
+.editorial .contacts > * { max-width:100% }
+.editorial .address { color:inherit; text-underline-offset:.16em }
+.editorial .portfolio { display:flex; align-items:center; flex-direction:column; flex:none; line-height:1.2;
+    font-weight:bold; font-size:10pt; text-decoration:none; color:#ce321e }
+.editorial .portfolio svg { width:21mm; height:21mm; background:white; fill:black; margin-bottom:2pt }
+.editorial .abilities { display:flex; justify-content:space-between; gap:.65em; line-height:1.48; font-size:.9em }
+.editorial .abilities > div { min-width:0; flex:1 1 auto }
+.editorial .abilities > div+div { padding-left:.8em; border-left:.55pt solid #b7b7b7 }
+.editorial .abilities span { display:block }
+.editorial .abilities + .contacts { margin-top:.72em }
+.editorial .compact-head .identity { flex:0 0 19% }
+.editorial .compact-head .role { font-size:1.24em }
+.editorial .compact-head .wide-name { font-size:1.82em }
+.editorial header > svg { width:34%; max-height:38mm; flex:none }
+.editorial.dense:not(.swiss) { font-size:.9em; line-height:max(1.34,calc(var(--leading,1.65)*.86)) }
+.editorial:not(.swiss) :is(h2,h3,h4) { color:inherit; margin:0 0 .36em; line-height:1.25 }
+.editorial:not(.swiss) h2 { font-size:1.26em; margin:0 0 .65em; gap:.6em }
+.editorial:not(.swiss) h2::after { display:none }
+.editorial:not(.swiss) h3 { font-size:1.12em; flex-wrap:wrap; gap:.18em .6em; align-items:baseline }
+.editorial:not(.swiss) .project-meta { font-size:.79em; color:inherit; font-weight:400; max-width:100%; text-align:left }
+.editorial:not(.swiss) p { margin:0 0 .32em; text-wrap:pretty }
+.editorial:not(.swiss) .project-point { padding:0; margin-left:0; text-indent:0 }
+.editorial:not(.swiss) .item { break-inside:avoid; margin-bottom:1.08em }
+.editorial:not(.swiss) section { margin-bottom:1.2em }
+.editorial:not(.swiss) a:not(.portfolio) { color:inherit }
+.editorial .lead { margin-bottom:1.1em }
+.editorial .columns { columns:2; column-gap:2em }
+.editorial .columns:empty { display:none }
+.editorial :is(.opening,.layers,.features,.spread)>* { min-width:0 }
+.editorial :is(.opening,.layers,.spread) { display:grid; align-items:start; gap:2em }
+
+/* A01: a full-width opening above a two-column architectural portfolio. */
+.a01 header { border-block:1.3pt solid #181818; border-bottom-width:.55pt; padding-block:.45em }
+:is(.a01,.a03,.d02) .resume-photo { filter:grayscale(1) }
+.a01 .identity { order:-1 }
+.a01 .lead,.d02 .lead { display:grid; grid-template-columns:17% 1fr }
+.a01 .lead:before,.d02 .lead:before { content:"个人简介"; font-weight:bold; grid-row:span 1 }
+:is(.a01,.d02) .lead > * { grid-column:2 }
+.a01 h2:before { content:""; background:#151515; width:1.3em; height:.27em; flex:none }
+.a01 section+section { border-top:.6pt solid #444; padding-top:1em }
+.a01 .project-point strong { color:inherit }
+
+/* A03: supporting material on tracing paper and an exploded axonometric header. */
+.a03 { --pink:#bc104f; border-right:3pt solid var(--pink); padding-right:1em;
+    background:linear-gradient(to right,#eeece9 36%,#fbfaf8 36%) }
+.a03 header { padding:.85em; border-bottom:.65pt solid #696565 }
+.a03 .identity { order:-1 }
+.a03 .resume-photo { order:-2 }
+.a03 h1 { font-family:"Microsoft YaHei Light","Microsoft YaHei",sans-serif; font-weight:300; letter-spacing:.04em }
+.a03 .layers { grid-template-columns:36% minmax(0,1fr); gap:1.6em }
+.a03 .layers>:first-child { padding:0 1em }
+.a03:not(:has(.layers)) { background:#fbfaf8; padding-left:1em }
+.a03:not(.swiss) h2 { border-left:3pt solid var(--pink); padding-left:.56em; font-weight:500 }
+.a03 .project-meta,.a03 strong { color:var(--pink) !important }
+.a03 .item+.item { border-top:.5pt solid #c9c6c3; padding-top:.75em }
+
+/* B01: identity band and organization names down the left edge. */
+.b01 { color:#102846; background:#faf7ed; padding:0 1.2em 1em; --red:#102846 }
+.b01 header { background:#102846; color:#fffcef; margin:0 -1.2em 1em; padding:1.4em 1.2em }
+.b01 .identity h1:after { content:""; display:inline-block; vertical-align:top; background:#ff7650; width:.25em; height:.25em }
+.b01 .profile { text-align:right }
+.b01 .contacts { justify-content:flex-end }
+.b01 .portfolio { color:#fffcef }
+.b01 h2,.b01 .intro:before { border-left:3pt solid #f26b46; padding-left:.5em }
+.b01 .history,.b01 .projects { border-top:1.1pt solid #102846; padding-top:.5em }
+.b01 .split { grid-template-columns:27% minmax(0,1fr) }
+.b01 .entry+.entry { border-top:.5pt solid #acb0af; padding-top:.7em }
+.b01 .facts h3 { font-size:1.75em }
+.b01 .facts time { color:#285582 }
+.b01 .history .facts h3 { font-size:1.85em }
+
+/* C02: lead story, illustrated three-up project run, then a two-column back section. */
+.c02 { color:#25211e; font-family:Georgia,"Microsoft YaHei",sans-serif }
+.c02 header { padding:.75em 0; border-top:4pt solid; border-bottom:.6pt solid }
+.c02 .resume-photo { order:-1; border-radius:50%; height:20mm }
+.c02 .contacts { justify-content:flex-end }
+.c02 :is(h1,h2,h3),.d02 :is(h1,h2,h3) { font-family:Georgia,"Noto Serif SC",SimSun,serif }
+.c02 :is(.role,strong),.c02:not(.swiss) .project-meta { color:#a43821 }
+.c02 .opening { grid-template-columns:39% 1fr; margin-bottom:1em; gap:1.35em }
+.c02 .opening>:first-child { border-right:.6pt solid #a49c94; padding-right:1.35em }
+.c02 h2,.d02 h2 { border-bottom:1pt solid; padding-bottom:.35em }
+.c02 .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(28%,1fr)); gap:0 1.55em }
+.c02 figure { margin:0 0 .65em; background:#f6ecde; break-after:avoid }
+.c02 .item:nth-child(3n+2) figure { background:#f4e5df }
+.c02 .item:nth-child(3n) figure { background:#e8eee6 }
+.c02 figure svg { display:block; width:100%; max-height:28mm }
+.c02 .features .item { font-size:.94em }
+
+/* D02: only the number of entries in the adjacent section is enlarged. */
+.d02 { color:#28251f; background:#faf8f1; padding:1em }
+.d02 header { padding-bottom:.7em; border-bottom:.75pt solid }
+.d02 .spread { grid-template-columns:28% 1fr; margin-bottom:1.1em }
+.d02 .numeral { text-align:center; font:700 1em Georgia,SimSun,serif; align-self:start; margin-top:1.7em; break-inside:avoid }
+.d02 .numeral b { display:block; width:fit-content; margin:0 auto 9pt; border-bottom:.8pt solid; font:700 6.9em/1.15 Georgia,serif }
+.d02 .columns { column-rule:.6pt solid #bbb6a9 }
+.d02 .closing { display:grid; grid-template-columns:repeat(auto-fit,minmax(28%,1fr)); gap:1em }
+.d02 .closing section { min-width:0 }
+.d02 strong { color:inherit }
+
+/* E01: classic title or the compact matrix with a linked, locally generated QR. */
+.e01 { --rail:20%; --red:#d32b16 }
+.e01 header { border-bottom:1.3pt solid #131313; padding-bottom:.78em; gap:1em; position:relative }
+.e01 header:after { position:absolute; left:0; bottom:-1.3pt; content:""; height:1.3pt;
+    width:15%; background:var(--red); border-right:2em solid white }
+.e01 .identity h1 { color:var(--red) }
+.e01 h1.short-name { font-size:4.1em }
+.e01 .resume-photo { filter:grayscale(1) }
+.e01 .classic { display:grid; grid-template-columns:var(--rail) minmax(0,1fr) auto; gap:.5em 0; align-items:start }
+.e01 .classic .identity { display:contents }
+.e01 .classic h1 { grid-area:1/1/3/2; font-size:3em; padding-right:.12em }
+.e01 .classic h1.short-name { font-size:4.1em }
+.e01 .classic .role { grid-area:1/2; font-size:2.8em; line-height:1.1; margin:0; letter-spacing:-.04em }
+.e01 .classic .role p { font-size:.56em }
+.e01 .classic .profile { grid-column:2 }
+.e01 .classic img { grid-area:1/3/3/4 }
+.e01 .classic:has(.wide-name) h1 { grid-area:auto/1/auto/3; font-size:2.4em }
+.e01 .classic:has(.wide-name) .role { grid-area:auto/1/auto/3; font-size:1.5em }
+.e01 .classic:has(.wide-name) .profile { grid-column:1/3 }
+.e01 .compact-head:has(.wide-name) { flex-wrap:wrap }
+.e01 .compact-head .identity:has(.wide-name) { flex:1 0 100% }
+.e01 .projects .split { grid-template-columns:24% 1fr }
+@media screen and (max-width:740px) {
+    .editorial header,.e01 .classic { display:flex; flex-wrap:wrap; gap:1em }
+    .editorial header .profile { flex:1 0 100%; order:4 }
+    .editorial header .identity { flex:1 1 50%; max-width:none; display:block }
+    .editorial header .abilities { flex-wrap:wrap; gap:1em }
+    .editorial header .abilities>div { flex-basis:38% }
+    .editorial .columns { columns:1 }
+    .editorial :is(.layers,.opening,.spread,.features,.closing) { display:block }
+    .a03 { background:#fbfaf8 }
+    .editorial .opening>:first-child { border:0 }
+    .editorial .numeral b { font-size:3.6em }
+}

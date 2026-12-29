@@ -9,21 +9,26 @@ import { API_BASE } from '@/lib/api'
 import { templatePreviewImage, type ResumeTemplate } from './resume-layout'
 import styles from './resume-templates.module.css'
 
+function quickTemplate(id: string) {
+  return id.startsWith('atlas-') || id.startsWith('editorial-')
+}
+
 function Thumbnail({ template }: { template: ResumeTemplate }) {
   const src = templatePreviewImage(template.id)
-  return <div aria-hidden="true" className={`${styles.sheet}${(template.group === '图片参考' || template.id.startsWith('atlas-')) ? ` ${styles.fullSheet}` : ''}`}>
+  return <div aria-hidden="true" className={`${styles.sheet}${(template.group === '图片参考' || quickTemplate(template.id)) ? ` ${styles.fullSheet}` : ''}`}>
     {src ? <Image className={styles.thumbnail} src={src} alt="" width={992} height={1403} unoptimized />
       : <FileText className={styles.thumbnailPlaceholder} size={28} />}
   </div>
 }
 
-type PickerProps = { active: boolean; generate?: (template: ResumeTemplate) => void; generating?: string } & (
+type PickerProps = { active: boolean; compare?: (templates: ResumeTemplate[]) => void; generate?: (template: ResumeTemplate) => void; generating?: string } & (
   { selected: string; disabled: boolean; onApply: (template: string) => void; onPreview?: never }
   | { onPreview: (template: ResumeTemplate) => void; selected?: never; disabled?: never; onApply?: never }
 )
 
-export default function ResumeTemplatePicker({ active, selected, disabled, onApply, onPreview, generate, generating }: PickerProps) {
+export default function ResumeTemplatePicker({ active, selected, disabled, onApply, onPreview, generate, generating, compare }: PickerProps) {
   const [templates, setTemplates] = useState<ResumeTemplate[]>([])
+  const [chosen, setChosen] = useState<ResumeTemplate[]>([])
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState('全部')
   const [error, setError] = useState(false)
@@ -47,13 +52,27 @@ export default function ResumeTemplatePicker({ active, selected, disabled, onApp
       <input type="search" placeholder="输入名称或图鉴编号，如 108" value={query} onChange={e => setQuery(e.target.value)} />
     </label>}
     {templates.length > 0 && <nav className={styles.filters} aria-label="按版式筛选">{groups.map(item => <button type="button" key={item} aria-pressed={item === group} onClick={() => setGroup(item)}>{item}</button>)}</nav>}
+    {compare && <div className={styles.compareBar}>
+      <Button type="button" variant="outline" size="sm" disabled={chosen.length < 2 || Boolean(generating)} onClick={() => compare(chosen)}>
+        同页对比（{chosen.length}/6）
+      </Button>
+      {chosen.length === 0 && <span>勾选 2–6 套，用当前简历逐页对比</span>}
+      {chosen.map(t => <button key={t.id} type="button" onClick={() => setChosen(chosen.filter(v => v.id !== t.id))} aria-label={'移除 ' + t.name}>{t.name} ×</button>)}
+    </div>}
     {loading && <p role="status">正在加载模板…</p>}
     {error && <p role="alert">模板加载失败。 <Button type="button" size="sm" variant="outline" onClick={() => { setLoading(true); setError(false); setAttempt(value => value + 1) }}>重试</Button></p>}
     <div className={styles.grid} aria-label="简历模板">{shown.map(template => onPreview
       ? <div key={template.id} className={styles.pickCard}><button disabled={Boolean(generating)} type="button" className={styles.option} aria-label={`预览 ${template.name}`} onClick={() => onPreview(template)}>
           <Thumbnail template={template} /><span className={styles.name}>{template.name}<Maximize2 size={15} aria-hidden="true" /></span>
         </button>
-          {generate && template.id.startsWith('atlas-') && <Button type="button" size="sm" variant="outline" disabled={Boolean(generating)} onClick={() => generate(template)}>
+          {compare && <label className={styles.compareChoice}>
+            <input type="checkbox" aria-label={'对比 ' + template.name}
+              checked={chosen.some(t => t.id === template.id)}
+              disabled={chosen.length >= 6 && !chosen.some(t => t.id === template.id)}
+              onChange={e => setChosen(e.target.checked ? [...chosen, template] : chosen.filter(t => t.id !== template.id))} />
+            加入对比
+          </label>}
+          {generate && quickTemplate(template.id) && <Button type="button" size="sm" variant="outline" disabled={Boolean(generating)} onClick={() => generate(template)}>
             {generating === template.id ? '正在生成…' : '一键生成并应用'}
           </Button>}
         </div>
